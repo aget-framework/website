@@ -1,0 +1,15 @@
+# AGET
+
+> AGET is a repository-based framework for AI agents with persistent knowledge, shared memory, fleet coordination, and human supervision.
+
+## Start here
+
+- [Home page as markdown](https://www.aget.dev/index.md): the text of the home page without markup.
+- [Framework repository](https://github.com/aget-framework/aget): the framework source and documentation.
+- [Template setup guide](https://github.com/aget-framework/template-supervisor-aget#quick-start): set up your first Aget and a foundation for your fleet.
+- [Vocabulary](https://w3id.org/aget/vocab): shared concepts for describing agents and their work.
+- [Releases](https://github.com/aget-framework/aget/releases): what changed and how the framework evolves.
+
+## Optional
+
+- [License](https://github.com/aget-framework/aget/blob/main/LICENSE): Apache 2.0.
