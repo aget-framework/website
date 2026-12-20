@@ -66,5 +66,6 @@ Explore AGET
 - [Start with a supervisor](https://github.com/aget-framework/template-supervisor-aget#quick-start): Set up your first Aget and a foundation for your fleet.
 - [Explore the vocabulary](https://w3id.org/aget/vocab): Shared concepts for describing agents and their work.
 - [Follow the releases](https://github.com/aget-framework/aget/releases): See what changed and how the framework evolves.
+- [Articles & Posts](https://www.aget.dev/articles/): Writing and perspectives on AGET and related practices.
 
 [Open source · Apache 2.0](https://github.com/aget-framework/aget/blob/main/LICENSE)

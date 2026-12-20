@@ -9,6 +9,7 @@
 - [Template setup guide](https://github.com/aget-framework/template-supervisor-aget#quick-start): set up your first Aget and a foundation for your fleet.
 - [Vocabulary](https://w3id.org/aget/vocab): shared concepts for describing agents and their work.
 - [Releases](https://github.com/aget-framework/aget/releases): what changed and how the framework evolves.
+- [Articles & Posts](https://www.aget.dev/articles/): Writing and perspectives on AGET and related practices.
 
 ## Optional
 
