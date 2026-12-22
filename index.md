@@ -4,6 +4,8 @@ Canonical address: https://www.aget.dev/ . This file is a markdown rendition of 
 
 > AGET is a repository-based framework for AI agents with persistent knowledge, shared memory, fleet coordination, and human supervision.
 
+Created and maintained by [Gabor Melli](https://www.gabormelli.com/).
+
 ## Agents that remember. Work you can govern.
 
 Knowledge that carries forward.
