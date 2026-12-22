@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>Friction Management in AGET: finding and addressing recurring interruptions</title>
+<meta name="description" content="Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.">
+<link rel="canonical" href="https://www.aget.dev/capabilities/friction-management/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Friction Management in AGET: finding and addressing recurring interruptions">
+<meta property="og:url" content="https://www.aget.dev/capabilities/friction-management/">
+<meta property="og:description" content="Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Friction Management in AGET: finding and addressing recurring interruptions",
+  "description": "Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.",
+  "url": "https://www.aget.dev/capabilities/friction-management/",
+  "mainEntityOfPage": "https://www.aget.dev/capabilities/friction-management/",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "What you can do with AGET",
+    "url": "https://www.aget.dev/capabilities/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Agent Fleet",
+      "url": "https://w3id.org/aget/vocab#Agent_Fleet"
+    },
+    {
+      "@type": "Thing",
+      "name": "Software Hook",
+      "url": "https://w3id.org/aget/vocab#Software_Hook"
+    },
+    {
+      "@type": "Thing",
+      "name": "Aget Agent",
+      "url": "https://w3id.org/aget/vocab#Aget_Agent"
+    },
+    {
+      "@type": "Thing",
+      "name": "Denominator Disclosure",
+      "url": "https://w3id.org/aget/vocab#Denominator_Disclosure"
+    },
+    {
+      "@type": "Thing",
+      "name": "Agent Skill",
+      "url": "https://w3id.org/aget/vocab#Agent_Skill"
+    }
+  ],
+  "image": [
+    "https://www.aget.dev/capabilities/friction-management/architecture.png",
+    "https://www.aget.dev/capabilities/friction-management/workflow.png"
+  ]
+}</script>
+<link rel="stylesheet" href="../guide.css">
+</head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
+<header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do-with-friction-management">What you can do with
+friction management</a></li><li><a href="#architecture-from-the-member-to-the-decision-maker">Architecture:
+from the member to the decision maker</a></li><li><a href="#end-to-end-demonstration-two-members-successive-reviews">End-to-end
+demonstration: two members, successive reviews</a></li><li><a href="#what-the-v3400-demonstration-established">What the v3.40.0
+demonstration established</a></li><li><a href="#apply-the-capability-to-your-agents">Apply the capability to
+your agents</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+id="friction-management-in-aget-finding-and-addressing-recurring-interruptions">Friction
+Management in AGET: finding and addressing recurring interruptions</h1>
+<p class="byline">By AGET Framework · December 22, 2026</p>
+<p>When an agent repeatedly stops to request information, recover from
+an interrupted tool, or perform a manual setup, its operator has a
+decision to make. Which interruptions deserve engineering work? Which
+protect a consequential decision? AGET's friction management capability
+makes these events durable, supports classification by their value, and
+produces a comparative review across agents. This guide walks through
+the architecture and reproduces a complete capture-to-review cycle using
+the public v3.40.0 code.</p>
+<h2 id="what-you-can-do-with-friction-management">What you can do with
+friction management</h2>
+<p>Imagine operating two persistent agents that share some tools but
+have different responsibilities. One regularly repeats a setup sequence.
+The other encounters occasional tool stalls and asks for human approval
+at sensitive steps. A few anecdotes from each make the repeated setup,
+the stalls and the approvals all sound like inconveniences. A decision
+based on that impression risks spending engineering time on the wrong
+problem or weakening an important control.</p>
+<p>The <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L813-L836">friction
+reduction strategy</a> treats recurring interruptions as observations
+that can inform action. The framework provides a route to capture them
+close to their occurrence, a durable classification record, and a
+supervisor review that reconciles the observations with evidence
+coverage. The resulting report can inform the next improvement decision
+in an <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Fleet" title="AGET Vocabulary · Agent Fleet">agent fleet</a>,
+a collection of agents organized and managed together.</p>
+<p><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L867-L875">Friction
+triage</a> sorts each interruption into one of three value classes.
+Avoidable friction is a repeated inconvenience that can be reduced
+without sacrificing a necessary control. Structural-healthy friction is
+a deliberately preserved control, such as a mandatory approval at an
+authority boundary; it is closely related to what AGET calls healthy
+friction, described next. Owed friction represents an unresolved
+improvement obligation. When the evidence cannot yet justify another
+classification, the protocol defaults to owed. The distinction
+determines which remediation is appropriate.</p>
+<p>Consider the example of an approval at the point an agent proposes a
+consequential operation. The operator may find it repetitive, but <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L839-L866">healthy
+friction</a> means a calibrated mandatory checkpoint where the human
+retains a decision. A review can identify opportunities to improve how
+that approval is presented while preserving its authority function. A
+redundant initialization step has a different remediation path, perhaps
+a change to an adapter or setup script.</p>
+<p>The released capability gives these concepts operational
+representations in the <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md">AGET
+Friction Specification</a>, including the captured event, review ledger,
+decision classes, review scope and completeness requirements. The
+particular interruption and its cause come from operator or agent
+evidence. The software provides a structured record, a review instrument
+and report generation.</p>
+<h2
+id="architecture-from-the-member-to-the-decision-maker">Architecture:
+from the member to the decision maker</h2>
+<figure><a href="architecture.png"><img src="architecture.png"
+alt="Architecture of member-local capture and classification, supervisor reconciliation with custody, weekly report, and principal decision" /></a><figcaption>Figure 1. Friction observations originate in member checkouts. A
+supervisor reconciles the declared population and stores previously
+observed record custody separately. Reporting consumes that review
+result.</figcaption></figure>
+<p>AGET has a member-local and a supervisor-level path. This separation
+matters in practice. The agent that encounters an interruption has
+context about the triggering action and its consequences. A supervisor
+has a wider view of the same mechanism across a defined collection of
+agents and can compare patterns. The human can then decide how to
+allocate work or preserve controls.</p>
+<h3 id="capture-near-the-interruption">Capture near the
+interruption</h3>
+<p>The public <code>capture_friction.py</code> utility accepts an
+observed event and records a framed capture in
+<code>sessions/friction_captures.md</code>. Each completed capture
+receives a durable <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L48">capture
+identifier</a>, a timestamp and its captured content. The capture is
+evidence that something occurred during the agent's work. It preserves
+material that would otherwise disappear from an ephemeral conversation
+or tool result.</p>
+<p>A <a class="term-link" href="https://w3id.org/aget/vocab#Software_Hook" title="AGET Vocabulary · Software Hook">software
+hook</a> can supply an observation when a user submits a prompt
+containing a <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L40-L41">friction
+marker</a> (a typed prefix such as <code>note friction:</code>).
+Capturing from the runtime requires the relevant integration to be
+installed and configured; the worker template (the public starting
+repository for an AGET worker agent) ships it wired for Claude Code
+(<code>.claude/settings.json</code>), and other runtimes need their own.
+The demonstration below supplies representative hook-shaped input
+directly to the released capture script. This makes the capture logic
+reproducible in a terminal independent of any particular interactive
+model or vendor runtime.</p>
+<p>An event can be delivered twice. The released capture path recognizes
+repeat delivery for the same event identity, session and body and
+recovers the original capture identifier. Independent events may have
+identical wording and each warrant their own record. This difference is
+consequential for a later ranking based on frequency. The protection
+depends on the client sending an event or message ID. A delivery with no
+usable ID is recorded every time, by design, and an integer ID is read
+as the same ID as its text form. The friction specification also records
+as an open question whether the Claude harness's per-prompt payload
+carries such an ID (OQ-6), so in practice a repeated delivery may be
+recorded twice.</p>
+<h3 id="classify-and-maintain-traceability">Classify and maintain
+traceability</h3>
+<p>The <code>triage</code> operation in
+<code>friction_review_ext.py</code> joins the original observation to a
+reviewed entry in the member’s <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L49">decision
+log</a>, <code>.aget/logs/friction_ledger.jsonl</code>. Triage records
+facts such as cause, value class, mitigation status and whether the
+cause is within the organization's reach. The capture identifier
+establishes the relationship to the original observation.</p>
+<p>Preserving the capture and decision separately supports follow-up. A
+capture without triage remains visible as pending. A later decision can
+use new evidence about the cause or the authority boundary. A reviewer
+inspecting the ledger can return to the observation and see how the
+classification arose. In a persistent <a class="term-link" href="https://w3id.org/aget/vocab#Aget_Agent" title="AGET Vocabulary · Aget Agent">Aget agent</a>, such
+records can survive across conversational sessions and be reviewed when
+the initial interruption has passed.</p>
+<h3 id="reconcile-the-expected-population">Reconcile the expected
+population</h3>
+<p>At review time, a supervisor supplies an explicit <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L51">member
+inventory</a> of source locations. The review routine reads captures and
+ledger entries from those locations, tracks previously observed records
+and checkpoints in an external <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L52">custody
+record</a>, and evaluates the available evidence. The first authorized
+review establishes a baseline. Until that baseline exists, the reviewer
+cannot infer complete observation of the fleet from the files it
+sees.</p>
+<p>Completeness is particularly important when sources disappear. A
+review of a ledger that has become unreadable cannot infer that its
+member encountered zero interruptions. If it did, removal of a file
+could manufacture an apparent improvement. The released review surfaces
+unavailable members, marks a partial aggregate incomplete, and conserves
+the distinction between inaccessible evidence and an empty observation
+window. This is an example of <a class="term-link" href="https://w3id.org/aget/vocab#Denominator_Disclosure" title="AGET Vocabulary · Denominator Disclosure">denominator
+disclosure</a>: the report's coverage needs to be intelligible together
+with its results.</p>
+<h3 id="produce-a-decision-oriented-report">Produce a decision-oriented
+report</h3>
+<p>The v3.40.0 weekly reporter, which is included in the core checkout
+used here, consumes the review JSON and renders a dated Markdown report
+with a JSON sidecar. It compares results with an earlier report,
+includes coverage status and the pending work queue, and provides a
+place to record the principal's choice (the principal is the human who
+decides). It protects an edited report from accidental replacement. The
+review process can therefore have a machine-readable receipt alongside a
+readable decision artifact.</p>
+<p>The ranking uses four quantities for a cause: frequency, distinct
+member reach, the unmitigated share of the observations and the share
+within the operator's reach. Their product is the reported leverage
+score. A recurring cause experienced across multiple agents and with
+feasible remediation can rise in priority. The factor representing reach
+includes only the members in the available observations. An incomplete
+population limits how the order can be interpreted.</p>
+<p>A score helps focus discussion. It cannot establish the cost of a
+correction, whether a proposal is authorized, or the value protected by
+a healthy checkpoint. A report that includes a high-ranking healthy
+control still calls for calibration or preservation of the control. The
+operator can choose an owned, avoidable intervention after inspecting
+the underlying observations.</p>
+<h2
+id="end-to-end-demonstration-two-members-successive-reviews">End-to-end
+demonstration: two members, successive reviews</h2>
+<p>This runnable demonstration uses synthetic agents named alpha and
+beta in temporary Git repositories. It copies the public v3.40.0 capture
+and triage scripts into the two synthetic members and runs the review
+and weekly-report scripts from the core checkout, each as a separate
+process. Dates on the reports are deliberately assigned to successive
+weeks for ease of comparison.</p>
+<figure><a href="workflow.png"><img src="workflow.png"
+alt="Workflow from unavailable pre-baseline state through two complete comparative reviews and an incomplete review after missing evidence" /></a><figcaption>Figure 2. The demonstration intentionally exercises both the
+available evidence path and the unavailable-member path. Two complete
+follow-up reports establish an observable change in ordering.</figcaption></figure>
+<h3 id="reproduce-the-example">Reproduce the example</h3>
+<p>This example was tested at AGET release v3.40.0.</p>
+<p>Use Git and Python 3.10 or later on macOS or Linux; no other Python
+packages are needed. The original run used Python 3.14.8. The tagged
+framework revision is
+<code>5cda1eecd4bc0f3714f3216a8df8254cb6195f39</code>. Save the
+companion <a href="demo.py">demo.py</a> in your current directory and
+run:</p>
+<pre class="bash"><code>work=$(mktemp -d)
+git clone --depth 1 --branch v3.40.0 \
+  https://github.com/aget-framework/aget.git &quot;$work/aget&quot;
+python3 -B demo.py &quot;$work/aget&quot; &quot;$work/example&quot;</code></pre>
+<p>The output directory is a new fixture, separate from any operator's
+agents; the reports are written to <code>$work/example/reports/</code>.
+Git prints a detached-HEAD notice and warnings such as
+<code>refs/tags/&lt;tag&gt; … is not a commit!</code> while cloning;
+they are harmless here. The helper checks the public source revision and
+its expected observations. Its commands create captures and triage
+entries with synthetic data, initialize the supervisor's store, write
+the reports and exercise missing evidence. Source files remain available
+for inspecting each CLI invocation.</p>
+<p>First the helper attempts a normal review without an established
+baseline. The instrument returns <code>UNAVAILABLE</code>. It
+initializes the baseline with the <code>--baseline</code> option, a step
+that the person who owns the review should authorize. The review it
+produces is <code>INCOMPLETE</code>. These two transitions prevent a
+newly created review from appearing to certify historic evidence that
+the reviewer has never observed.</p>
+<p>Next it records recurring setup and stall events, an approval review
+event and a capture awaiting classification. A duplicate delivery
+resolves to the same capture identifier. The first complete follow-up
+ranks <code>repeat-setup</code> ahead of <code>tool-stall</code>. The
+pending beta capture remains visible to the operator even though it has
+no triage decision yet.</p>
+<p>The next follow-up triages that pending capture and records another
+stall, with complete evidence coverage. Now <code>tool-stall</code> has
+more observations and rises above <code>repeat-setup</code>. The dated
+report compares this change with the earlier report. Its leading rows
+are:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cause</th>
+<th style="text-align: right;">Frequency</th>
+<th style="text-align: right;">Reach (distinct members)</th>
+<th style="text-align: right;">Unmitigated</th>
+<th style="text-align: right;">Within reach</th>
+<th style="text-align: right;">Leverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tool-stall</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>repeat-setup</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>approval-review</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>In this fixture the approval is classified as healthy and outside
+remediation reach. Its zero leverage results from the chosen reach
+factor. A real healthy interruption may have a different score while
+still requiring preservation. The output illustrates why the value class
+must accompany the ranking.</p>
+<p>Finally the fixture moves beta's previously observed ledger out of
+reach. The subsequent reporter explicitly names beta as unavailable and
+marks the aggregate incomplete. Even if alpha's ledger remains readable,
+the operator sees that comparison of the full population is
+provisional.</p>
+<h3 id="observed-output">Observed output</h3>
+<pre class="text"><code>Before baseline: UNAVAILABLE
+Baseline: INCOMPLETE
+First follow-up: COMPLETE leader: repeat-setup
+Second follow-up: COMPLETE leader: tool-stall
+Missing member: INCOMPLETE [&#39;beta&#39;]
+PASS: repeat delivery recovered its ID; pending item visible; rank changed; missing ledger named.</code></pre>
+<p>The command exited successfully on December 22, 2026. The generated
+<a href="example-report.md">complete report</a> and <a
+href="example-incomplete-report.md">incomplete report</a> show the
+comparative ranking and the evidence coverage in context. The exact
+fields in the sidecars and the source script provide further inspection
+routes.</p>
+<h2 id="what-the-v3400-demonstration-established">What the v3.40.0
+demonstration established</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Evidence and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retried capture</td>
+<td>Repeat delivery recovered the original identifier in synthetic
+member state.</td>
+</tr>
+<tr>
+<td>Pending record</td>
+<td>An untriaged capture remained visible in an otherwise complete
+follow-up.</td>
+</tr>
+<tr>
+<td>Comparative report</td>
+<td>Two successive complete reviews produced the expected change in the
+highest-ranked cause.</td>
+</tr>
+<tr>
+<td>Coverage failure</td>
+<td>Withdrawal of one previously observed ledger produced a named
+unavailable member and incomplete report.</td>
+</tr>
+<tr>
+<td>Release-specific operation</td>
+<td>The released v3.40.0 programs generated those observations and
+report artifacts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a producer-run functional walkthrough on disposable
+repositories. It establishes behavior for the described fixture and
+release, with an independently runnable script. It measures neither time
+saved by remediation nor the quality of an individual triage decision.
+Each cause in this fixture is observed by one member, so the
+cross-member part of the ranking (reach above 1) is not exercised. Live
+hook integration and recurring operation across an actual fleet require
+their own observed evidence; the run does not show that release v3.40.0
+has been used successfully by a live agent or fleet. The example uses
+publicly released Apache-2.0 source. Report completeness refers to the
+declared population and custody state of the review.</p>
+<p>The distinction is useful when beginning to deploy the capability. A
+weekly report file establishes that a reporting step produced an
+artifact. A complete review establishes coverage within its declared
+scope. A fall in interruptions after an approved correction requires
+subsequent comparable evidence. These are separate observations that can
+support progressively stronger claims.</p>
+<h2 id="apply-the-capability-to-your-agents">Apply the capability to
+your agents</h2>
+<p>Start with an interruption you can describe concretely. Record it
+when it occurs, preserve its triggering context where appropriate, and
+identify a stable cause after reviewing the observation. Decide whether
+you should remove an avoidable step, calibrate a necessary checkpoint or
+assign ownership to an unresolved obligation. Review the classification
+with the person responsible for the underlying control when it changes
+authority.</p>
+<p>Once several member sources exist, establish and retain a declared
+inventory, baseline and review custody. Keep each subsequent report with
+the associated scope and coverage. Ask the operator to choose a cause
+and a bounded next action, with an appropriate verification criterion.
+After applying an approved correction, compare equivalent observation
+windows and keep track of changes in inventory and missing sources.</p>
+<p>If repeated setup dominates the ranking, for example, a useful next
+experiment might be packaging a reproducible initialization procedure in
+an existing <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent
+skill</a>. A test of that change could measure whether the same setup
+capture becomes less frequent for those members while the required
+initialization checks still pass. Persist the resulting experiment
+evidence for the next review rather than asserting success from the mere
+existence of the package.</p>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/release-notes/v3.40.0.md">AGET
+v3.40.0 release notes</a></li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md">AGET
+Friction Specification</a> — capture, triage, review and completeness
+contract.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml">Public
+concept ontology, v3.40.0</a> — definitions of the friction strategy,
+healthy friction and friction triage.</li>
+<li><a href="https://w3id.org/aget/vocab">AGET public vocabulary</a> —
+stable published terminology.</li>
+</ul>
+<h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>Drafted with OpenAI Codex for AGET Framework. The figures depict the
+referenced release architecture and the constructed demonstration.
+Before publication, an independent AI reviewer ran the example as
+written, and separate AI reviewers checked the text for accuracy, rights
+and readability.</p>
+<div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

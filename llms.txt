@@ -10,6 +10,11 @@
 - [Vocabulary](https://w3id.org/aget/vocab): shared concepts for describing agents and their work.
 - [Releases](https://github.com/aget-framework/aget/releases): what changed and how the framework evolves.
 - [Articles & Posts](https://www.aget.dev/articles/): Writing and perspectives on AGET and related practices.
+- [Capabilities](https://www.aget.dev/capabilities/): Practical guides with architecture, reproducible examples, and what each example shows.
+- [Fleet Upgrade Verification in AGET](https://www.aget.dev/capabilities/fleet-upgrade-verification/index.md): Walk through AGET's upgrade verification architecture and reproduce two release-specific changes on a disposable worker template: two of six tests fail before the change and all six pass after it.
+- [Session Management in AGET](https://www.aget.dev/capabilities/session-management/index.md): Leave unfinished work in a project's files when a session ends and recover it in the next one, using AGET's wake-up and wind-down scripts on a disposable worker template.
+- [Friction Management in AGET](https://www.aget.dev/capabilities/friction-management/index.md): Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.
+- [Tests That Name Requirements in AGET](https://www.aget.dev/capabilities/tests-name-requirements/index.md): Trace a requirement to the tests that name it, then break what the requirement asks and watch its test fail. AGET has no public tool yet that measures the share.
 
 ## Optional
 
