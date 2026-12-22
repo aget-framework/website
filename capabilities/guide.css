@@ -1,0 +1,50 @@
+.capability-nav { flex-wrap: wrap; justify-content: flex-end; }
+.source-link { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.article-shell { max-width: 1250px; margin: auto; padding: 0 40px; }
+.article-masthead { height: 84px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.article-masthead .wordmark { font-size: 24px; }
+.article-masthead nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 20px; font-size: 13px; }
+.article-layout { display: grid; grid-template-columns: 210px minmax(0, 900px); gap: 48px; align-items: start; padding: 34px 0 70px; }
+.contents { position: sticky; top: 24px; border-right: 1px solid var(--line); padding-right: 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.contents h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; }
+.contents ul { list-style: none; padding: 0; margin: 0; }
+.contents li { margin: 0 0 12px; }
+.contents a:hover, .contents a:focus-visible { text-decoration: underline; color: var(--green); }
+.article { min-width: 0; }
+.article h1 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.09; letter-spacing: -1.35px; font-weight: 650; margin: 0 0 13px; }
+.article .byline { font-size: 14px; color: var(--muted); margin: 0 0 25px; }
+.article p, .article li { font-size: 16px; line-height: 1.68; color: var(--ink); }
+.article .byline+p { font-size: 19px; line-height: 1.55; border-left: 3px solid var(--green); padding: 3px 0 3px 18px; margin: 0 0 36px; }
+.article h2 { font-size: 27px; letter-spacing: -.55px; font-weight: 600; line-height: 1.22; margin: 42px 0 13px; padding-top: 25px; border-top: 1px solid var(--line); scroll-margin-top: 22px; }
+.article h3 { font-size: 19px; font-weight: 650; margin: 25px 0 9px; }
+.article p { margin: 0 0 15px; }
+.article ul, .article ol { padding-left: 25px; margin: 0 0 20px; }
+.article li { padding-left: 4px; margin-bottom: 8px; }
+.article a { text-decoration: underline; text-underline-offset: 3px; color: var(--green); overflow-wrap: anywhere; }
+.article a.term-link { color: #155b9e; text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
+.article a.term-link:hover, .article a.term-link:focus-visible { text-decoration-style: solid; }
+.article a.term-link:focus-visible { outline: 3px solid #155b9e; outline-offset: 4px; }
+.article figure { margin: 25px 0 30px; border: 1px solid var(--line); padding: 13px; background: #f7f8f4; border-radius: 7px; }
+.article figure a { display: block; }
+.article img { max-width: 100%; max-height: 1080px; object-fit: contain; height: auto; display: block; margin: 0 auto; }
+.article figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 12px; }
+.article pre { background: #e9eee6; border: 1px solid var(--line); border-radius: 5px; margin: 12px 0 22px; padding: 17px 20px; overflow: auto; white-space: pre; font-size: 13px; line-height: 1.55; }
+.article code { font-family: SFMono-Regular, Consolas, monospace; font-size: .88em; overflow-wrap: anywhere; }
+.article pre code { font-size: inherit; overflow-wrap: normal; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 16px 0 22px; }
+.article table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.article th { text-align: left; font-weight: 650; background: #e9eee6; }
+.article td, .article th { padding: 10px 12px; border: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.article-footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-size: 13px; }
+@media(max-width: 980px) {
+  .article-shell { padding: 0 25px; } .article-layout { display: block; padding-top: 24px; }
+  .contents { position: static; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 14px; margin-bottom: 26px; }
+  .contents ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 18px; }
+  .contents li { margin: 0; } .article h2 { font-size: 24px; } .article figure { padding: 7px; } .article-masthead { height: 68px; }
+}
+@media(max-width: 520px) {
+  .article-shell { padding: 0 17px; } .article .byline+p { font-size: 17px; } .contents ul { display: block; }
+  .contents li { margin-bottom: 7px; } .article h1 { font-size: 33px; } .article p, .article li { font-size: 15px; }
+  .article h2 { font-size: 23px; } .article pre { padding: 13px; font-size: 12px; } .article-masthead .wordmark-note { display: none; }
+  .capability-nav { gap: 0 12px; } .capability-nav .header-link { padding: 6px 0; }
+}

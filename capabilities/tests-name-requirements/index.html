@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>Tests That Name Requirements in AGET: checking what a test protects</title>
+<meta name="description" content="Trace a requirement to the tests that name it, then break what the requirement asks and watch its test fail. AGET has no public tool yet that measures the share.">
+<link rel="canonical" href="https://www.aget.dev/capabilities/tests-name-requirements/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tests That Name Requirements in AGET: checking what a test protects">
+<meta property="og:url" content="https://www.aget.dev/capabilities/tests-name-requirements/">
+<meta property="og:description" content="Trace a requirement to the tests that name it, then break what the requirement asks and watch its test fail. AGET has no public tool yet that measures the share.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Tests That Name Requirements in AGET: checking what a test protects",
+  "description": "Trace a requirement to the tests that name it, then break what the requirement asks and watch its test fail. AGET has no public tool yet that measures the share.",
+  "url": "https://www.aget.dev/capabilities/tests-name-requirements/",
+  "mainEntityOfPage": "https://www.aget.dev/capabilities/tests-name-requirements/",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "What you can do with AGET",
+    "url": "https://www.aget.dev/capabilities/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Verification Test",
+      "url": "https://w3id.org/aget/vocab#Verification_Test"
+    },
+    {
+      "@type": "Thing",
+      "name": "Software Specification",
+      "url": "https://w3id.org/aget/vocab#Software_Specification"
+    },
+    {
+      "@type": "Thing",
+      "name": "Agent Template Repository",
+      "url": "https://w3id.org/aget/vocab#Agent_Template_Repository"
+    },
+    {
+      "@type": "Thing",
+      "name": "Aget Agent",
+      "url": "https://w3id.org/aget/vocab#Aget_Agent"
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../guide.css">
+</head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
+<header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+id="tests-that-name-requirements-in-aget-checking-what-a-test-protects">Tests
+That Name Requirements in AGET: checking what a test protects</h1>
+<p class="byline">By AGET Framework · December 22, 2026</p>
+<p>You can trace a requirement to the tests that name it. You can then
+check that such a <a class="term-link" href="https://w3id.org/aget/vocab#Verification_Test" title="AGET Vocabulary · Verification Test">verification
+test</a> detects a violation: break one thing the requirement asks and
+watch the test fail. This gives operators and maintainers of AI coding
+agents a concrete way to inspect that link. Two ratios could be
+measured: what share of requirements have a test naming them, and what
+share of tests name a requirement. AGET has no public tool yet that
+measures either. The example follows a public requirement through its
+test references and a deliberate break in a script.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<p>Give each requirement an identifier in the <a class="term-link" href="https://w3id.org/aget/vocab#Software_Specification" title="AGET Vocabulary · Software Specification">software
+specification</a>, and have each test name the requirement it protects.
+Follow the link in both directions: search from the identifier to its
+tests, or read a test's identifier and return to the requirement.</p>
+<p>The <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_TESTING_SPEC.md">AGET
+Testing Specification at v3.40.0</a> states:</p>
+<ul>
+<li>CAP-TEST-001-02: “Contract tests SHALL trace to CAP
+requirements”</li>
+<li>CAP-TEST-007-01: “The SYSTEM shall require all Contract_Tests to
+trace to at least one CAP requirement.”</li>
+</ul>
+<p>The spec's own enforcement table lists
+<code>validate_contract_tests.py</code> for CAP-TEST-001-* as “Planned”.
+Its V-TEST-002, a verification check listed in the specification,
+describes checking contract-test docstrings for CAP requirement
+references. The implemented <code>pytest-cov</code> check measures lines
+of code run, not requirements named.</p>
+<p>These two rules are about contract tests: tests that check a template
+follows a framework contract, such as
+<code>tests/test_wake_contract.py</code> in the worker template (that
+file does not itself name a <code>CAP-</code> identifier). The
+<code>CAP-...</code> identifiers are the requirement numbers used in the
+specifications.</p>
+<p>The example below uses other tests. The security specification lists
+tests matching <code>tests/test_*_weak_hash_b324.py</code> as the
+automated check for CAP-SEC-009 (its V-SEC-009, a verification check
+listed in that specification). In the worker template the
+<code>fleet_scope</code> and <code>sync_checker</code> files matching
+that pattern name their requirement in their docstrings, the habit the
+testing specification asks of contract tests; the
+<code>friction_review</code> one is still marked
+<code>requirement-pending</code>. The testing specification does not
+require this of them, so the example shows the practice and does not
+show that AGET meets CAP-TEST-001-02.</p>
+<h2 id="try-it">Try it</h2>
+<p>This example was tested at AGET release v3.40.0 (core
+<code>5cda1eec</code>, worker template <code>d04a1168</code>; full
+commits are in the sources list).</p>
+<p>You need a POSIX shell (macOS or Linux) with Git, curl, grep and cut,
+Python 3.10 or later (pytest 9.0.2 needs it; tested with 3.14.8), pytest
+9.0.2 in a new virtual environment, and network access. These commands
+create the environment and a disposable copy of the public worker <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Template_Repository" title="AGET Vocabulary · Agent Template Repository">agent
+template repository</a>.</p>
+<p>CAP-SEC-009-01 requires content-fingerprint calls to
+<code>hashlib.md5</code> or <code>hashlib.sha1</code> to carry
+<code>usedforsecurity=False</code>; CAP-SEC-009-02 requires the digest
+value to stay unchanged. The <code>grep</code> in the commands also
+finds tests for <code>scripts/sync_checker.py</code>, but the commands
+run only <code>tests/test_fleet_scope_weak_hash_b324.py</code>.</p>
+<pre class="bash"><code>work=$(mktemp -d)
+python3 -m venv &quot;$work/venv&quot;
+&quot;$work/venv/bin/python&quot; -m pip install --quiet pytest==9.0.2
+git clone --quiet --depth 1 --branch v3.40.0 \
+  https://github.com/aget-framework/template-worker-aget.git &quot;$work/worker&quot;
+cd &quot;$work/worker&quot;
+curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/v3.40.0/specs/AGET_SECURITY_SPEC.md | grep -n &quot;CAP-SEC-009-0[12] &quot; | cut -c1-200
+grep -n &quot;CAP-SEC-009&quot; tests/*.py
+&quot;$work/venv/bin/python&quot; -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py
+python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+p = Path(&quot;scripts/fleet_scope.py&quot;)
+s = p.read_text()
+old = &quot;hashlib.md5(p.read_bytes(), usedforsecurity=False)&quot;
+assert s.count(old) == 1
+p.write_text(s.replace(old, &quot;hashlib.md5(p.read_bytes())&quot;))
+PY
+git diff --stat
+&quot;$work/venv/bin/python&quot; -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py || echo &quot;pytest exit $?&quot;</code></pre>
+<h3 id="observed-output">Observed output</h3>
+<p>The output is shortened to the lines that matter: pip, pytest and git
+print a few more lines, and the timings vary. Git prints a detached-HEAD
+notice and warnings such as
+<code>refs/tags/&lt;tag&gt; … is not a commit!</code> while cloning;
+they are harmless here.</p>
+<pre class="text"><code>242:| CAP-SEC-009-01 | prohibited | A framework script SHALL NOT call `hashlib.md5` or `hashlib.sha1` for a content fingerprint without `usedforsecurity=False`. |
+243:| CAP-SEC-009-02 | ubiquitous | The mark SHALL leave the digest value unchanged, so stored and compared fingerprints stay valid. |
+tests/test_fleet_scope_weak_hash_b324.py:6:`usedforsecurity` needs Python 3.9 or later. Requirement: CAP-SEC-009 (AGET_SECURITY_SPEC, core).
+tests/test_fleet_scope_weak_hash_b324.py:33:    &quot;&quot;&quot;CAP-SEC-009-01 (V340-10, weak file hashes)&quot;&quot;&quot;
+tests/test_fleet_scope_weak_hash_b324.py:39:    &quot;&quot;&quot;CAP-SEC-009-01 (V340-10, weak file hashes)&quot;&quot;&quot;
+tests/test_fleet_scope_weak_hash_b324.py:44:    &quot;&quot;&quot;CAP-SEC-009-02 (V340-10, weak file hashes)&quot;&quot;&quot;
+tests/test_sync_checker_weak_hash_b324.py:7:`usedforsecurity` needs Python 3.9 or later. Requirement: CAP-SEC-009 (AGET_SECURITY_SPEC, core).
+tests/test_sync_checker_weak_hash_b324.py:34:    &quot;&quot;&quot;CAP-SEC-009-01 (V340-10, weak file hashes)&quot;&quot;&quot;
+tests/test_sync_checker_weak_hash_b324.py:40:    &quot;&quot;&quot;CAP-SEC-009-01 (V340-10, weak file hashes)&quot;&quot;&quot;
+tests/test_sync_checker_weak_hash_b324.py:45:    &quot;&quot;&quot;CAP-SEC-009-02 (V340-10, weak file hashes)&quot;&quot;&quot;
+3 passed in 0.01s
+ scripts/fleet_scope.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAILED tests/test_fleet_scope_weak_hash_b324.py::test_template_fleet_scope_has_no_unmarked_weak_hash
+1 failed, 2 passed in 0.02s
+pytest exit 1</code></pre>
+<p>The commands fetch the requirement text, find tests naming
+CAP-SEC-009 and run the three tests in the selected file. They then
+remove <code>usedforsecurity=False</code> from the fingerprint call in
+<code>scripts/fleet_scope.py</code> and rerun those tests. The failure
+is evidence that
+<code>test_template_fleet_scope_has_no_unmarked_weak_hash</code>, which
+names CAP-SEC-009-01, detects this violation in that script. The other
+two tests still pass because they check whether the test file's own
+detector function flags an unmarked call and whether the fingerprint
+value stays unchanged. (<code>V340-10</code> in the docstrings is a
+label for the v3.40.0 work item the tests belong to.)</p>
+<h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement text</td>
+<td>CAP-SEC-009-01 and CAP-SEC-009-02 are written in the public v3.40.0
+security specification.</td>
+</tr>
+<tr>
+<td>Requirement references</td>
+<td>The three tests in the selected file name CAP-SEC-009-01 or
+CAP-SEC-009-02 in their docstrings.</td>
+</tr>
+<tr>
+<td>Initial run</td>
+<td>All three tests in the selected file passed.</td>
+</tr>
+<tr>
+<td>Deliberate break</td>
+<td>Removing the mark made the script-checking test fail; the other two
+passed.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not shown</strong></p>
+<ul>
+<li>That every requirement has a test naming it, or every test names a
+requirement. The example is limited to CAP-SEC-009, one script and three
+tests.</li>
+<li>That naming a requirement establishes complete coverage. The name
+supplies a link; the failing test checks only
+<code>scripts/fleet_scope.py</code>.</li>
+<li>Any requirement-coverage percentage for any AGET template. No check
+was run across all templates.</li>
+<li>Successful operation on a live <a class="term-link" href="https://w3id.org/aget/vocab#Aget_Agent" title="AGET Vocabulary · Aget Agent">Aget agent</a> or fleet.
+The example uses a disposable public worker-template copy.</li>
+<li>That every test is bound to a requirement. Some tests carry a
+<code>requirement-pending:</code> line instead, the template's marker
+for “no registered requirement binding yet”, for example the test
+functions in <code>tests/test_friction_capture_event_id.py</code> (its
+file header still mentions a <code>CAP-</code> identifier). Both states
+exist in the release, and some tests, such as
+<code>tests/test_wake_contract.py</code>, carry neither.</li>
+</ul>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_TESTING_SPEC.md">AGET
+Testing Specification</a> — traceability rules and enforcement
+status.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SECURITY_SPEC.md">AGET
+Security Specification</a> — the two content-fingerprint
+requirements.</li>
+<li><a
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.0">Worker
+template at v3.40.0</a>, commit
+<code>d04a116826d1224f887cb7a4bbb776b2e6c4fd3b</code>.</li>
+<li>Tests naming CAP-SEC-009: <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/tests/test_fleet_scope_weak_hash_b324.py"><code>test_fleet_scope_weak_hash_b324.py</code></a>
+(detector, script scan and unchanged-digest checks) and <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/tests/test_sync_checker_weak_hash_b324.py"><code>test_sync_checker_weak_hash_b324.py</code></a>.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/release-notes/v3.40.0.md">AGET
+v3.40.0 release notes</a>, core commit
+<code>5cda1eecd4bc0f3714f3216a8df8254cb6195f39</code>.</li>
+<li><a
+href="https://www.aget.dev/capabilities/fleet-upgrade-verification/">Fleet
+upgrade verification companion guide</a> — related use of the same test
+file.</li>
+</ul>
+<h2 id="feedback-and-corrections">Feedback and corrections</h2>
+<p>If you find an error or cannot reproduce the result, <a
+href="https://github.com/aget-framework/aget/issues">open an issue</a>
+with the page URL, tag, Python version, test name and observed
+result.</p>
+<h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>Drafted with OpenAI Codex for AGET Framework. AGET Framework owns
+this guide and its corrections; the example uses publicly released
+Apache-2.0 source and tests. Before publication, an independent AI
+reviewer ran the example as written, and separate AI reviewers checked
+the text for accuracy, rights and readability.</p>
+<div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

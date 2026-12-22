@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>Session Management in AGET: preserving work across agent sessions</title>
+<meta name="description" content="Leave unfinished work in a project&#x27;s files when a session ends and recover it in the next one, using AGET&#x27;s wake-up and wind-down scripts on a disposable worker template.">
+<link rel="canonical" href="https://www.aget.dev/capabilities/session-management/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Session Management in AGET: preserving work across agent sessions">
+<meta property="og:url" content="https://www.aget.dev/capabilities/session-management/">
+<meta property="og:description" content="Leave unfinished work in a project&#x27;s files when a session ends and recover it in the next one, using AGET&#x27;s wake-up and wind-down scripts on a disposable worker template.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Session Management in AGET: preserving work across agent sessions",
+  "description": "Leave unfinished work in a project's files when a session ends and recover it in the next one, using AGET's wake-up and wind-down scripts on a disposable worker template.",
+  "url": "https://www.aget.dev/capabilities/session-management/",
+  "mainEntityOfPage": "https://www.aget.dev/capabilities/session-management/",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "What you can do with AGET",
+    "url": "https://www.aget.dev/capabilities/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Initialization Protocol",
+      "url": "https://w3id.org/aget/vocab#Initialization_Protocol"
+    },
+    {
+      "@type": "Thing",
+      "name": "Termination Protocol",
+      "url": "https://w3id.org/aget/vocab#Termination_Protocol"
+    },
+    {
+      "@type": "Thing",
+      "name": "Session Document",
+      "url": "https://w3id.org/aget/vocab#Session_Document"
+    }
+  ],
+  "image": [
+    "https://www.aget.dev/capabilities/session-management/architecture.png",
+    "https://www.aget.dev/capabilities/session-management/lifecycle.png"
+  ]
+}</script>
+<link rel="stylesheet" href="../guide.css">
+</head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
+<header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#why-session-boundaries-matter">Why session boundaries
+matter</a></li><li><a href="#what-the-capability-comprises">What the capability
+comprises</a></li><li><a href="#architecture-persistent-identity-transient-execution-and-project-records">Architecture:
+persistent identity, transient execution and project records</a></li><li><a href="#lifecycle-from-start-to-handoff-and-recovery">Lifecycle: from
+start to handoff and recovery</a></li><li><a href="#end-to-end-demonstration-leave-work-and-recover-it">End-to-end
+demonstration: leave work and recover it</a></li><li><a href="#what-the-v3400-demonstration-established">What the v3.40.0
+demonstration established</a></li><li><a href="#applying-the-capability-in-your-own-work">Applying the
+capability in your own work</a></li><li><a href="#references-and-implementation">References and
+implementation</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+id="session-management-in-aget-preserving-work-across-agent-sessions">Session
+Management in AGET: preserving work across agent sessions</h1>
+<p class="byline">By AGET Framework · December 22, 2026</p>
+<p><strong>The promise:</strong> AGET's session scripts save a handoff
+into a project's files when a plan is still open; at the next wake-up
+they list the unfinished plans and point to the handoff note, so a fresh
+coding session can find the unfinished work. In this guide we run <a class="term-link" href="https://w3id.org/aget/vocab#Initialization_Protocol" title="AGET Vocabulary · Initialization Protocol">wake-up</a>,
+<a class="term-link" href="https://w3id.org/aget/vocab#Termination_Protocol" title="AGET Vocabulary · Termination Protocol">wind-down</a>
+and wake-up again as scripts on the public worker template, with the
+work between them simulated by two sample plan files. No AI model took
+part, so the guide does not show that an agent understands or completes
+the recovered work. We also examine the architecture behind the
+continuity and the boundaries of the capability.</p>
+<h2 id="why-session-boundaries-matter">Why session boundaries
+matter</h2>
+<p>Suppose you and an AI coding agent have spent the afternoon drafting
+a document. You agreed on a direction, prepared a draft and stopped
+before reviewing its links. The files still exist tomorrow, but the new
+conversation may not know which decisions were made, which checks
+remain, or whether you authorized it to proceed. Without a handoff, you
+may find yourself reconstructing the same context before any useful work
+begins.</p>
+<p>An agent's conversation history is valuable, but a person's work
+often outlives a particular conversation. AGET provides a session
+lifecycle around the AI coding harness (the coding tool that runs the
+model) so that identity, intent, progress and unfinished work can be
+represented in the agent's project. This keeps the handoff inspectable
+by a person and available to a future agent with appropriate access to
+the same project.</p>
+<p>The <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SESSION_SPEC.md">AGET
+Session Specification, version 1.3.0</a>, defines procedures for
+initialization, context recovery, scope validation, finalization and
+handoff. Those procedures support a longer-lived human–AI collaboration.
+The architecture lets the project retain actionable context between
+sessions without requiring a particular AI vendor's transcript format to
+be the sole source of continuity.</p>
+<h2 id="what-the-capability-comprises">What the capability
+comprises</h2>
+<p>Session Management brings together several pieces of AGET. Each
+serves a distinct purpose during the lifecycle. The CAP-SESSION
+identifiers are requirement numbers in the session specification.</p>
+<ul>
+<li><strong>Wake-up (CAP-SESSION-001).</strong> Establish identity,
+framework version and relevant project context. The shipped script can
+display the unfinished work found in the most recent session note.</li>
+<li><strong><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SESSION_SPEC.md?plain=1#L192-L202">Context
+recovery</a> (CAP-SESSION-002).</strong> Recover prior decisions and
+relevant knowledge, including handoffs and the project's knowledge base.
+The agent can review the appropriate source when the work requires
+it.</li>
+<li><strong>Scope validation (CAP-SESSION-003).</strong> Recheck the
+purpose of the session when responsibilities expand, and defer execution
+that exceeds the approved scope.</li>
+<li><strong>Wind-down and handoff (CAP-SESSION-004–006, 012).</strong>
+Inspect health, outstanding project plans and working-tree changes.
+Where a handoff is required, write a <a class="term-link" href="https://w3id.org/aget/vocab#Session_Document" title="AGET Vocabulary · Session Document">session document</a>
+naming the outstanding work and any supplied notes.</li>
+<li><strong>Session enrichment (CAP-SESSION-013).</strong> The released
+close-session skill composes the wind-down procedure with triage,
+provenance recording and additional retrospective context. This is the
+richer agent-mediated close path; our demonstration below exercises its
+underlying canonical lifecycle scripts directly.</li>
+</ul>
+<h2
+id="architecture-persistent-identity-transient-execution-and-project-records">Architecture:
+persistent identity, transient execution and project records</h2>
+<figure><a href="architecture.png"><img src="architecture.png"
+alt="Architecture diagram showing the human, AI coding harness, AGET lifecycle scripts and the persistent project&#39;s identity, plans, session history and knowledge artifacts" /></a><figcaption>Figure 1. Session Management architecture. The human and harness
+interact through a conversation. Lifecycle scripts inspect the
+persistent AGET project, and the agent uses its instructions, handoff
+and knowledge to reconstruct relevant context.</figcaption></figure>
+<p>The Oct 8 <a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/docs/architecture/grounded-views-2026-10-08/README.md">grounded
+AGET architecture views</a> distinguish persistent Aget identity,
+working copy, runtime and collaboration session. Figure 1 is a simpler
+view of v3.40.0's lifecycle implementation. The source views state that
+their applicability to a numbered release is not established.</p>
+<h3 id="identity-and-instructions">Identity and instructions</h3>
+<p>An AGET-configured project contains identity and version information
+in <code>.aget/identity.json</code> and <code>.aget/version.json</code>.
+Instruction files such as <code>AGENTS.md</code> direct the harness
+toward the appropriate operating procedures. Configuration can affect
+what the initialization script displays. Together, these artifacts
+provide a durable description of the agent's intended role, the version
+of its framework and the procedures that apply to its work.</p>
+<p>During wake-up, <code>scripts/wake_up.py</code> reads identity and
+version, examines project structure and gathers configured information
+such as Git status and pending work. The actual operating behavior
+depends on the released scripts, configuration, instructions and
+harness.</p>
+<h3 id="plans-and-session-history">Plans and session history</h3>
+<p>The plan carries the project's work state. A
+<code>planning/PROJECT_PLAN_*.md</code> file with an in-progress status
+represents open work. A session document describes one sitting and can
+contain a Notes section and the outstanding plan references. The two
+records are linked by those references and serve different timescales:
+the plan persists through multiple sessions, while each session document
+records the context of a particular close.</p>
+<p>In the v3.40.0 wind-down implementation, the pending-plan scanner
+examines the top-level plan status. It recognizes several open statuses
+(including in progress, draft, pending and blocked), and excludes
+terminal statuses such as Complete. A plan with no status line in its
+first 30 lines is counted as pending if its text contains
+<code>IN_PROGRESS</code> or <code>IN PROGRESS</code> anywhere. When it
+finds pending work, the canonical script automatically invokes its
+session-document writer. Unless <code>--force</code> is given, wind-down
+skips entirely, writing no note, if any <code>session_*.md</code> file
+in <code>sessions/</code> was modified in the last 30 minutes. The
+writer creates a date-and-time-based filename under
+<code>sessions/</code>, recording agent/version metadata, handoff notes
+and the pending plan names. When the writer does run twice in the same
+minute (for example with <code>--force</code>), exclusive file creation
+prevents the second record from overwriting the first: it takes the next
+free suffix (<code>_2</code>, <code>_3</code> and so on).</p>
+<p>The receiving wake-up script selects the most recently modified
+appropriately named session note and extracts its
+<code>## Pending Work</code> section, subject to a default item limit of
+ten. It reports the relative source path, items and whether the summary
+was truncated. The session document itself stays available for a full
+read. These details matter because the summary is a discovery aid; the
+current plan and underlying artifacts remain the sources for the present
+work state.</p>
+<h3 id="knowledge-and-runtime-context">Knowledge and runtime
+context</h3>
+<p>The knowledge base, including evolution records (saved lessons and
+decisions) and other project documentation, carries reusable learning
+across many sessions. At context recovery an agent can retrieve relevant
+precedents and decisions as needed. Its current conversation may also
+contain a runtime-specific context window, messages and tool results.
+Project-level knowledge and session history, however, are represented in
+files that can be inspected separately from the vendor's
+conversation.</p>
+<p>This separation creates a useful recovery route even if the original
+transcript is unavailable. A fresh agent with the project can read a
+handoff, look up its plan and continue within the human's approved
+scope. It still has to reason about the present state: a file's presence
+alone cannot guarantee complete memory or accurate interpretation. The
+actual tool's transcript retention, conversation-resume features and
+context restoration are additional runtime concerns.</p>
+<h2 id="lifecycle-from-start-to-handoff-and-recovery">Lifecycle: from
+start to handoff and recovery</h2>
+<figure><a href="lifecycle.png"><img src="lifecycle.png"
+alt="Sequence diagram showing a first agent session invoking wake-up, updating a project, invoking wind-down to create a handoff, then a fresh session retrieving that handoff and consulting the plan" /></a><figcaption>Figure 2. AGET session lifecycle. The durable handoff joins two
+distinct sessions. The last step is the receiving agent's work: it reads
+the current sources and confirms its next action.</figcaption></figure>
+<p>The lifecycle has four practical stages.</p>
+<ol type="1">
+<li><strong>Start.</strong> A human initiates work, and the agent
+invokes wake-up. Identity, version and the recent pending-work summary
+establish the starting point. The agent checks the mandate (the work you
+have authorized it to do) and the current plan.</li>
+<li><strong>Work.</strong> The agent and human take decisions, change
+project artifacts and update the plan. A plan reference is useful only
+if its contents reflect the state of the work. Important outcomes and
+explicit deferrals belong in durable project records.</li>
+<li><strong>Close.</strong> At wind-down the canonical program checks
+health, scans plans and inspects the working tree. If pending work
+exists it writes a session note. The ordinary procedure also returns a
+summary of the close, which identifies warnings and incomplete
+work.</li>
+<li><strong>Recover.</strong> A later session invokes wake-up against
+the same persistent project. The source note and pending-work list tell
+the receiving agent where to look. It reads the notes and plan, inspects
+the actual work and decides with the human what to do next.</li>
+</ol>
+<h2 id="end-to-end-demonstration-leave-work-and-recover-it">End-to-end
+demonstration: leave work and recover it</h2>
+<p>This example was tested at AGET release v3.40.0. Run the blocks in
+order in one terminal session, because they share variables and the
+current directory.</p>
+<p>The following walkthrough uses the released worker template rather
+than an isolated helper function. It runs the real wake-up and wind-down
+commands as separate processes. We create two simple synthetic project
+plans to test whether the lifecycle identifies incomplete work and
+excludes a completed item. You can run it without an AI API key or
+changing an existing agent's files. Requirements: Git, Python 3.10 or
+later, and network access to clone the public release. The commands
+below assume a POSIX shell on macOS or Linux.</p>
+<h3 id="1-start-from-the-released-template">1. Start from the released
+template</h3>
+<pre class="bash"><code>demo_dir=$(mktemp -d)
+git clone --depth 1 --branch v3.40.0 \
+  https://github.com/aget-framework/template-worker-aget.git \
+  &quot;$demo_dir/worker&quot;
+cd &quot;$demo_dir/worker&quot;
+git rev-parse HEAD
+python3 -B scripts/wake_up.py --json --pretty &gt; &quot;$demo_dir/wake-before.json&quot;</code></pre>
+<p>The tag resolves to commit
+<code>d04a116826d1224f887cb7a4bbb776b2e6c4fd3b</code>. Git prints a
+detached-HEAD notice and warnings such as
+<code>refs/tags/&lt;tag&gt; … is not a commit!</code> while cloning;
+they are harmless here. The first wake-up reports version
+<code>3.40.0</code> and an empty <code>pending_work.items</code> list
+because this fresh checkout has no prior session note. The released
+template is our starting environment; no script has been modified.</p>
+<h3 id="2-leave-one-plan-in-progress-and-one-complete">2. Leave one plan
+in progress and one complete</h3>
+<p>Imagine that the synthetic draft has been prepared and its review is
+still owed. Represent that state with an open plan. Add a completed plan
+as a deliberate control: the subsequent handoff should include only the
+open one.</p>
+<pre class="bash"><code>cat &gt; planning/PROJECT_PLAN_session_demo.md &lt;&lt;&#39;EOF&#39;
+# Session continuity demonstration
+
+**Plan_Status**: In Progress
+
+## Pending work
+
+- Review the draft.
+- Check the links.
+EOF
+
+cat &gt; planning/PROJECT_PLAN_completed_demo.md &lt;&lt;&#39;EOF&#39;
+# Completed comparison item
+
+**Plan_Status**: Complete
+EOF</code></pre>
+<p>These are minimal fixture files for testing status discovery. An
+ordinary governed AGET project plan includes its own requirements,
+verification and decision gates.</p>
+<h3 id="3-close-through-the-actual-wind-down-entry-point">3. Close
+through the actual wind-down entry point</h3>
+<pre class="bash"><code>python3 -B scripts/wind_down.py --json --pretty \
+  --notes &#39;Draft prepared. Next: review the draft and check the links.&#39; \
+  &gt; &quot;$demo_dir/wind-down.json&quot;</code></pre>
+<p>The real program runs the health check and inspects the Git working
+tree. It detects the open project plan, triggers the mandatory handoff
+and writes the session document. In our run on December 22, 2026, the
+health check reported 14 of 14 checks passed and the command exited 0.
+It also reported uncommitted changes from the synthetic plans and the
+wind-down script's own lock file (<code>.aget/.wind_down.lock</code>).
+You should inspect your own reported health and working-tree status
+rather than assume they match these observed values.</p>
+<p>The relevant fields in our close receipt were:</p>
+<pre class="json"><code>{
+  &quot;pending_work&quot;: [&quot;PROJECT_PLAN_session_demo.md&quot;],
+  &quot;mandatory_handoff&quot;: true,
+  &quot;session_file&quot;: &quot;sessions/session_2026-12-22_0931.md&quot;
+}</code></pre>
+<p>The exact filename varies with the run time. Open the generated
+session file identified by the receipt. It includes the supplied handoff
+notes and pending plan name:</p>
+<pre class="text"><code>## Notes
+
+Draft prepared. Next: review the draft and check the links.
+
+## Pending Work
+
+- PROJECT_PLAN_session_demo.md</code></pre>
+<p>The detailed tasks are in the project plan and the handoff note. The
+automatic pending-work list is a list of plan references; it does not
+expand every unchecked task in those plans.</p>
+<h3 id="4-start-a-fresh-wake-up-process-and-verify-recovery">4. Start a
+fresh wake-up process and verify recovery</h3>
+<p>After the previous process exits, run the normal wake-up entry point
+again. It reads the saved state from the project directory rather than
+receiving data in memory from the wind-down process.</p>
+<pre class="bash"><code>python3 -B scripts/wake_up.py --json --pretty &gt; &quot;$demo_dir/wake-after.json&quot;
+
+python3 -B - &quot;$demo_dir&quot; &lt;&lt;&#39;PY&#39;
+import json
+import sys
+from pathlib import Path
+
+evidence = Path(sys.argv[1])
+before = json.loads((evidence / &#39;wake-before.json&#39;).read_text())
+closed = json.loads((evidence / &#39;wind-down.json&#39;).read_text())
+after = json.loads((evidence / &#39;wake-after.json&#39;).read_text())
+expected = [&#39;PROJECT_PLAN_session_demo.md&#39;]
+note = Path(closed[&#39;session_file&#39;]).read_text()
+plan = (Path(&#39;planning&#39;) / expected[0]).read_text()
+
+assert before[&#39;version&#39;][&#39;aget_version&#39;] == &#39;3.40.0&#39;
+assert before[&#39;pending_work&#39;][&#39;items&#39;] == []
+assert closed[&#39;mandatory_handoff&#39;] is True
+assert closed[&#39;pending_work&#39;] == expected
+assert after[&#39;pending_work&#39;][&#39;source&#39;] == closed[&#39;session_file&#39;]
+assert after[&#39;pending_work&#39;][&#39;items&#39;] == expected
+assert &#39;Draft prepared. Next: review the draft and check the links.&#39; in note
+assert &#39;PROJECT_PLAN_completed_demo.md&#39; not in note
+assert &#39;Review the draft.&#39; in plan and &#39;Check the links.&#39; in plan
+print(&#39;PASS: pending plan recovered; completed plan excluded; notes preserved.&#39;)
+PY</code></pre>
+<p>Expected outcome:</p>
+<pre class="text"><code>PASS: pending plan recovered; completed plan excluded; notes preserved.</code></pre>
+<p>The receiving wake-up output identifies both the source file and the
+exact open plan. At that point, we can read
+<code>planning/PROJECT_PLAN_session_demo.md</code> and resume by
+reviewing the draft and checking links. The plan that was already
+complete has been left out of the handoff. This is an observable
+end-to-end property of the released lifecycle, independent of whether an
+AI tool offers conversation resumption.</p>
+<h2 id="what-the-v3400-demonstration-established">What the v3.40.0
+demonstration established</h2>
+<p>On December 22, 2026, we cloned the public tag and ran the three
+canonical lifecycle runs (wake-up, wind-down, wake-up) in separate
+processes using Python 3.14.8. The following are observations from the
+actual synthetic project, with the expected results fixed before
+checking the output.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Expected</th>
+<th>Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting state</td>
+<td>No pending handoff items</td>
+<td>Empty list · PASS</td>
+</tr>
+<tr>
+<td>In-progress status</td>
+<td>Included in close receipt</td>
+<td><code>PROJECT_PLAN_session_demo.md</code> · PASS</td>
+</tr>
+<tr>
+<td>Completed-status control</td>
+<td>Excluded</td>
+<td>Completed plan absent · PASS</td>
+</tr>
+<tr>
+<td>Close with pending work</td>
+<td>Mandatory session note exists</td>
+<td>True; file written · PASS</td>
+</tr>
+<tr>
+<td>Handoff content</td>
+<td>Exact supplied notes preserved</td>
+<td>Matched · PASS</td>
+</tr>
+<tr>
+<td>New wake-up</td>
+<td>Original source file and exact open plan</td>
+<td>Both matched · PASS</td>
+</tr>
+<tr>
+<td>Process exit codes</td>
+<td>Successful on this configured fixture</td>
+<td>0, 0, 0 · PASS (our run; the commands above do not print them)</td>
+</tr>
+</tbody>
+</table></div>
+<p>This was a concrete miniature project workflow, including an ordinary
+health check, pending-plan scan, disk-backed session creation and
+subsequent discovery. It demonstrates the capability at the AGET script
+and file level. The supplied notes were written by us to construct the
+fixture; the test did not evaluate an AI model's ability to summarize a
+real conversation or act on the restored context. The full
+model-mediated continuity trial is a distinct next experiment. The run
+also does not show that release v3.40.0 has been used successfully by a
+live agent or fleet (a group of agents managed together).</p>
+<h2 id="applying-the-capability-in-your-own-work">Applying the
+capability in your own work</h2>
+<p>Ask your agent to capture the work's intent, decisions, supporting
+artifacts, outstanding items and next authorized action. Record any
+deferrals or outstanding approvals explicitly.</p>
+<p>When you return, start with wake-up, then have the receiving agent
+read the referenced session document and project plan. Ask it to state
+the outstanding work and identify any uncertainty before continuing.
+Inspect the current artifact or run the appropriate verification when
+its state could have changed. An old note may say a test is pending even
+though a different session has already performed it. The current
+evidence resolves that question.</p>
+<p>The same files could support a change of harness or machine if the
+intended project files and necessary configuration are accessible there.
+We did not test this. AGET's session record is a durable project
+artifact. You remain responsible for appropriate storage, transfer,
+authority and access to the project's contents. In particular, files
+ignored by Git or never committed do not automatically appear in a fresh
+clone. The worker template lists <code>sessions/</code> in its
+<code>.gitignore</code>, so the session document this example writes is
+not committed unless you change that. Make sure the receiving
+environment actually has the handoff that you expect it to recover.</p>
+<h3 id="design-trade-offs-and-limitations">Design trade-offs and
+limitations</h3>
+<ul>
+<li><strong>Discovery vs complete context.</strong> Wake-up extracts a
+bounded summary from the most recently modified session note. It can
+truncate a long list, and a newly modified old note may affect which
+source is selected. Read the full handoff and current plan when
+completeness matters.</li>
+<li><strong>Persistence vs correctness.</strong> A durable file can
+preserve incomplete, stale or incorrect information. Context recovery
+requires source checks and applicable authority before executing
+consequential work.</li>
+<li><strong>Project continuity vs runtime continuity.</strong> The
+demonstration exercised released project lifecycle commands. Vendor
+transcript discovery, full transcript availability, and the ability to
+resume that exact conversation require independent checks specific to
+the harness.</li>
+<li><strong>Recent-note guard and notes.</strong> Wind-down defers to a
+session note written in the last 30 minutes and exits without writing a
+new one unless <code>--force</code> is given, so run the demonstration
+in a new temporary directory, as the commands do. Text passed with
+<code>--notes</code> is saved only in the session document, which
+wind-down writes when it finds open plans; with no open plan, or when
+the guard applies, the notes are not saved.</li>
+<li><strong>Structural vs semantic validation.</strong> The
+completed-plan control and 14/14 health checks establish the observed
+behavior of this fixture. They do not show that a fresh AI model can
+recover all the human's intent, nor that it did the remaining work
+correctly.</li>
+</ul>
+<p>A useful follow-on trial is to give a fresh agent only the project
+copy and its handoff, ask it to recover the next authorized task, then
+compare its interpretation and work to a human-defined expected
+result.</p>
+<h2 id="references-and-implementation">References and
+implementation</h2>
+<ul>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SESSION_SPEC.md">AGET
+Session Specification v1.3.0 at the v3.40.0 release</a> — lifecycle,
+context recovery, scope, handoff structure and close-session
+composition.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/docs/architecture/grounded-views-2026-10-08/README.md">AGET
+grounded architecture views</a> — conceptual distinction between
+identity, working copy, runtime and collaboration session; see the
+edition and evidence boundary on the source page.</li>
+<li><a
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.0">Worker
+template v3.40.0</a> — the released demonstration environment.</li>
+<li><a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/scripts/wake_up.py">Wake-up
+script</a> — initialization data and pending-work discovery.</li>
+<li><a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/scripts/wind_down.py">Wind-down
+script</a> — health observation, plan scanning, handoff writing and a
+guard against overlapping runs.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.0/release-notes/v3.40.0.md">AGET
+v3.40.0 release notes</a> — release context and validation scope.</li>
+</ul>
+<h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>Drafted with OpenAI Codex for AGET Framework. The figures are newly
+drawn conceptual views of the referenced release behavior. The example
+was executed on a disposable checkout of the public v3.40.0 worker
+template; the verification statements above report that run by the
+authors. The example uses publicly released Apache-2.0 source. Before
+publication, an independent AI reviewer ran the example as written, and
+separate AI reviewers checked the text for accuracy, rights and
+readability.</p>
+<div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>
