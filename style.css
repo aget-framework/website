@@ -103,3 +103,11 @@ footer p{margin:0}footer p>span{margin:0 10px;color:#83928a}footer a{white-space
 @media(max-width:760px){.masthead-nav{gap:18px}.articles-heading{padding:44px 0 33px;grid-template-columns:1fr;gap:16px}.articles-heading h1{font-size:clamp(40px,9.5vw,55px);letter-spacing:-2px}.articles-heading .description{font-size:15px}.article-group{grid-template-columns:1fr;gap:23px;padding:29px 0 33px}.article-group h2{font-size:24px}.article-entry h3{font-size:22px}.article-list>li+li{margin-top:24px;padding-top:24px}.article-meta{font-size:12px}.article-summary{font-size:14px}}
 @media(max-width:520px){.masthead .wordmark-note{display:none}.masthead-nav{gap:15px}.masthead-nav .header-link{font-size:13px;gap:4px}.article-meta .separator{display:none}.article-meta{gap:3px 12px}}
 @media(max-width:350px){.masthead-nav{gap:11px}.masthead .wordmark{gap:7px;font-size:23px}.masthead-nav .header-link{font-size:12px}}
+/* Header menu: keep clear of the logo, never break a label, grow rather than spill */
+.masthead{column-gap:12px;height:auto;min-height:116px}
+.masthead .wordmark{flex-shrink:0}
+.masthead-nav{flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+.masthead-nav .header-link{white-space:nowrap}
+@media(max-width:760px){.masthead{min-height:88px}}
+@media(max-width:560px){.masthead .wordmark-note{display:none}}
+@media(max-width:350px){.masthead .wordmark{font-size:21px}}
