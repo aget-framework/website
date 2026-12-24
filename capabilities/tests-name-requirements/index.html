@@ -130,6 +130,7 @@ value to stay unchanged. The <code>grep</code> in the commands also
 finds tests for <code>scripts/sync_checker.py</code>, but the commands
 run only <code>tests/test_fleet_scope_weak_hash_b324.py</code>.</p>
 <pre class="bash"><code>work=$(mktemp -d)
+cd &quot;$work&quot;
 python3 -m venv &quot;$work/venv&quot;
 &quot;$work/venv/bin/python&quot; -m pip install --quiet pytest==9.0.2
 git clone --quiet --depth 1 --branch v3.40.0 \

@@ -29,6 +29,7 @@ CAP-SEC-009-01 requires content-fingerprint calls to `hashlib.md5` or `hashlib.s
 
 ```bash
 work=$(mktemp -d)
+cd "$work"
 python3 -m venv "$work/venv"
 "$work/venv/bin/python" -m pip install --quiet pytest==9.0.2
 git clone --quiet --depth 1 --branch v3.40.0 \

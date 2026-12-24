@@ -254,6 +254,7 @@ below assume a POSIX shell on macOS or Linux.</p>
 <h3 id="1-start-from-the-released-template">1. Start from the released
 template</h3>
 <pre class="bash"><code>demo_dir=$(mktemp -d)
+cd &quot;$demo_dir&quot;
 git clone --depth 1 --branch v3.40.0 \
   https://github.com/aget-framework/template-worker-aget.git \
   &quot;$demo_dir/worker&quot;
