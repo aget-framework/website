@@ -73,6 +73,7 @@ The following walkthrough uses the released worker template rather than an isola
 
 ```bash
 demo_dir=$(mktemp -d)
+cd "$demo_dir"
 git clone --depth 1 --branch v3.40.0 \
   https://github.com/aget-framework/template-worker-aget.git \
   "$demo_dir/worker"
