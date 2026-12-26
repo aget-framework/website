@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>Gated Plans in AGET: checking a plan before it starts and before it closes</title>
+<meta name="description" content="Write a plan in gates with a test and a decision point in each, and use two released scripts to report a gate without a test and a plan with a step still marked open.">
+<link rel="canonical" href="https://www.aget.dev/capabilities/gated-plans/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gated Plans in AGET: checking a plan before it starts and before it closes">
+<meta property="og:url" content="https://www.aget.dev/capabilities/gated-plans/">
+<meta property="og:description" content="Write a plan in gates with a test and a decision point in each, and use two released scripts to report a gate without a test and a plan with a step still marked open.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Gated Plans in AGET: checking a plan before it starts and before it closes",
+  "description": "Write a plan in gates with a test and a decision point in each, and use two released scripts to report a gate without a test and a plan with a step still marked open.",
+  "url": "https://www.aget.dev/capabilities/gated-plans/",
+  "mainEntityOfPage": "https://www.aget.dev/capabilities/gated-plans/",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "What you can do with AGET",
+    "url": "https://www.aget.dev/capabilities/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Verification Test",
+      "url": "https://w3id.org/aget/vocab#Verification_Test"
+    },
+    {
+      "@type": "Thing",
+      "name": "Aget Agent",
+      "url": "https://w3id.org/aget/vocab#Aget_Agent"
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../guide.css">
+</head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
+<header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+id="gated-plans-in-aget-checking-a-plan-before-it-starts-and-before-it-closes">Gated
+Plans in AGET: checking a plan before it starts and before it
+closes</h1>
+<p class="byline">By AGET Framework · December 26, 2026</p>
+<p>You can write a plan in which each step has its own test and its own
+decision point, and use released scripts that report a step with no
+written test, or a plan that is not ready to close because a step is
+still marked open. Both checks miss some ways of writing a step, so
+write each step as shown under "How it works". The example checks three
+small plans, two of which should be refused at some point. It does not
+show that an AI agent obeys a plan, or that a person really gave the
+approval a plan records.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<p>An AI coding agent can do a lot of work between two messages from
+you. Two questions then matter: what was it allowed to do, and where
+should it have stopped? AGET, a public set of templates and scripts for
+work with AI coding agents, keeps the answers in project files:</p>
+<ul>
+<li><strong>Scope.</strong> State what the agent may decide alone and
+what needs approval.</li>
+<li><strong>Gates.</strong> Split larger work into gates. Each gate has
+an objective, deliverables, tests and a decision point, where a person
+is meant to say GO or NOGO.</li>
+<li><strong>Checks.</strong> Run a script on the plan before work
+starts, and another before the plan is marked complete.</li>
+</ul>
+<p>The scope part is written guidance. The plan part has scripts behind
+it. The example runs the plan check and the closing check.</p>
+<h2 id="how-it-works">How it works</h2>
+<p><strong>Scope files.</strong> The worker template, a starter project
+that you copy, has a <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/governance/CHARTER.md">charter</a>
+and a <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/governance/SCOPE_BOUNDARIES.md">scope
+boundaries file</a>. The second one has a table of decisions. For
+example, task execution is "Autonomous", while external communication
+"Requires approval". The <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-create-project/SKILL.md">create-project
+skill</a> tells the agent to read this file before it starts a plan, and
+to warn if the topic does not fit. We searched the Python and shell
+files of the core and of the 13 templates. Those that name the file
+check that it exists or write one; we found none that compares actual
+work with it.</p>
+<p><strong>Plan format.</strong> The <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_PROJECT_PLAN_SPEC.md">project
+plan specification</a> says what a plan and a gate contain. It requires
+every gate to have <a class="term-link" href="https://w3id.org/aget/vocab#Verification_Test" title="AGET Vocabulary · Verification Test">verification
+tests</a> and a decision point. Write the tests under a bold
+<code>**Verification Tests**</code> line: the plan check does not see
+the heading form that the specification shows (see below).</p>
+<p><strong>Plan check.</strong> <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_project_plan.py"><code>validate_project_plan.py</code></a>
+reads a plan and reports missing parts. With <code>--strict</code>, a
+gate without tests is an error. Without <code>--strict</code>, it is a
+warning. A missing decision point is a warning in both cases. This
+script is in the core repository, <code>aget-framework/aget</code>. None
+of the 13 templates ships it; all 13 ship the closing check below.</p>
+<p><strong>Closing check.</strong> <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/close_gate_check.py"><code>close_gate_check.py</code></a>
+looks for signs that a plan is unfinished, such as a gate that is still
+pending. The script reports and returns an exit code; it does not lock
+the plan. The template's <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-close-project/SKILL.md">close-project
+skill</a> tells the agent to run it before changing the plan's
+status.</p>
+<p><strong>How to write a step.</strong> Head it like
+<code>## Gate 2: Publish</code>, and directly below write
+<code>**Status**: Pending</code> (<code>**Gate_Status**: Pending</code>
+works too), with the colon after the bold marks. In our runs the closing
+check let an open step pass when its status read
+<code>**Status:** Pending</code> (the form the specification writes) or
+<code>Planned</code>, stood in a list item or below a sub-heading, or
+was missing, and when the heading read <code>## Gate 2 Publish</code>.
+The plan check did not see a gate headed
+<code>## Gate 2 - Publish</code>, <code>## Gate 2 Publish</code> or
+<code>### Gate 2: Publish</code>: with no test, each passed
+<code>--strict</code>.</p>
+<p><strong>Gate log.</strong> The core repository also has <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/run_gate.py"><code>run_gate.py</code></a>,
+which records finished gates and can refuse a gate when the earlier one
+you name has no pass on record. We read this script but did not use it
+in the example.</p>
+<h2 id="try-it">Try it</h2>
+<p>You need a POSIX shell such as bash or zsh, Git, Python 3 and network
+access for the clone. We ran it on macOS with Python 3.14.8 and 3.9.6;
+we did not try Linux. The example needs no Python packages, API key or
+AI model. It uses AGET release v3.40.2 (core commit
+<code>9f940004</code>). The example writes its files in one temporary
+folder, which you can delete afterwards; Apple's
+<code>/usr/bin/python3</code> also caches compiled files in
+<code>~/Library/Caches</code>.</p>
+<p>The first block clones the core repository and writes three versions
+of the same plan. The plan has two gates: draft a guide, then publish
+it.</p>
+<ul>
+<li><code>waiting</code>: the draft is complete and publishing is
+pending.</li>
+<li><code>untested</code>: the same, but the publishing gate has no
+test.</li>
+<li><code>finished</code>: both gates are marked complete.</li>
+</ul>
+<p>Run both blocks in order in one terminal session. On a Mac, paste
+into zsh, or save the blocks to a file and run it: the bash that comes
+with macOS can garble a paste of more than about 1,000 characters.</p>
+<pre class="bash"><code>work=$(mktemp -d)
+cd &quot;${work:?}&quot;
+git clone --quiet --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/aget.git &quot;${work:?}/aget&quot;
+cd &quot;${work:?}/aget&quot;
+
+python3 - &quot;${work:?}&quot; &lt;&lt;&#39;PY&#39;
+import sys
+from pathlib import Path
+
+fence = &quot;`&quot; * 3
+
+def gate(number, title, status, tested):
+    tests = (f&quot;**Verification Tests**\n\n{fence}bash\ntest -s guide.md\n&quot;
+             f&quot;# Expected: exit code 0\n{fence}\n\n&quot;) if tested else &quot;&quot;
+    return (f&quot;## Gate {number}: {title}\n\n&quot;
+            f&quot;**Objective**: {title}\n**Status**: {status}\n\n&quot;
+            f&quot;Deliverables:\n\n1. {title}\n\n{tests}&quot;
+            &quot;**Decision Point**: GO or NOGO from the project owner\n\n&quot;)
+
+def plan(second_status, tested=True):
+    return (&quot;# PROJECT_PLAN: Publish the user guide\n\n&quot;
+            &quot;**Version**: 1.0.0\n**Date**: 2026-12-23\n**Owner**: guide-owner\n&quot;
+            &quot;**Plan_Status**: In Progress\n\n&quot;
+            &quot;## Executive Summary\n\n&quot;
+            &quot;Draft the guide, then publish it when the owner says GO.\n\n&quot;
+            &quot;## Success Criteria\n\nThe guide is published.\n\n&quot;
+            &quot;## Risk Assessment\n\nRollback: take the page down.\n\n&quot;
+            + gate(1, &quot;Draft the guide&quot;, &quot;Complete&quot;, True)
+            + gate(2, &quot;Publish the guide&quot;, second_status, tested))
+
+plans = {
+    &quot;waiting&quot;: plan(&quot;Pending&quot;),
+    &quot;untested&quot;: plan(&quot;Pending&quot;, tested=False),
+    &quot;finished&quot;: plan(&quot;Complete&quot;),
+}
+for folder, text in plans.items():
+    target = Path(sys.argv[1]) / folder
+    target.mkdir()
+    (target / &quot;PROJECT_PLAN_guide.md&quot;).write_text(text)
+PY</code></pre>
+<p>The second block runs the plan check on the first two plans. It then
+asks the closing check whether the <code>waiting</code> and
+<code>finished</code> plans may start closing as complete.</p>
+<pre class="bash"><code>python3 -B verification/validate_project_plan.py --strict \
+  &quot;$work/waiting/PROJECT_PLAN_guide.md&quot; &gt; &quot;${work:?}/accepted.txt&quot;; accepted=$?
+python3 -B verification/validate_project_plan.py --strict \
+  &quot;$work/untested/PROJECT_PLAN_guide.md&quot; &gt; &quot;${work:?}/rejected.txt&quot;; rejected=$?
+python3 -B scripts/close_gate_check.py --phase entry --disposition Complete \
+  &quot;$work/waiting/PROJECT_PLAN_guide.md&quot; &gt; &quot;${work:?}/early.txt&quot;; early=$?
+python3 -B scripts/close_gate_check.py --phase entry --disposition Complete \
+  &quot;$work/finished/PROJECT_PLAN_guide.md&quot; &gt; &quot;${work:?}/ready.txt&quot;; ready=$?
+
+grep -o &#39;Gates missing.*&#39; &quot;$work/rejected.txt&quot;
+grep -ohE &#39;close-gate: (PASS|BLOCK)&#39; &quot;$work/early.txt&quot; &quot;$work/ready.txt&quot;
+echo &quot;exit codes: $accepted $rejected $early $ready&quot;
+
+if [ &quot;$accepted $rejected $early $ready&quot; = &quot;0 1 2 0&quot; ]; then
+  echo &quot;PASS: plan with tests accepted; gate without a test rejected; early close blocked; finished plan cleared.&quot;
+else
+  echo &quot;FAIL: unexpected exit codes&quot;
+  false
+fi</code></pre>
+<h3 id="expected-output">Expected output</h3>
+<p>Observed on December 25, 2026 with Python 3.14.8 on macOS, once in
+bash and once in zsh, each from an empty folder (exit code 0 both
+times).</p>
+<pre class="text"><code>Gates missing Verification Tests: ## Gate 2: Publish t
+close-gate: BLOCK
+close-gate: PASS
+exit codes: 0 1 2 0
+PASS: plan with tests accepted; gate without a test rejected; early close blocked; finished plan cleared.</code></pre>
+<p>Git may also print a tag warning and a note about a "detached HEAD"
+while cloning. They are harmless here.</p>
+<p>The scripts print more than this. The commands save the full output
+in the temporary folder and show only the lines that matter. The plan
+check shortens the gate title itself.</p>
+<p>The two refusals are the point of the example. The plan check
+returned 1 because the publishing gate had no test. The closing check
+returned 2 because publishing was still pending. The same closing check
+returned 0 once both gates said <code>Complete</code>.</p>
+<h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan with tests accepted</td>
+<td>The strict plan check reported no error for one small plan. It did
+print warnings; see below.</td>
+</tr>
+<tr>
+<td>Plan with a gate that has no written test rejected</td>
+<td>Removing one gate's tests changed the exit code from 0 to 1.</td>
+</tr>
+<tr>
+<td>Early close blocked</td>
+<td>One pending gate was enough for the closing check to return 2.</td>
+</tr>
+<tr>
+<td>Finished plan cleared</td>
+<td>With both gates marked complete, the closing check let closing start
+(0).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not shown</strong></p>
+<ul>
+<li>That the checks see every gate and every open step. The forms listed
+under "How it works" passed in our runs, among them the specification's
+own <code>**Status:** Pending</code>.</li>
+<li>That the sample plan meets the specification. It holds what these
+two scripts look for; the specification also asks for things such as a
+checklist in each gate.</li>
+<li>That the work was done. The scripts read the plan's text. They do
+not run the tests written in it. Changing the word <code>Pending</code>
+to <code>Complete</code> is all that separates the <code>waiting</code>
+plan from the <code>finished</code> one.</li>
+<li>That a person said GO. The scripts do not check who made a
+decision.</li>
+<li>That an agent is forced to use these scripts. The template's
+close-project skill tells it to run the closing check; no template skill
+names the plan check. The worker template's <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/settings.json">settings
+file</a> registers one hook, which is for something else, so nothing
+there stops a direct edit of a plan.</li>
+<li>That a plan written exactly as the specification shows will pass.
+The specification writes <code>### Verification Tests</code> as a
+heading. The plan check looks for the bold text
+<code>**Verification Tests**</code>, so a plan in the specification's
+form fails with <code>--strict</code>. All three plan templates in the
+core repository also fail the strict check as shipped: <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/templates/PROJECT_PLAN_TEMPLATE.md">one</a>,
+<a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/templates/TEMPLATE_PROJECT_PLAN.md">two</a>
+and the <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/templates/poc/RESEARCH_PROJECT_PLAN.template.md">research
+plan</a>.</li>
+<li>What closing itself needs. The closing check has a second phase, for
+after the closing record is written; the example does not run it.</li>
+<li>That every warning is right. The plan check uses the first
+<code>**Status**:</code> line it finds. In this example that line
+belongs to the first gate, so the saved output wrongly warns that the
+plan is marked complete.</li>
+<li>Use by a live <a class="term-link" href="https://w3id.org/aget/vocab#Aget_Agent" title="AGET Vocabulary · Aget Agent">Aget
+agent</a> or a group of agents. The example uses sample plans in a
+disposable folder.</li>
+</ul>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_PROJECT_PLAN_SPEC.md">Project
+plan specification</a>. Its own enforcement table still lists the plan
+check as "Planned" for the format and gate rules, although the script is
+in the release.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_project_plan.py">Plan
+check</a>, <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/close_gate_check.py">closing
+check</a> and <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/run_gate.py">gate
+log script</a>.</li>
+<li><a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/governance/SCOPE_BOUNDARIES.md">Worker
+scope boundaries</a> and <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/governance/CHARTER.md">charter</a>.</li>
+<li><a href="https://github.com/aget-framework/aget/tree/v3.40.2">AGET
+core at v3.40.2</a>, commit
+<code>9f9400043656bdb69db707cba0bd1afbf0fb366a</code>, and <a
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.2">worker
+template at v3.40.2</a>, commit
+<code>1394d88672d714a200d458c70957bc4407efaa7a</code>.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md">AGET
+v3.40.2 release notes</a>.</li>
+</ul>
+<h2 id="feedback-and-corrections">Feedback and corrections</h2>
+<p>If you find an error or cannot reproduce the result, <a
+href="https://github.com/aget-framework/aget/issues">open an issue</a>
+with the page URL, tag, Python version and observed result.</p>
+<h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>Drafted with Claude Code for AGET Framework. AGET Framework owns this
+guide and its corrections; the example uses publicly released Apache-2.0
+source. Before publication, the AI agent that prepared this guide ran
+the example as written in bash and zsh. An AI reviewer that did not
+write this page ran its commands on December 25, 2026, on macOS in bash
+and zsh, and got the printed output. Separate AI reviewers checked the
+text for accuracy, rights and readability.</p>
+<div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

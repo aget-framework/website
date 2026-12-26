@@ -36,12 +36,13 @@ cd template-supervisor-aget
 
 ### 2. Check the template
 
-From that folder, create an isolated Python environment, install the declared test dependency, and run the checks.
+From that folder, create an isolated Python environment, install the declared test dependency, and run the checks. If nothing runs, step 1 did not finish: repeat it first.
 
 ```
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
+test "${PWD##*/}" = template-supervisor-aget &&
+python3 -m venv .venv &&
+. .venv/bin/activate &&
+python -m pip install -r requirements.txt &&
 python -m pytest tests/ -q
 ```
 

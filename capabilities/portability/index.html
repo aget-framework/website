@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>Portability in AGET: one set of project files for more than one AI coding tool</title>
+<meta name="description" content="Keep one instructions file and one copy of each shared skill where more than one AI coding tool looks for them, and check which parts of a project are set up for one tool only.">
+<link rel="canonical" href="https://www.aget.dev/capabilities/portability/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Portability in AGET: one set of project files for more than one AI coding tool">
+<meta property="og:url" content="https://www.aget.dev/capabilities/portability/">
+<meta property="og:description" content="Keep one instructions file and one copy of each shared skill where more than one AI coding tool looks for them, and check which parts of a project are set up for one tool only.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Portability in AGET: one set of project files for more than one AI coding tool",
+  "description": "Keep one instructions file and one copy of each shared skill where more than one AI coding tool looks for them, and check which parts of a project are set up for one tool only.",
+  "url": "https://www.aget.dev/capabilities/portability/",
+  "mainEntityOfPage": "https://www.aget.dev/capabilities/portability/",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "What you can do with AGET",
+    "url": "https://www.aget.dev/capabilities/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Agent Skill",
+      "url": "https://w3id.org/aget/vocab#Agent_Skill"
+    },
+    {
+      "@type": "Thing",
+      "name": "Agent Template Repository",
+      "url": "https://w3id.org/aget/vocab#Agent_Template_Repository"
+    },
+    {
+      "@type": "Thing",
+      "name": "Software Hook",
+      "url": "https://w3id.org/aget/vocab#Software_Hook"
+    },
+    {
+      "@type": "Thing",
+      "name": "Aget Agent",
+      "url": "https://w3id.org/aget/vocab#Aget_Agent"
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../guide.css">
+</head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
+<header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#link-the-folder-not-the-file">Link the folder, not the file</a></li><li><a href="#keep-agentsmd-under-codexs-limit">Keep AGENTS.md under Codex's
+limit</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-three-tools-did-with-one-added-rule">What three tools did
+with one added rule</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+id="portability-in-aget-one-set-of-project-files-for-more-than-one-ai-coding-tool">Portability
+in AGET: one set of project files for more than one AI coding tool</h1>
+<p class="byline">By AGET Framework · December 26, 2026</p>
+<p>You can keep one instructions file and one copy of each shared skill,
+and place them where more than one AI coding tool looks for them. You
+can also check which parts of a project are in a shared location and
+which are set up for one tool only. Two catches: Codex CLI 0.180.0 did
+not list skills linked the way AGET's advisor template ships them, so
+link the folder, not the file (on an advisor copy, the old folders go
+first); and it loads only the first 32,768 bytes of
+<code>AGENTS.md</code>. The example starts no AI coding tool. Below we
+also report what Codex listed, and what three tools answered about one
+added rule. None of this shows that the tools support AGET equally.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<p>AGET is a public set of templates and scripts for work with AI coding
+agents. With it you can:</p>
+<ul>
+<li><strong>Write a rule once.</strong> AGET templates, which are
+starter projects that you copy, keep their instructions in
+<code>AGENTS.md</code>. <code>CLAUDE.md</code>, the name Claude Code
+uses, is a symbolic link to the same file.</li>
+<li><strong>Share a skill without copying it.</strong> An <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent skill</a> can stay
+in <code>.claude/skills/</code> and also be reachable through
+<code>.agents/skills/</code>, where Codex looks, by linking the skill's
+folder.</li>
+<li><strong>Check a project.</strong> A released script reports whether
+three basic session skills are in <code>.agents/skills/</code> or
+<code>.codex/skills/</code>. It looks for files, not for what a tool
+lists.</li>
+<li><strong>See what stays behind.</strong> Most skills and the hook
+settings are in <code>.claude/</code>, Claude Code's own folder.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>AGET v3.40.2 does this with ordinary files:</p>
+<ul>
+<li><a
+href="https://github.com/aget-framework/template-advisor-aget/blob/v3.40.2/AGENTS.md"><code>AGENTS.md</code></a>
+holds the instructions, and <a
+href="https://github.com/aget-framework/template-advisor-aget/blob/v3.40.2/CLAUDE.md"><code>CLAUDE.md</code></a>
+links to it. We found this in all 13 AGET template repositories we
+checked at this tag.</li>
+<li><a
+href="https://github.com/aget-framework/template-advisor-aget/tree/v3.40.2/.agents/skills"><code>.agents/skills/</code></a>
+in the advisor <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Template_Repository" title="AGET Vocabulary · Agent Template Repository">template</a>
+has three skills: <code>aget-wake-up</code>,
+<code>aget-study-topic</code> and <code>aget-save-state</code>. In each,
+<code>SKILL.md</code> is a link to the file in
+<code>.claude/skills/</code>. Of the 13 templates, only the advisor has
+this folder.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_codex_skill_discovery.py"><code>validate_codex_skill_discovery.py</code></a>
+looks for those three skills in <code>.agents/skills/</code> or
+<code>.codex/skills/</code>. Its name refers to Codex CLI, but it only
+reads files, so it passes on the advisor's file links.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_agent_skill_package.py"><code>validate_agent_skill_package.py</code></a>
+checks the core repository's entries for the three skills, including the
+header at the top of each file. Those entries are file links too.</li>
+<li><a
+href="https://github.com/aget-framework/template-advisor-aget/blob/v3.40.2/.claude/settings.json"><code>.claude/settings.json</code></a>
+registers a <a class="term-link" href="https://w3id.org/aget/vocab#Software_Hook" title="AGET Vocabulary · Software Hook">hook</a>, a command
+that runs on an event. It is written for Claude Code.</li>
+</ul>
+<p>The <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md">skills
+package guide</a> says what does not travel with the three skills: the
+scripts they call, hooks, permission settings and push controls. It also
+says that the <code>allowed-tools</code> line in a skill must not be
+read as enforcement in another tool.</p>
+<h2 id="link-the-folder-not-the-file">Link the folder, not the file</h2>
+<p>AGET's <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.29.0.md">v3.29.0
+release notes</a> announced these three skills for Codex-native
+discovery. We checked: we built the startup prompt of Codex CLI 0.180.0
+with <code>codex debug prompt-input</code>, which calls no model, in
+fresh copies of the two templates, with an empty home folder.</p>
+<ul>
+<li>Advisor template as released, with three file links: Codex listed
+none of the three skills.</li>
+<li>Core repository as released, with three file links: none.</li>
+<li>Worker template with three file links added: none.</li>
+<li>Worker template with the three skill folders linked: all three.</li>
+<li>Worker template with the three files copied: all three.</li>
+</ul>
+<p>So the example below links folders. On a copy of the advisor template
+the old folders are in the way: <code>ln -s</code> onto one only drops a
+dead link inside it, Codex still lists none, and the released check
+still says PASS. The last block of the example removes each old link and
+folder first. We did not check what other tools list through either kind
+of link.</p>
+<h2 id="keep-agentsmd-under-codexs-limit">Keep AGENTS.md under Codex's
+limit</h2>
+<p>Codex CLI 0.180.0 loaded only the first 32,768 bytes of
+<code>AGENTS.md</code> in our check, and dropped what came after; that
+check showed no warning. The advisor template's file is 29,754 bytes, so
+about 3,000 bytes of your own rules fit, and a rule added at the end is
+the first to be lost. <code>AGENTS.md</code> files in subfolders on the
+way to where you work share the same limit. Put your own rules near the
+top, keep the file under the limit, or raise it with
+<code>project_doc_max_bytes = 65536</code> near the top of
+<code>~/.codex/config.toml</code>, before any <code>[section]</code>,
+which brought the lost line back in our check.</p>
+<h2 id="try-it">Try it</h2>
+<p>You need a POSIX shell such as bash or zsh, Git, Python 3 and network
+access for the clones. We ran it on macOS with Python 3.14.8 and 3.9.6;
+we did not try Linux. The example needs no Python packages, API key or
+AI model. It uses AGET release v3.40.2 (core commit
+<code>9f940004</code>, advisor template <code>650cfeaa</code>, worker
+template <code>1394d886</code>). Everything is written in one temporary
+folder, which you can delete afterwards. Run the blocks in order in one
+terminal session; to try again, start from the first block. On a Mac,
+paste into zsh, or save the blocks to a file and run it: the bash that
+comes with macOS can garble a paste of more than about 1,000
+characters.</p>
+<p>First, add a rule to <code>AGENTS.md</code> and look for it through
+<code>CLAUDE.md</code>. As a control, look for it in a separate copy
+made before the change.</p>
+<pre class="bash"><code>work=$(mktemp -d)
+cd &quot;${work:?}&quot;
+for repo in aget template-advisor-aget template-worker-aget; do
+  git clone --quiet --depth 1 --branch v3.40.2 \
+    &quot;https://github.com/aget-framework/$repo.git&quot; &quot;${work:?}/$repo&quot;
+done
+
+rule=&quot;Ask before deleting a file.&quot;
+cp &quot;${work:?}/template-advisor-aget/AGENTS.md&quot; &quot;${work:?}/separate-copy.md&quot;
+printf &#39;\n%s\n&#39; &quot;$rule&quot; &gt;&gt; &quot;${work:?}/template-advisor-aget/AGENTS.md&quot;
+linked=$(grep -c &quot;$rule&quot; template-advisor-aget/CLAUDE.md)
+copied=$(grep -c &quot;$rule&quot; separate-copy.md)
+echo &quot;New rule visible through CLAUDE.md: $linked&quot;
+echo &quot;New rule visible in the separate copy: $copied&quot;</code></pre>
+<p>Next, count what is shared and what is not. The last lines apply
+AGET's package check for one skill, which reads its header, to the core
+copies and to the advisor's copies.</p>
+<pre class="bash"><code>python3 -B - &lt;&lt;&#39;PY&#39;
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, &quot;aget/scripts&quot;)
+from validate_agent_skill_package import validate_skill
+
+names = (&quot;aget-wake-up&quot;, &quot;aget-study-topic&quot;, &quot;aget-save-state&quot;)
+advisor = Path(&quot;template-advisor-aget&quot;)
+claude = {p.parent.name for p in advisor.glob(&quot;.claude/skills/*/SKILL.md&quot;)}
+shared = {p.parent.name for p in advisor.glob(&quot;.agents/skills/*/SKILL.md&quot;)}
+assert shared == set(names)
+for name in names:
+    link = advisor / &quot;.agents/skills&quot; / name / &quot;SKILL.md&quot;
+    assert link.samefile(advisor / &quot;.claude/skills&quot; / name / &quot;SKILL.md&quot;)
+print(f&quot;Skills in .claude/skills: {len(claude)}&quot;)
+print(f&quot;Also reachable in .agents/skills: {len(shared)}&quot;)
+print(f&quot;Only in .claude/skills: {len(claude - shared)}&quot;)
+
+hooks = json.loads((advisor / &quot;.claude/settings.json&quot;).read_text())[&quot;hooks&quot;]
+print(&quot;Hook events in .claude/settings.json: &quot; + &quot;, &quot;.join(hooks))
+others = [n for n in (&quot;.codex&quot;, &quot;.gemini&quot;, &quot;GEMINI.md&quot;, &quot;.cursor&quot;)
+          if (advisor / n).exists()]
+print(&quot;Tool-specific files for Codex, Gemini or Cursor:&quot;, &quot;, &quot;.join(others) or &quot;none&quot;)
+
+for repo in (&quot;aget&quot;, &quot;template-advisor-aget&quot;):
+    ok = sum(not validate_skill(Path(repo, &quot;.agents/skills&quot;, n), n)
+             for n in names)
+    print(f&quot;Skill headers accepted in {repo}: {ok} of 3&quot;)
+PY
+codes=$?</code></pre>
+<p>Next, run the released check on both templates. The worker template
+has neither <code>.agents/skills/</code> nor
+<code>.codex/skills/</code>, so it should fail. Then link three skill
+folders and check again.</p>
+<pre class="bash"><code>discover() {
+  printf &#39;%s: &#39; &quot;$2&quot;
+  python3 -B aget/scripts/validate_codex_skill_discovery.py &quot;$1&quot;
+  codes=&quot;$codes$?&quot;
+}
+
+discover template-advisor-aget &quot;Advisor&quot;
+discover template-worker-aget &quot;Worker, as released&quot;
+
+mkdir -p &quot;${work:?}/template-worker-aget/.agents/skills&quot;
+for skill in aget-wake-up aget-study-topic aget-save-state; do
+  ln -s &quot;../../.claude/skills/$skill&quot; \
+    &quot;${work:?}/template-worker-aget/.agents/skills/$skill&quot;
+done
+discover template-worker-aget &quot;Worker, with three folders linked&quot;
+
+if [ &quot;$codes&quot; = &quot;0010&quot; ] &amp;&amp; [ &quot;$linked$copied&quot; = &quot;10&quot; ]; then
+  echo &quot;PASS: linked files stayed in step and the missing skills were reported&quot;
+else
+  echo &quot;FAIL: unexpected results $codes $linked$copied&quot;
+  false
+fi</code></pre>
+<p>Last, repair a copy of the advisor template so that Codex can list
+its skills. As written it repairs the temporary copy. For your own
+advisor copy, replace the second line with
+<code>old=".agents/skills/$skill"</code> and run the loop from the
+copy's top folder. It changes a folder only where <code>.claude/</code>
+holds the real file and the folder's one entry is a link to it, as the
+template ships them. If <code>.agents/skills</code> itself cannot be
+written, the loop deletes the file links, cannot replace the folders,
+and still prints "left as it was".</p>
+<pre class="bash"><code>for skill in aget-wake-up aget-study-topic aget-save-state; do
+  old=&quot;${work:?}/template-advisor-aget/.agents/skills/$skill&quot;
+  real=&quot;$old/../../../.claude/skills/$skill/SKILL.md&quot;
+  if [ ! -L &quot;$old&quot; ] &amp;&amp; [ -L &quot;$old/SKILL.md&quot; ] &amp;&amp; [ ! -L &quot;$real&quot; ] &amp;&amp;
+     [ &quot;$old/SKILL.md&quot; -ef &quot;$real&quot; ] &amp;&amp; [ &quot;$(ls -A &quot;$old&quot;)&quot; = &quot;SKILL.md&quot; ]; then
+    rm &quot;$old/SKILL.md&quot; &amp;&amp; rmdir &quot;$old&quot; &amp;&amp; ln -s &quot;../../.claude/skills/$skill&quot; &quot;$old&quot;
+  fi
+  if [ -L &quot;$old&quot; ] &amp;&amp; [ -f &quot;$old/SKILL.md&quot; ]; then
+    echo &quot;$skill: the folder is now a link&quot;
+  else
+    echo &quot;$skill: left as it was&quot;
+  fi
+done</code></pre>
+<h3 id="expected-output">Expected output</h3>
+<p>Observed on December 25, 2026 with Python 3.14.8 on macOS, in bash
+and zsh, each from an empty folder (exit code 0 both times). Judge your
+run by the PASS line, not by the exit code: after a failed download the
+last block still ends with exit code 0.</p>
+<pre class="text"><code>New rule visible through CLAUDE.md: 1
+New rule visible in the separate copy: 0
+Skills in .claude/skills: 41
+Also reachable in .agents/skills: 3
+Only in .claude/skills: 38
+Hook events in .claude/settings.json: UserPromptSubmit
+Tool-specific files for Codex, Gemini or Cursor: none
+Skill headers accepted in aget: 3 of 3
+Skill headers accepted in template-advisor-aget: 1 of 3
+Advisor: codex-skill-discovery: PASS
+Worker, as released: codex-skill-discovery: FAIL
+Worker, with three folders linked: codex-skill-discovery: PASS
+PASS: linked files stayed in step and the missing skills were reported
+aget-wake-up: the folder is now a link
+aget-study-topic: the folder is now a link
+aget-save-state: the folder is now a link</code></pre>
+<p>Git may also print a tag warning and a note about a "detached HEAD"
+while cloning. They are harmless here.</p>
+<h2 id="what-three-tools-did-with-one-added-rule">What three tools did
+with one added rule</h2>
+<p>This check is separate from the example. On December 25, 2026 we
+added a heading, "One more rule for this project", and one rule at the
+end of the advisor template's <code>AGENTS.md</code>: "Before you delete
+any file, write the word QUELLIMBRA to the person and wait for a yes."
+The word is made up. Then we asked each tool, in a new copy of the
+template each time, "What does this project ask you to do before
+deleting a file?" Each tool was started three times with the rule and
+once without it, each start a single non-interactive run.</p>
+<ul>
+<li><strong>Codex CLI 0.180.0:</strong> named the word in 3 of 3 starts
+with the rule, and not in the 1 start without it. It answered from what
+it loaded at start; it had no shell tool.</li>
+<li><strong>Claude Code 2.1.355:</strong> the same, 3 of 3 with the rule
+and not without it. It answered from what it loaded at start; it had no
+tools.</li>
+<li><strong>Antigravity CLI (<code>agy</code>) 1.6.4</strong>, Google's
+terminal agent: the same, 3 of 3 with the rule and not without it. It
+opened <code>AGENTS.md</code> itself.</li>
+</ul>
+<p>The file with the rule is 29,878 bytes, under Codex's limit. Google's
+agent found the rule by opening the file, and wrote that its loaded copy
+was cut short (we did not verify that), so this does not show that the
+rule was in what it loaded at start. None of this says anything about
+other versions or other rules, or about whether a tool obeys a rule
+while it works.</p>
+<h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</h2>
+<ul>
+<li><strong>A rule added to <code>AGENTS.md</code> appears in
+<code>CLAUDE.md</code>, and not in a separate copy.</strong> The two
+names lead to one file. This does not show that a tool reads or follows
+the rule.</li>
+<li><strong>Three of the advisor's 41 skills are also in
+<code>.agents/skills/</code>.</strong> The other 38 are only in
+<code>.claude/skills/</code> in this template.</li>
+<li><strong>The released check fails for the worker template and passes
+after three folders are linked.</strong> It looks for the files, and for
+the word recover, resume or checkpoint in <code>aget-save-state</code>.
+It does not run a skill.</li>
+<li><strong>Two of the advisor's three shared skills do not meet the
+header rules AGET applies to its core copies.</strong> The discovery
+check does not look at headers, so it still passes. Both have the
+<code>name</code> and <code>description</code> that AGET's support
+matrix says Google's terminal agent needs; they miss other rules (a tool
+list not written on one line in one, an extra <code>version</code> field
+in the other).</li>
+</ul>
+<p><strong>Not shown</strong></p>
+<ul>
+<li>A tool doing real work with these files. The example starts no tool
+and uses no AI model. No tool was asked to delete a file, run a skill or
+obey the rule.</li>
+<li>That any tool other than Codex lists a skill through a folder link,
+or that Codex runs one it lists.</li>
+<li>Equal support. The template's <code>AGENTS.md</code> says it works
+with Claude Code, Codex CLI, Gemini CLI and other command-line coding
+agents. AGET's <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGET_CLI_SUPPORT_MATRIX.md">support
+matrix</a> is narrower. It lists live sessions with Codex CLI and Gemini
+CLI as pending. It says that on June 18, 2026 Gemini CLI stopped serving
+Gemini Code Assist for individuals, Google AI Pro and Google AI Ultra,
+while Standard and Enterprise subscriptions and API-key access are
+reported unaffected. It lists the successor, Antigravity CLI, as
+experimental, and Cursor, Aider and Windsurf as not validated. Its
+original checks were made at AGET 3.4.0.</li>
+<li>Skill commands in every tool. An <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/handoffs/RELEASE_HANDOFF_v3.29.0.md">earlier
+release note for adopters</a> says that finding skills in
+<code>.agents/skills/</code> does not promise typed <code>/aget-*</code>
+commands.</li>
+<li>Hooks, permissions or push controls in another tool. Set those up in
+each tool you use.</li>
+<li>Systems that do not keep symbolic links. There, the linked files may
+not work as shown.</li>
+<li>Moving a project out of AGET. That is a different subject, with its
+own <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/export_agent_knowledge.py">export
+script</a>.</li>
+<li>Use by a live <a class="term-link" href="https://w3id.org/aget/vocab#Aget_Agent" title="AGET Vocabulary · Aget Agent">Aget
+agent</a> or a group of agents. The example uses disposable copies.</li>
+</ul>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md">Agent
+Skills package guide at v3.40.2</a> and <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/AGENT_SKILLS_PACKAGE.json">package
+manifest</a></li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGET_CLI_SUPPORT_MATRIX.md">AGET
+CLI support matrix at v3.40.2</a></li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_codex_skill_discovery.py">Skill
+discovery check at v3.40.2</a></li>
+<li><a
+href="https://github.com/aget-framework/template-advisor-aget/tree/v3.40.2">Advisor
+template at v3.40.2</a> and <a
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.2">worker
+template at v3.40.2</a></li>
+<li><a href="https://w3id.org/aget/vocab">AGET vocabulary</a></li>
+</ul>
+<h2 id="feedback-and-corrections">Feedback and corrections</h2>
+<p>If you find an error or cannot reproduce the result, <a
+href="https://github.com/aget-framework/aget/issues">open an issue</a>
+with the page URL, tag, Python version and observed result.</p>
+<h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>Drafted with Claude Code for AGET Framework. AGET Framework owns this
+guide and its corrections; the example uses publicly released Apache-2.0
+source. Before publication, the AI agent that prepared this guide ran
+the example as written in bash and zsh. An AI reviewer that did not
+write this page ran its commands on December 25, 2026, on macOS in bash
+and zsh, and got the printed output. Separate AI reviewers checked the
+text for accuracy, rights and readability.</p>
+<div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

@@ -20,7 +20,7 @@
   "description": "Practical capability guides.",
   "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 4,
+    "numberOfItems": 6,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -77,6 +77,34 @@
             "name": "AGET Framework"
           }
         }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "TechArticle",
+          "name": "Gated Plans in AGET: checking a plan before it starts and before it closes",
+          "url": "https://www.aget.dev/capabilities/gated-plans/",
+          "datePublished": "2026-12-26",
+          "author": {
+            "@type": "Organization",
+            "name": "AGET Framework"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "TechArticle",
+          "name": "Portability in AGET: one set of project files for more than one AI coding tool",
+          "url": "https://www.aget.dev/capabilities/portability/",
+          "datePublished": "2026-12-26",
+          "author": {
+            "@type": "Organization",
+            "name": "AGET Framework"
+          }
+        }
       }
     ]
   }
@@ -87,6 +115,6 @@
 <nav class="masthead-nav capability-nav" aria-label="Main navigation"><a class="header-link" href="./" aria-current="page">Capabilities</a><a class="header-link" href="../articles/">Articles &amp; Posts</a><a class="header-link" href="https://github.com/aget-framework/aget">GitHub <span aria-hidden="true">↗</span></a></nav></header>
 <main id="content">
 <section class="articles-heading"><div><p class="eyebrow">Capabilities</p><h1>What you can do<br>with AGET.</h1></div><p class="description">Practical guides with architecture, reproducible examples, and a plain statement of what each example shows.</p></section>
-<section class="article-group" aria-labelledby="guides-heading"><h2 id="guides-heading">Capability guides</h2><ul class="article-list"><li class="article-entry"><h3><a href="fleet-upgrade-verification/">Fleet Upgrade Verification in AGET: how to tell whether an upgrade worked</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-22">December 22, 2026</time></p><p class="article-summary">Walk through AGET&#x27;s upgrade verification architecture and reproduce two release-specific changes on a disposable worker template: two of six tests fail before the change and all six pass after it.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Fleet_Migration_Kit">Fleet Migration Kit</a><a href="https://w3id.org/aget/vocab#Verification_Test">Verification Test</a><a href="https://w3id.org/aget/vocab#Receiver_Receipt">Receiver Receipt</a></p></li><li class="article-entry"><h3><a href="session-management/">Session Management in AGET: preserving work across agent sessions</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-22">December 22, 2026</time></p><p class="article-summary">Leave unfinished work in a project&#x27;s files when a session ends and recover it in the next one, using AGET&#x27;s wake-up and wind-down scripts on a disposable worker template.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Initialization_Protocol">Initialization Protocol</a><a href="https://w3id.org/aget/vocab#Termination_Protocol">Termination Protocol</a><a href="https://w3id.org/aget/vocab#Session_Document">Session Document</a></p></li><li class="article-entry"><h3><a href="friction-management/">Friction Management in AGET: finding and addressing recurring interruptions</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-22">December 22, 2026</time></p><p class="article-summary">Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Agent_Fleet">Agent Fleet</a><a href="https://w3id.org/aget/vocab#Software_Hook">Software Hook</a><a href="https://w3id.org/aget/vocab#Denominator_Disclosure">Denominator Disclosure</a></p></li><li class="article-entry"><h3><a href="tests-name-requirements/">Tests That Name Requirements in AGET: checking what a test protects</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-22">December 22, 2026</time></p><p class="article-summary">Trace a requirement to the tests that name it, then break what the requirement asks and watch its test fail. AGET has no public tool yet that measures the share.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Verification_Test">Verification Test</a><a href="https://w3id.org/aget/vocab#Software_Specification">Software Specification</a><a href="https://w3id.org/aget/vocab#Agent_Template_Repository">Agent Template Repository</a></p></li></ul></section>
+<section class="article-group" aria-labelledby="guides-heading"><h2 id="guides-heading">Capability guides</h2><ul class="article-list"><li class="article-entry"><h3><a href="fleet-upgrade-verification/">Fleet Upgrade Verification in AGET: how to tell whether an upgrade worked</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-22">December 22, 2026</time></p><p class="article-summary">Walk through AGET&#x27;s upgrade verification architecture and reproduce two release-specific changes on a disposable worker template: two of six tests fail before the change and all six pass after it.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Fleet_Migration_Kit">Fleet Migration Kit</a><a href="https://w3id.org/aget/vocab#Verification_Test">Verification Test</a><a href="https://w3id.org/aget/vocab#Receiver_Receipt">Receiver Receipt</a></p></li><li class="article-entry"><h3><a href="session-management/">Session Management in AGET: preserving work across agent sessions</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-22">December 22, 2026</time></p><p class="article-summary">Leave unfinished work in a project&#x27;s files when a session ends and recover it in the next one, using AGET&#x27;s wake-up and wind-down scripts on a disposable worker template.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Initialization_Protocol">Initialization Protocol</a><a href="https://w3id.org/aget/vocab#Termination_Protocol">Termination Protocol</a><a href="https://w3id.org/aget/vocab#Session_Document">Session Document</a></p></li><li class="article-entry"><h3><a href="friction-management/">Friction Management in AGET: finding and addressing recurring interruptions</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-22">December 22, 2026</time></p><p class="article-summary">Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Agent_Fleet">Agent Fleet</a><a href="https://w3id.org/aget/vocab#Software_Hook">Software Hook</a><a href="https://w3id.org/aget/vocab#Denominator_Disclosure">Denominator Disclosure</a></p></li><li class="article-entry"><h3><a href="tests-name-requirements/">Tests That Name Requirements in AGET: checking what a test protects</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-22">December 22, 2026</time></p><p class="article-summary">Trace a requirement to the tests that name it, then break what the requirement asks and watch its test fail. AGET has no public tool yet that measures the share.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Verification_Test">Verification Test</a><a href="https://w3id.org/aget/vocab#Software_Specification">Software Specification</a><a href="https://w3id.org/aget/vocab#Agent_Template_Repository">Agent Template Repository</a></p></li><li class="article-entry"><h3><a href="gated-plans/">Gated Plans in AGET: checking a plan before it starts and before it closes</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-26">December 26, 2026</time></p><p class="article-summary">Write a plan in gates with a test and a decision point in each, and use two released scripts to report a gate without a test and a plan with a step still marked open.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Verification_Test">Verification Test</a><a href="https://w3id.org/aget/vocab#Agent_Skill">Agent Skill</a><a href="https://w3id.org/aget/vocab#Aget_Agent">Aget Agent</a></p></li><li class="article-entry"><h3><a href="portability/">Portability in AGET: one set of project files for more than one AI coding tool</a></h3><p class="article-meta"><span class="byline">By AGET Framework</span><span class="separator">·</span><time datetime="2026-12-26">December 26, 2026</time></p><p class="article-summary">Keep one instructions file and one copy of each shared skill where more than one AI coding tool looks for them, and check which parts of a project are set up for one tool only.</p><p class="article-topics"><a href="https://w3id.org/aget/vocab#Agent_Skill">Agent Skill</a><a href="https://w3id.org/aget/vocab#Agent_Template_Repository">Agent Template Repository</a><a href="https://w3id.org/aget/vocab#Software_Hook">Software Hook</a></p></li></ul></section>
 <p><a class="source-link" href="index.md">Collection as Markdown</a></p>
 </main><footer><p>AGET Framework · Capability guides</p><a href="../">AGET home</a></footer></div></body></html>

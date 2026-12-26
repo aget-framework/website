@@ -1,6 +1,6 @@
 # Session Management in AGET: preserving work across agent sessions
 
-By AGET Framework · December 22, 2026
+By AGET Framework · December 22, 2026 · updated December 26, 2026
 
 **The promise:** AGET's session scripts save a handoff into a project's files when a plan is still open; at the next wake-up they list the unfinished plans and point to the handoff note, so a fresh coding session can find the unfinished work. In this guide we run [wake-up](https://w3id.org/aget/vocab#Initialization_Protocol), [wind-down](https://w3id.org/aget/vocab#Termination_Protocol) and wake-up again as scripts on the public worker template, with the work between them simulated by two sample plan files. No AI model took part, so the guide does not show that an agent understands or completes the recovered work. We also examine the architecture behind the continuity and the boundaries of the capability.
 
@@ -10,14 +10,14 @@ Suppose you and an AI coding agent have spent the afternoon drafting a document.
 
 An agent's conversation history is valuable, but a person's work often outlives a particular conversation. AGET provides a session lifecycle around the AI coding harness (the coding tool that runs the model) so that identity, intent, progress and unfinished work can be represented in the agent's project. This keeps the handoff inspectable by a person and available to a future agent with appropriate access to the same project.
 
-The [AGET Session Specification, version 1.3.0](https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SESSION_SPEC.md), defines procedures for initialization, context recovery, scope validation, finalization and handoff. Those procedures support a longer-lived human–AI collaboration. The architecture lets the project retain actionable context between sessions without requiring a particular AI vendor's transcript format to be the sole source of continuity.
+The [AGET Session Specification, version 1.3.0](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md), defines procedures for initialization, context recovery, scope validation, finalization and handoff. Those procedures support a longer-lived human–AI collaboration. The architecture lets the project retain actionable context between sessions without requiring a particular AI vendor's transcript format to be the sole source of continuity.
 
 ## What the capability comprises
 
 Session Management brings together several pieces of AGET. Each serves a distinct purpose during the lifecycle. The CAP-SESSION identifiers are requirement numbers in the session specification.
 
 - **Wake-up (CAP-SESSION-001).** Establish identity, framework version and relevant project context. The shipped script can display the unfinished work found in the most recent session note.
-- **[Context recovery](https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SESSION_SPEC.md?plain=1#L192-L202) (CAP-SESSION-002).** Recover prior decisions and relevant knowledge, including handoffs and the project's knowledge base. The agent can review the appropriate source when the work requires it.
+- **[Context recovery](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md?plain=1#L192-L202) (CAP-SESSION-002).** Recover prior decisions and relevant knowledge, including handoffs and the project's knowledge base. The agent can review the appropriate source when the work requires it.
 - **Scope validation (CAP-SESSION-003).** Recheck the purpose of the session when responsibilities expand, and defer execution that exceeds the approved scope.
 - **Wind-down and handoff (CAP-SESSION-004–006, 012).** Inspect health, outstanding project plans and working-tree changes. Where a handoff is required, write a [session document](https://w3id.org/aget/vocab#Session_Document) naming the outstanding work and any supplied notes.
 - **Session enrichment (CAP-SESSION-013).** The released close-session skill composes the wind-down procedure with triage, provenance recording and additional retrospective context. This is the richer agent-mediated close path; our demonstration below exercises its underlying canonical lifecycle scripts directly.
@@ -28,7 +28,7 @@ Session Management brings together several pieces of AGET. Each serves a distinc
 
 *Figure 1. Session Management architecture. The human and harness interact through a conversation. Lifecycle scripts inspect the persistent AGET project, and the agent uses its instructions, handoff and knowledge to reconstruct relevant context.*
 
-The Oct 8 [grounded AGET architecture views](https://github.com/aget-framework/aget/blob/v3.40.0/docs/architecture/grounded-views-2026-10-08/README.md) distinguish persistent Aget identity, working copy, runtime and collaboration session. Figure 1 is a simpler view of v3.40.0's lifecycle implementation. The source views state that their applicability to a numbered release is not established.
+The Oct 8 [grounded AGET architecture views](https://github.com/aget-framework/aget/blob/v3.40.2/docs/architecture/grounded-views-2026-10-08/README.md) distinguish persistent Aget identity, working copy, runtime and collaboration session. Figure 1 is a simpler view of v3.40.2's lifecycle implementation. The source views state that their applicability to a numbered release is not established.
 
 ### Identity and instructions
 
@@ -40,7 +40,7 @@ During wake-up, `scripts/wake_up.py` reads identity and version, examines projec
 
 The plan carries the project's work state. A `planning/PROJECT_PLAN_*.md` file with an in-progress status represents open work. A session document describes one sitting and can contain a Notes section and the outstanding plan references. The two records are linked by those references and serve different timescales: the plan persists through multiple sessions, while each session document records the context of a particular close.
 
-In the v3.40.0 wind-down implementation, the pending-plan scanner examines the top-level plan status. It recognizes several open statuses (including in progress, draft, pending and blocked), and excludes terminal statuses such as Complete. A plan with no status line in its first 30 lines is counted as pending if its text contains `IN_PROGRESS` or `IN PROGRESS` anywhere. When it finds pending work, the canonical script automatically invokes its session-document writer. Unless `--force` is given, wind-down skips entirely, writing no note, if any `session_*.md` file in `sessions/` was modified in the last 30 minutes. The writer creates a date-and-time-based filename under `sessions/`, recording agent/version metadata, handoff notes and the pending plan names. When the writer does run twice in the same minute (for example with `--force`), exclusive file creation prevents the second record from overwriting the first: it takes the next free suffix (`_2`, `_3` and so on).
+In the v3.40.2 wind-down implementation, the pending-plan scanner examines the top-level plan status. It recognizes several open statuses (including in progress, draft, pending and blocked), and excludes terminal statuses such as Complete. A plan with no status line in its first 30 lines is counted as pending if its text contains `IN_PROGRESS` or `IN PROGRESS` anywhere. When it finds pending work, the canonical script automatically invokes its session-document writer. Unless `--force` is given, wind-down skips entirely, writing no note, if any `session_*.md` file in `sessions/` was modified in the last 30 minutes. The writer creates a date-and-time-based filename under `sessions/`, recording agent/version metadata, handoff notes and the pending plan names. When the writer does run twice in the same minute (for example with `--force`), exclusive file creation prevents the second record from overwriting the first: it takes the next free suffix (`_2`, `_3` and so on).
 
 The receiving wake-up script selects the most recently modified appropriately named session note and extracts its `## Pending Work` section, subject to a default item limit of ten. It reports the relative source path, items and whether the summary was truncated. The session document itself stays available for a full read. These details matter because the summary is a discovery aid; the current plan and underlying artifacts remain the sources for the present work state.
 
@@ -65,7 +65,7 @@ The lifecycle has four practical stages.
 
 ## End-to-end demonstration: leave work and recover it
 
-This example was tested at AGET release v3.40.0. Run the blocks in order in one terminal session, because they share variables and the current directory.
+This example was tested at AGET release v3.40.2. Run the blocks in order in one terminal session, because they share variables and the current directory.
 
 The following walkthrough uses the released worker template rather than an isolated helper function. It runs the real wake-up and wind-down commands as separate processes. We create two simple synthetic project plans to test whether the lifecycle identifies incomplete work and excludes a completed item. You can run it without an AI API key or changing an existing agent's files. Requirements: Git, Python 3.10 or later, and network access to clone the public release. The commands below assume a POSIX shell on macOS or Linux.
 
@@ -73,23 +73,23 @@ The following walkthrough uses the released worker template rather than an isola
 
 ```bash
 demo_dir=$(mktemp -d)
-cd "$demo_dir"
-git clone --depth 1 --branch v3.40.0 \
+cd "${demo_dir:?}"
+git clone --depth 1 --branch v3.40.2 \
   https://github.com/aget-framework/template-worker-aget.git \
-  "$demo_dir/worker"
-cd "$demo_dir/worker"
+  "${demo_dir:?}/worker"
+cd "${demo_dir:?}/worker"
 git rev-parse HEAD
-python3 -B scripts/wake_up.py --json --pretty > "$demo_dir/wake-before.json"
+python3 -B scripts/wake_up.py --json --pretty > "${demo_dir:?}/wake-before.json"
 ```
 
-The tag resolves to commit `d04a116826d1224f887cb7a4bbb776b2e6c4fd3b`. Git prints a detached-HEAD notice and warnings such as `refs/tags/<tag> … is not a commit!` while cloning; they are harmless here. The first wake-up reports version `3.40.0` and an empty `pending_work.items` list because this fresh checkout has no prior session note. The released template is our starting environment; no script has been modified.
+The tag resolves to commit `1394d88672d714a200d458c70957bc4407efaa7a`. Git prints a detached-HEAD notice and warnings such as `refs/tags/<tag> … is not a commit!` while cloning; they are harmless here. The first wake-up reports version `3.40.2` and an empty `pending_work.items` list because this fresh checkout has no prior session note. The released template is our starting environment; no script has been modified.
 
 ### 2. Leave one plan in progress and one complete
 
 Imagine that the synthetic draft has been prepared and its review is still owed. Represent that state with an open plan. Add a completed plan as a deliberate control: the subsequent handoff should include only the open one.
 
 ```bash
-cat > planning/PROJECT_PLAN_session_demo.md <<'EOF'
+cat > "${demo_dir:?}/worker/planning/PROJECT_PLAN_session_demo.md" <<'EOF'
 # Session continuity demonstration
 
 **Plan_Status**: In Progress
@@ -100,7 +100,7 @@ cat > planning/PROJECT_PLAN_session_demo.md <<'EOF'
 - Check the links.
 EOF
 
-cat > planning/PROJECT_PLAN_completed_demo.md <<'EOF'
+cat > "${demo_dir:?}/worker/planning/PROJECT_PLAN_completed_demo.md" <<'EOF'
 # Completed comparison item
 
 **Plan_Status**: Complete
@@ -114,10 +114,10 @@ These are minimal fixture files for testing status discovery. An ordinary govern
 ```bash
 python3 -B scripts/wind_down.py --json --pretty \
   --notes 'Draft prepared. Next: review the draft and check the links.' \
-  > "$demo_dir/wind-down.json"
+  > "${demo_dir:?}/wind-down.json"
 ```
 
-The real program runs the health check and inspects the Git working tree. It detects the open project plan, triggers the mandatory handoff and writes the session document. In our run on December 22, 2026, the health check reported 14 of 14 checks passed and the command exited 0. It also reported uncommitted changes from the synthetic plans and the wind-down script's own lock file (`.aget/.wind_down.lock`). You should inspect your own reported health and working-tree status rather than assume they match these observed values.
+The real program runs the health check and inspects the Git working tree. It detects the open project plan, triggers the mandatory handoff and writes the session document. In our run on December 25, 2026, the health check reported 14 of 14 checks passed and the command exited 0. It also reported uncommitted changes from the synthetic plans and the wind-down script's own lock file (`.aget/.wind_down.lock`). You should inspect your own reported health and working-tree status rather than assume they match these observed values.
 
 The relevant fields in our close receipt were:
 
@@ -125,7 +125,7 @@ The relevant fields in our close receipt were:
 {
   "pending_work": ["PROJECT_PLAN_session_demo.md"],
   "mandatory_handoff": true,
-  "session_file": "sessions/session_2026-12-22_0931.md"
+  "session_file": "sessions/session_2026-12-25_1202.md"
 }
 ```
 
@@ -148,7 +148,7 @@ The detailed tasks are in the project plan and the handoff note. The automatic p
 After the previous process exits, run the normal wake-up entry point again. It reads the saved state from the project directory rather than receiving data in memory from the wind-down process.
 
 ```bash
-python3 -B scripts/wake_up.py --json --pretty > "$demo_dir/wake-after.json"
+python3 -B scripts/wake_up.py --json --pretty > "${demo_dir:?}/wake-after.json"
 
 python3 -B - "$demo_dir" <<'PY'
 import json
@@ -163,7 +163,7 @@ expected = ['PROJECT_PLAN_session_demo.md']
 note = Path(closed['session_file']).read_text()
 plan = (Path('planning') / expected[0]).read_text()
 
-assert before['version']['aget_version'] == '3.40.0'
+assert before['version']['aget_version'] == '3.40.2'
 assert before['pending_work']['items'] == []
 assert closed['mandatory_handoff'] is True
 assert closed['pending_work'] == expected
@@ -184,9 +184,9 @@ PASS: pending plan recovered; completed plan excluded; notes preserved.
 
 The receiving wake-up output identifies both the source file and the exact open plan. At that point, we can read `planning/PROJECT_PLAN_session_demo.md` and resume by reviewing the draft and checking links. The plan that was already complete has been left out of the handoff. This is an observable end-to-end property of the released lifecycle, independent of whether an AI tool offers conversation resumption.
 
-## What the v3.40.0 demonstration established
+## What the v3.40.2 demonstration established
 
-On December 22, 2026, we cloned the public tag and ran the three canonical lifecycle runs (wake-up, wind-down, wake-up) in separate processes using Python 3.14.8. The following are observations from the actual synthetic project, with the expected results fixed before checking the output.
+On December 25, 2026, we cloned the public tag and ran the three canonical lifecycle runs (wake-up, wind-down, wake-up) in separate processes using Python 3.14.8. The following are observations from the actual synthetic project, with the expected results fixed before checking the output.
 
 | Check | Expected | Observed |
 |---|---|---|
@@ -198,7 +198,7 @@ On December 22, 2026, we cloned the public tag and ran the three canonical lifec
 | New wake-up | Original source file and exact open plan | Both matched · PASS |
 | Process exit codes | Successful on this configured fixture | 0, 0, 0 · PASS (our run; the commands above do not print them) |
 
-This was a concrete miniature project workflow, including an ordinary health check, pending-plan scan, disk-backed session creation and subsequent discovery. It demonstrates the capability at the AGET script and file level. The supplied notes were written by us to construct the fixture; the test did not evaluate an AI model's ability to summarize a real conversation or act on the restored context. The full model-mediated continuity trial is a distinct next experiment. The run also does not show that release v3.40.0 has been used successfully by a live agent or fleet (a group of agents managed together).
+This was a concrete miniature project workflow, including an ordinary health check, pending-plan scan, disk-backed session creation and subsequent discovery. It demonstrates the capability at the AGET script and file level. The supplied notes were written by us to construct the fixture; the test did not evaluate an AI model's ability to summarize a real conversation or act on the restored context. The full model-mediated continuity trial is a distinct next experiment. The run also does not show that release v3.40.2 has been used successfully by a live agent or fleet (a group of agents managed together).
 
 ## Applying the capability in your own work
 
@@ -220,13 +220,13 @@ A useful follow-on trial is to give a fresh agent only the project copy and its 
 
 ## References and implementation
 
-- [AGET Session Specification v1.3.0 at the v3.40.0 release](https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SESSION_SPEC.md) — lifecycle, context recovery, scope, handoff structure and close-session composition.
-- [AGET grounded architecture views](https://github.com/aget-framework/aget/blob/v3.40.0/docs/architecture/grounded-views-2026-10-08/README.md) — conceptual distinction between identity, working copy, runtime and collaboration session; see the edition and evidence boundary on the source page.
-- [Worker template v3.40.0](https://github.com/aget-framework/template-worker-aget/tree/v3.40.0) — the released demonstration environment.
-- [Wake-up script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/scripts/wake_up.py) — initialization data and pending-work discovery.
-- [Wind-down script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/scripts/wind_down.py) — health observation, plan scanning, handoff writing and a guard against overlapping runs.
-- [AGET v3.40.0 release notes](https://github.com/aget-framework/aget/blob/v3.40.0/release-notes/v3.40.0.md) — release context and validation scope.
+- [AGET Session Specification v1.3.0 at the v3.40.2 release](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md) — lifecycle, context recovery, scope, handoff structure and close-session composition.
+- [AGET grounded architecture views](https://github.com/aget-framework/aget/blob/v3.40.2/docs/architecture/grounded-views-2026-10-08/README.md) — conceptual distinction between identity, working copy, runtime and collaboration session; see the edition and evidence boundary on the source page.
+- [Worker template v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2) — the released demonstration environment.
+- [Wake-up script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/wake_up.py) — initialization data and pending-work discovery.
+- [Wind-down script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/wind_down.py) — health observation, plan scanning, handoff writing and a guard against overlapping runs.
+- [AGET v3.40.2 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md) — release context and validation scope.
 
 ## Additional acknowledgements
 
-Drafted with OpenAI Codex for AGET Framework. The figures are newly drawn conceptual views of the referenced release behavior. The example was executed on a disposable checkout of the public v3.40.0 worker template; the verification statements above report that run by the authors. The example uses publicly released Apache-2.0 source. Before publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability.
+Drafted with OpenAI Codex for AGET Framework. The figures are newly drawn conceptual views of the referenced release behavior. The example was executed on a disposable checkout of the public v3.40.2 worker template; the verification statements above report that run by the authors. The example uses publicly released Apache-2.0 source. Before first publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. The update also keeps the commands from writing into your own folder if no temporary folder can be made.

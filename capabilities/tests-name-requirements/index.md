@@ -1,6 +1,6 @@
 # Tests That Name Requirements in AGET: checking what a test protects
 
-By AGET Framework · December 22, 2026
+By AGET Framework · December 22, 2026 · updated December 26, 2026
 
 You can trace a requirement to the tests that name it. You can then check that such a [verification test](https://w3id.org/aget/vocab#Verification_Test) detects a violation: break one thing the requirement asks and watch the test fail. This gives operators and maintainers of AI coding agents a concrete way to inspect that link. Two ratios could be measured: what share of requirements have a test naming them, and what share of tests name a requirement. AGET has no public tool yet that measures either. The example follows a public requirement through its test references and a deliberate break in a script.
 
@@ -8,7 +8,7 @@ You can trace a requirement to the tests that name it. You can then check that s
 
 Give each requirement an identifier in the [software specification](https://w3id.org/aget/vocab#Software_Specification), and have each test name the requirement it protects. Follow the link in both directions: search from the identifier to its tests, or read a test's identifier and return to the requirement.
 
-The [AGET Testing Specification at v3.40.0](https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_TESTING_SPEC.md) states:
+The [AGET Testing Specification at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_TESTING_SPEC.md) states:
 
 - CAP-TEST-001-02: “Contract tests SHALL trace to CAP requirements”
 - CAP-TEST-007-01: “The SYSTEM shall require all Contract_Tests to trace to at least one CAP requirement.”
@@ -21,7 +21,7 @@ The example below uses other tests. The security specification lists tests match
 
 ## Try it
 
-This example was tested at AGET release v3.40.0 (core `5cda1eec`, worker template `d04a1168`; full commits are in the sources list).
+This example was tested at AGET release v3.40.2 (core `9f940004`, worker template `1394d886`; full commits are in the sources list).
 
 You need a POSIX shell (macOS or Linux) with Git, curl, grep and cut, Python 3.10 or later (pytest 9.0.2 needs it; tested with 3.14.8), pytest 9.0.2 in a new virtual environment, and network access. These commands create the environment and a disposable copy of the public worker [agent template repository](https://w3id.org/aget/vocab#Agent_Template_Repository).
 
@@ -29,24 +29,25 @@ CAP-SEC-009-01 requires content-fingerprint calls to `hashlib.md5` or `hashlib.s
 
 ```bash
 work=$(mktemp -d)
-cd "$work"
-python3 -m venv "$work/venv"
+cd "${work:?}"
+python3 -m venv "${work:?}/venv"
 "$work/venv/bin/python" -m pip install --quiet pytest==9.0.2
-git clone --quiet --depth 1 --branch v3.40.0 \
-  https://github.com/aget-framework/template-worker-aget.git "$work/worker"
-cd "$work/worker"
-curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/v3.40.0/specs/AGET_SECURITY_SPEC.md | grep -n "CAP-SEC-009-0[12] " | cut -c1-200
+git clone --quiet --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/template-worker-aget.git "${work:?}/worker"
+cd "${work:?}/worker"
+curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/v3.40.2/specs/AGET_SECURITY_SPEC.md | grep -n "CAP-SEC-009-0[12] " | cut -c1-200
 grep -n "CAP-SEC-009" tests/*.py
 "$work/venv/bin/python" -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py
-python3 - <<'PY'
+python3 - "${work:?}/worker" <<'PY'
+import sys
 from pathlib import Path
-p = Path("scripts/fleet_scope.py")
+p = Path(sys.argv[1]) / "scripts/fleet_scope.py"
 s = p.read_text()
 old = "hashlib.md5(p.read_bytes(), usedforsecurity=False)"
 assert s.count(old) == 1
 p.write_text(s.replace(old, "hashlib.md5(p.read_bytes())"))
 PY
-git diff --stat
+git -C "${work:?}/worker" diff --stat
 "$work/venv/bin/python" -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py || echo "pytest exit $?"
 ```
 
@@ -79,7 +80,7 @@ The commands fetch the requirement text, find tests naming CAP-SEC-009 and run t
 
 | Observation | Scope |
 |---|---|
-| Requirement text | CAP-SEC-009-01 and CAP-SEC-009-02 are written in the public v3.40.0 security specification. |
+| Requirement text | CAP-SEC-009-01 and CAP-SEC-009-02 are written in the public v3.40.2 security specification. |
 | Requirement references | The three tests in the selected file name CAP-SEC-009-01 or CAP-SEC-009-02 in their docstrings. |
 | Initial run | All three tests in the selected file passed. |
 | Deliberate break | Removing the mark made the script-checking test fail; the other two passed. |
@@ -94,11 +95,11 @@ The commands fetch the requirement text, find tests naming CAP-SEC-009 and run t
 
 ## Sources and further reading
 
-- [AGET Testing Specification](https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_TESTING_SPEC.md) — traceability rules and enforcement status.
-- [AGET Security Specification](https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SECURITY_SPEC.md) — the two content-fingerprint requirements.
-- [Worker template at v3.40.0](https://github.com/aget-framework/template-worker-aget/tree/v3.40.0), commit `d04a116826d1224f887cb7a4bbb776b2e6c4fd3b`.
-- Tests naming CAP-SEC-009: [`test_fleet_scope_weak_hash_b324.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/tests/test_fleet_scope_weak_hash_b324.py) (detector, script scan and unchanged-digest checks) and [`test_sync_checker_weak_hash_b324.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/tests/test_sync_checker_weak_hash_b324.py).
-- [AGET v3.40.0 release notes](https://github.com/aget-framework/aget/blob/v3.40.0/release-notes/v3.40.0.md), core commit `5cda1eecd4bc0f3714f3216a8df8254cb6195f39`.
+- [AGET Testing Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_TESTING_SPEC.md) — traceability rules and enforcement status.
+- [AGET Security Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SECURITY_SPEC.md) — the two content-fingerprint requirements.
+- [Worker template at v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2), commit `1394d88672d714a200d458c70957bc4407efaa7a`.
+- Tests naming CAP-SEC-009: [`test_fleet_scope_weak_hash_b324.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_fleet_scope_weak_hash_b324.py) (detector, script scan and unchanged-digest checks) and [`test_sync_checker_weak_hash_b324.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_sync_checker_weak_hash_b324.py).
+- [AGET v3.40.2 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md), core commit `9f9400043656bdb69db707cba0bd1afbf0fb366a`.
 - [Fleet upgrade verification companion guide](https://www.aget.dev/capabilities/fleet-upgrade-verification/) — related use of the same test file.
 
 ## Feedback and corrections
@@ -107,4 +108,4 @@ If you find an error or cannot reproduce the result, [open an issue](https://git
 
 ## Additional acknowledgements
 
-Drafted with OpenAI Codex for AGET Framework. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source and tests. Before publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability.
+Drafted with OpenAI Codex for AGET Framework. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source and tests. Before first publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. The update also keeps the commands from writing into your own folder if no temporary folder can be made.

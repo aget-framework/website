@@ -48,3 +48,4 @@
   .article h2 { font-size: 23px; } .article pre { padding: 13px; font-size: 12px; } .article-masthead .wordmark-note { display: none; }
   .capability-nav { gap: 0 12px; } .capability-nav .header-link { padding: 6px 0; }
 }
+.article td, .article th, .article td code, .article td a { overflow-wrap: break-word; }
