@@ -12,7 +12,7 @@ import sys
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("core", type=Path, help="public aget repository at v3.40.0")
+    parser.add_argument("core", type=Path, help="public aget repository at v3.40.2")
     parser.add_argument("output", type=Path, help="new disposable output directory outside any repository")
     args = parser.parse_args()
     core, folder = args.core.resolve(), args.output.resolve()
@@ -31,7 +31,7 @@ def main():
         return result.stdout
 
     pin = run(["git", "rev-parse", "HEAD"], core).strip()
-    assert pin == "5cda1eecd4bc0f3714f3216a8df8254cb6195f39", "Use the public v3.40.0 tag"
+    assert pin == "9f9400043656bdb69db707cba0bd1afbf0fb366a", "Use the public v3.40.2 tag"
     folder.mkdir(parents=True)
     report_dir = folder / "reports"
     report_dir.mkdir()

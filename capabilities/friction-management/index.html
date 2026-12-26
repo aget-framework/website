@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/friction-management/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/friction-management/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-26",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -75,12 +75,12 @@
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do-with-friction-management">What you can do with
 friction management</a></li><li><a href="#architecture-from-the-member-to-the-decision-maker">Architecture:
 from the member to the decision maker</a></li><li><a href="#end-to-end-demonstration-two-members-successive-reviews">End-to-end
-demonstration: two members, successive reviews</a></li><li><a href="#what-the-v3400-demonstration-established">What the v3.40.0
+demonstration: two members, successive reviews</a></li><li><a href="#what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</a></li><li><a href="#apply-the-capability-to-your-agents">Apply the capability to
 your agents</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="friction-management-in-aget-finding-and-addressing-recurring-interruptions">Friction
 Management in AGET: finding and addressing recurring interruptions</h1>
-<p class="byline">By AGET Framework · December 22, 2026</p>
+<p class="byline">By AGET Framework · December 22, 2026 · updated December 26, 2026</p>
 <p>When an agent repeatedly stops to request information, recover from
 an interrupted tool, or perform a manual setup, its operator has a
 decision to make. Which interruptions deserve engineering work? Which
@@ -88,7 +88,7 @@ protect a consequential decision? AGET's friction management capability
 makes these events durable, supports classification by their value, and
 produces a comparative review across agents. This guide walks through
 the architecture and reproduces a complete capture-to-review cycle using
-the public v3.40.0 code.</p>
+the public v3.40.2 code.</p>
 <h2 id="what-you-can-do-with-friction-management">What you can do with
 friction management</h2>
 <p>Imagine operating two persistent agents that share some tools but
@@ -99,7 +99,7 @@ the stalls and the approvals all sound like inconveniences. A decision
 based on that impression risks spending engineering time on the wrong
 problem or weakening an important control.</p>
 <p>The <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L813-L836">friction
+href="https://github.com/aget-framework/aget/blob/v3.40.2/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L813-L836">friction
 reduction strategy</a> treats recurring interruptions as observations
 that can inform action. The framework provides a route to capture them
 close to their occurrence, a durable classification record, and a
@@ -108,7 +108,7 @@ coverage. The resulting report can inform the next improvement decision
 in an <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Fleet" title="AGET Vocabulary · Agent Fleet">agent fleet</a>,
 a collection of agents organized and managed together.</p>
 <p><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L867-L875">Friction
+href="https://github.com/aget-framework/aget/blob/v3.40.2/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L867-L875">Friction
 triage</a> sorts each interruption into one of three value classes.
 Avoidable friction is a repeated inconvenience that can be reduced
 without sacrificing a necessary control. Structural-healthy friction is
@@ -120,7 +120,7 @@ classification, the protocol defaults to owed. The distinction
 determines which remediation is appropriate.</p>
 <p>Consider the example of an approval at the point an agent proposes a
 consequential operation. The operator may find it repetitive, but <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L839-L866">healthy
+href="https://github.com/aget-framework/aget/blob/v3.40.2/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L839-L866">healthy
 friction</a> means a calibrated mandatory checkpoint where the human
 retains a decision. A review can identify opportunities to improve how
 that approval is presented while preserving its authority function. A
@@ -128,7 +128,7 @@ redundant initialization step has a different remediation path, perhaps
 a change to an adapter or setup script.</p>
 <p>The released capability gives these concepts operational
 representations in the <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md">AGET
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md">AGET
 Friction Specification</a>, including the captured event, review ledger,
 decision classes, review scope and completeness requirements. The
 particular interruption and its cause come from operator or agent
@@ -154,7 +154,7 @@ interruption</h3>
 observed event and records a framed capture in
 <code>sessions/friction_captures.md</code>. Each completed capture
 receives a durable <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L48">capture
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L48">capture
 identifier</a>, a timestamp and its captured content. The capture is
 evidence that something occurred during the agent's work. It preserves
 material that would otherwise disappear from an ephemeral conversation
@@ -162,7 +162,7 @@ or tool result.</p>
 <p>A <a class="term-link" href="https://w3id.org/aget/vocab#Software_Hook" title="AGET Vocabulary · Software Hook">software
 hook</a> can supply an observation when a user submits a prompt
 containing a <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L40-L41">friction
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L40-L41">friction
 marker</a> (a typed prefix such as <code>note friction:</code>).
 Capturing from the runtime requires the relevant integration to be
 installed and configured; the worker template (the public starting
@@ -188,7 +188,7 @@ traceability</h3>
 <p>The <code>triage</code> operation in
 <code>friction_review_ext.py</code> joins the original observation to a
 reviewed entry in the member’s <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L49">decision
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L49">decision
 log</a>, <code>.aget/logs/friction_ledger.jsonl</code>. Triage records
 facts such as cause, value class, mitigation status and whether the
 cause is within the organization's reach. The capture identifier
@@ -203,11 +203,11 @@ the initial interruption has passed.</p>
 <h3 id="reconcile-the-expected-population">Reconcile the expected
 population</h3>
 <p>At review time, a supervisor supplies an explicit <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L51">member
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L51">member
 inventory</a> of source locations. The review routine reads captures and
 ledger entries from those locations, tracks previously observed records
 and checkpoints in an external <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md?plain=1#L52">custody
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L52">custody
 record</a>, and evaluates the available evidence. The first authorized
 review establishes a baseline. Until that baseline exists, the reviewer
 cannot infer complete observation of the fleet from the files it
@@ -223,7 +223,7 @@ disclosure</a>: the report's coverage needs to be intelligible together
 with its results.</p>
 <h3 id="produce-a-decision-oriented-report">Produce a decision-oriented
 report</h3>
-<p>The v3.40.0 weekly reporter, which is included in the core checkout
+<p>The v3.40.2 weekly reporter, which is included in the core checkout
 used here, consumes the review JSON and renders a dated Markdown report
 with a JSON sidecar. It compares results with an earlier report,
 includes coverage status and the pending work queue, and provides a
@@ -248,7 +248,7 @@ the underlying observations.</p>
 id="end-to-end-demonstration-two-members-successive-reviews">End-to-end
 demonstration: two members, successive reviews</h2>
 <p>This runnable demonstration uses synthetic agents named alpha and
-beta in temporary Git repositories. It copies the public v3.40.0 capture
+beta in temporary Git repositories. It copies the public v3.40.2 capture
 and triage scripts into the two synthetic members and runs the review
 and weekly-report scripts from the core checkout, each as a separate
 process. Dates on the reports are deliberately assigned to successive
@@ -258,17 +258,17 @@ alt="Workflow from unavailable pre-baseline state through two complete comparati
 available evidence path and the unavailable-member path. Two complete
 follow-up reports establish an observable change in ordering.</figcaption></figure>
 <h3 id="reproduce-the-example">Reproduce the example</h3>
-<p>This example was tested at AGET release v3.40.0.</p>
+<p>This example was tested at AGET release v3.40.2.</p>
 <p>Use Git and Python 3.10 or later on macOS or Linux; no other Python
 packages are needed. The original run used Python 3.14.8. The tagged
 framework revision is
-<code>5cda1eecd4bc0f3714f3216a8df8254cb6195f39</code>. Save the
+<code>9f9400043656bdb69db707cba0bd1afbf0fb366a</code>. Save the
 companion <a href="demo.py">demo.py</a> in your current directory and
 run:</p>
 <pre class="bash"><code>work=$(mktemp -d)
-git clone --depth 1 --branch v3.40.0 \
-  https://github.com/aget-framework/aget.git &quot;$work/aget&quot;
-python3 -B demo.py &quot;$work/aget&quot; &quot;$work/example&quot;</code></pre>
+git clone --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/aget.git &quot;${work:?}/aget&quot;
+python3 -B demo.py &quot;${work:?}/aget&quot; &quot;${work:?}/example&quot;</code></pre>
 <p>The output directory is a new fixture, separate from any operator's
 agents; the reports are written to <code>$work/example/reports/</code>.
 Git prints a detached-HEAD notice and warnings such as
@@ -351,13 +351,13 @@ First follow-up: COMPLETE leader: repeat-setup
 Second follow-up: COMPLETE leader: tool-stall
 Missing member: INCOMPLETE [&#39;beta&#39;]
 PASS: repeat delivery recovered its ID; pending item visible; rank changed; missing ledger named.</code></pre>
-<p>The command exited successfully on December 22, 2026. The generated
-<a href="example-report.md">complete report</a> and <a
-href="example-incomplete-report.md">incomplete report</a> show the
-comparative ranking and the evidence coverage in context. The exact
-fields in the sidecars and the source script provide further inspection
-routes.</p>
-<h2 id="what-the-v3400-demonstration-established">What the v3.40.0
+<p>The command exited successfully on December 25, 2026. The <a
+href="example-report.md">complete report</a> and <a
+href="example-incomplete-report.md">incomplete report</a>, generated at
+v3.40.0 on December 22, show the comparative ranking and the evidence
+coverage in context. The exact fields in the sidecars and the source
+script provide further inspection routes.</p>
+<span id="what-the-v3400-demonstration-established"></span><h2 id="what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</h2>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
@@ -389,8 +389,8 @@ unavailable member and incomplete report.</td>
 </tr>
 <tr>
 <td>Release-specific operation</td>
-<td>The released v3.40.0 programs generated those observations and
-report artifacts.</td>
+<td>The released v3.40.2 programs produced those observations in the
+December 25 run.</td>
 </tr>
 </tbody>
 </table></div>
@@ -401,7 +401,7 @@ saved by remediation nor the quality of an individual triage decision.
 Each cause in this fixture is observed by one member, so the
 cross-member part of the ranking (reach above 1) is not exercised. Live
 hook integration and recurring operation across an actual fleet require
-their own observed evidence; the run does not show that release v3.40.0
+their own observed evidence; the run does not show that release v3.40.2
 has been used successfully by a live agent or fleet. The example uses
 publicly released Apache-2.0 source. Report completeness refers to the
 declared population and custody state of the review.</p>
@@ -437,15 +437,15 @@ existence of the package.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul>
 <li><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/release-notes/v3.40.0.md">AGET
-v3.40.0 release notes</a></li>
+href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md">AGET
+v3.40.2 release notes</a></li>
 <li><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_FRICTION_SPEC.md">AGET
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md">AGET
 Friction Specification</a> — capture, triage, review and completeness
 contract.</li>
 <li><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml">Public
-concept ontology, v3.40.0</a> — definitions of the friction strategy,
+href="https://github.com/aget-framework/aget/blob/v3.40.2/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml">Public
+concept ontology, v3.40.2</a> — definitions of the friction strategy,
 healthy friction and friction triage.</li>
 <li><a href="https://w3id.org/aget/vocab">AGET public vocabulary</a> —
 stable published terminology.</li>
@@ -453,7 +453,10 @@ stable published terminology.</li>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
 <p>Drafted with OpenAI Codex for AGET Framework. The figures depict the
 referenced release architecture and the constructed demonstration.
-Before publication, an independent AI reviewer ran the example as
+Before first publication, an independent AI reviewer ran the example as
 written, and separate AI reviewers checked the text for accuracy, rights
-and readability.</p>
+and readability. For the update of December 26, the AI agent that
+prepared it ran the example again, and separate AI reviewers read the
+changed sentences. The update also keeps the commands from writing into
+your own folder if no temporary folder can be made.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

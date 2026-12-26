@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/tests-name-requirements/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/tests-name-requirements/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-26",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -67,7 +67,7 @@
 what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="tests-that-name-requirements-in-aget-checking-what-a-test-protects">Tests
 That Name Requirements in AGET: checking what a test protects</h1>
-<p class="byline">By AGET Framework · December 22, 2026</p>
+<p class="byline">By AGET Framework · December 22, 2026 · updated December 26, 2026</p>
 <p>You can trace a requirement to the tests that name it. You can then
 check that such a <a class="term-link" href="https://w3id.org/aget/vocab#Verification_Test" title="AGET Vocabulary · Verification Test">verification
 test</a> detects a violation: break one thing the requirement asks and
@@ -83,8 +83,8 @@ specification</a>, and have each test name the requirement it protects.
 Follow the link in both directions: search from the identifier to its
 tests, or read a test's identifier and return to the requirement.</p>
 <p>The <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_TESTING_SPEC.md">AGET
-Testing Specification at v3.40.0</a> states:</p>
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_TESTING_SPEC.md">AGET
+Testing Specification at v3.40.2</a> states:</p>
 <ul>
 <li>CAP-TEST-001-02: “Contract tests SHALL trace to CAP
 requirements”</li>
@@ -115,8 +115,8 @@ testing specification asks of contract tests; the
 require this of them, so the example shows the practice and does not
 show that AGET meets CAP-TEST-001-02.</p>
 <h2 id="try-it">Try it</h2>
-<p>This example was tested at AGET release v3.40.0 (core
-<code>5cda1eec</code>, worker template <code>d04a1168</code>; full
+<p>This example was tested at AGET release v3.40.2 (core
+<code>9f940004</code>, worker template <code>1394d886</code>; full
 commits are in the sources list).</p>
 <p>You need a POSIX shell (macOS or Linux) with Git, curl, grep and cut,
 Python 3.10 or later (pytest 9.0.2 needs it; tested with 3.14.8), pytest
@@ -130,24 +130,25 @@ value to stay unchanged. The <code>grep</code> in the commands also
 finds tests for <code>scripts/sync_checker.py</code>, but the commands
 run only <code>tests/test_fleet_scope_weak_hash_b324.py</code>.</p>
 <pre class="bash"><code>work=$(mktemp -d)
-cd &quot;$work&quot;
-python3 -m venv &quot;$work/venv&quot;
+cd &quot;${work:?}&quot;
+python3 -m venv &quot;${work:?}/venv&quot;
 &quot;$work/venv/bin/python&quot; -m pip install --quiet pytest==9.0.2
-git clone --quiet --depth 1 --branch v3.40.0 \
-  https://github.com/aget-framework/template-worker-aget.git &quot;$work/worker&quot;
-cd &quot;$work/worker&quot;
-curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/v3.40.0/specs/AGET_SECURITY_SPEC.md | grep -n &quot;CAP-SEC-009-0[12] &quot; | cut -c1-200
+git clone --quiet --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/template-worker-aget.git &quot;${work:?}/worker&quot;
+cd &quot;${work:?}/worker&quot;
+curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/v3.40.2/specs/AGET_SECURITY_SPEC.md | grep -n &quot;CAP-SEC-009-0[12] &quot; | cut -c1-200
 grep -n &quot;CAP-SEC-009&quot; tests/*.py
 &quot;$work/venv/bin/python&quot; -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py
-python3 - &lt;&lt;&#39;PY&#39;
+python3 - &quot;${work:?}/worker&quot; &lt;&lt;&#39;PY&#39;
+import sys
 from pathlib import Path
-p = Path(&quot;scripts/fleet_scope.py&quot;)
+p = Path(sys.argv[1]) / &quot;scripts/fleet_scope.py&quot;
 s = p.read_text()
 old = &quot;hashlib.md5(p.read_bytes(), usedforsecurity=False)&quot;
 assert s.count(old) == 1
 p.write_text(s.replace(old, &quot;hashlib.md5(p.read_bytes())&quot;))
 PY
-git diff --stat
+git -C &quot;${work:?}/worker&quot; diff --stat
 &quot;$work/venv/bin/python&quot; -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py || echo &quot;pytest exit $?&quot;</code></pre>
 <h3 id="observed-output">Observed output</h3>
 <p>The output is shortened to the lines that matter: pip, pytest and git
@@ -194,7 +195,7 @@ what it does not show</h2>
 <tbody>
 <tr>
 <td>Requirement text</td>
-<td>CAP-SEC-009-01 and CAP-SEC-009-02 are written in the public v3.40.0
+<td>CAP-SEC-009-01 and CAP-SEC-009-02 are written in the public v3.40.2
 security specification.</td>
 </tr>
 <tr>
@@ -236,25 +237,25 @@ exist in the release, and some tests, such as
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul>
 <li><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_TESTING_SPEC.md">AGET
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_TESTING_SPEC.md">AGET
 Testing Specification</a> — traceability rules and enforcement
 status.</li>
 <li><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/specs/AGET_SECURITY_SPEC.md">AGET
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SECURITY_SPEC.md">AGET
 Security Specification</a> — the two content-fingerprint
 requirements.</li>
 <li><a
-href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.0">Worker
-template at v3.40.0</a>, commit
-<code>d04a116826d1224f887cb7a4bbb776b2e6c4fd3b</code>.</li>
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.2">Worker
+template at v3.40.2</a>, commit
+<code>1394d88672d714a200d458c70957bc4407efaa7a</code>.</li>
 <li>Tests naming CAP-SEC-009: <a
-href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/tests/test_fleet_scope_weak_hash_b324.py"><code>test_fleet_scope_weak_hash_b324.py</code></a>
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_fleet_scope_weak_hash_b324.py"><code>test_fleet_scope_weak_hash_b324.py</code></a>
 (detector, script scan and unchanged-digest checks) and <a
-href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.0/tests/test_sync_checker_weak_hash_b324.py"><code>test_sync_checker_weak_hash_b324.py</code></a>.</li>
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_sync_checker_weak_hash_b324.py"><code>test_sync_checker_weak_hash_b324.py</code></a>.</li>
 <li><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/release-notes/v3.40.0.md">AGET
-v3.40.0 release notes</a>, core commit
-<code>5cda1eecd4bc0f3714f3216a8df8254cb6195f39</code>.</li>
+href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md">AGET
+v3.40.2 release notes</a>, core commit
+<code>9f9400043656bdb69db707cba0bd1afbf0fb366a</code>.</li>
 <li><a
 href="https://www.aget.dev/capabilities/fleet-upgrade-verification/">Fleet
 upgrade verification companion guide</a> — related use of the same test
@@ -268,7 +269,11 @@ result.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
 <p>Drafted with OpenAI Codex for AGET Framework. AGET Framework owns
 this guide and its corrections; the example uses publicly released
-Apache-2.0 source and tests. Before publication, an independent AI
+Apache-2.0 source and tests. Before first publication, an independent AI
 reviewer ran the example as written, and separate AI reviewers checked
-the text for accuracy, rights and readability.</p>
+the text for accuracy, rights and readability. For the update of
+December 26, the AI agent that prepared it ran the example again, and
+separate AI reviewers read the changed sentences. The update also keeps
+the commands from writing into your own folder if no temporary folder
+can be made.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

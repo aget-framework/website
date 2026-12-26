@@ -62,10 +62,11 @@ cd template-supervisor-aget</code></pre>
           </li>
           <li>
             <span class="start-number" aria-hidden="true">02</span>
-            <div><h3>Check the template</h3><p>From that folder, create an isolated Python environment, install the declared test dependency, and run the checks.</p>
-              <pre aria-label="Prepare the Python environment and run template checks"><code>python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
+            <div><h3>Check the template</h3><p>From that folder, create an isolated Python environment, install the declared test dependency, and run the checks. If nothing runs, step 1 did not finish: repeat it first.</p>
+              <pre aria-label="Prepare the Python environment and run template checks"><code>test "${PWD##*/}" = template-supervisor-aget &amp;&amp;
+python3 -m venv .venv &amp;&amp;
+. .venv/bin/activate &amp;&amp;
+python -m pip install -r requirements.txt &amp;&amp;
 python -m pytest tests/ -q</code></pre>
               <p class="check-note"><strong>Ready to continue:</strong> the test summary shows no failures. Some checks may be skipped. If a check fails or a tool is missing, pause and ask your coding assistant to explain the error before continuing.</p>
             </div>
