@@ -1,8 +1,8 @@
 # Session Management in AGET: preserving work across agent sessions
 
-By AGET Framework · December 22, 2026 · updated December 26, 2026
+By AGET Framework · December 22, 2026 · updated December 29, 2026
 
-**The promise:** AGET's session scripts save a handoff into a project's files when a plan is still open; at the next wake-up they list the unfinished plans and point to the handoff note, so a fresh coding session can find the unfinished work. In this guide we run [wake-up](https://w3id.org/aget/vocab#Initialization_Protocol), [wind-down](https://w3id.org/aget/vocab#Termination_Protocol) and wake-up again as scripts on the public worker template, with the work between them simulated by two sample plan files. No AI model took part, so the guide does not show that an agent understands or completes the recovered work. We also examine the architecture behind the continuity and the boundaries of the capability.
+**The promise:** AGET's session scripts save a handoff into a project's files when a plan is still open; at the next wake-up they list the unfinished plans and point to the handoff note, so a fresh coding session can find the unfinished work. In this guide we run [wake-up](https://w3id.org/aget/vocab#Initialization_Protocol), [wind-down](https://w3id.org/aget/vocab#Termination_Protocol) and wake-up again as scripts on the public worker template, with the work between them simulated by two sample plan files. The example uses no AI model, so the guide does not show that an agent understands or completes the recovered work. We also examine the architecture behind the continuity and the boundaries of the capability.
 
 ## Why session boundaries matter
 
@@ -60,12 +60,12 @@ The lifecycle has four practical stages.
 
 1. **Start.** A human initiates work, and the agent invokes wake-up. Identity, version and the recent pending-work summary establish the starting point. The agent checks the mandate (the work you have authorized it to do) and the current plan.
 2. **Work.** The agent and human take decisions, change project artifacts and update the plan. A plan reference is useful only if its contents reflect the state of the work. Important outcomes and explicit deferrals belong in durable project records.
-3. **Close.** At wind-down the canonical program checks health, scans plans and inspects the working tree. If pending work exists it writes a session note. The ordinary procedure also returns a summary of the close, which identifies warnings and incomplete work.
+3. **Close.** At wind-down the canonical program checks health, scans plans and inspects the working tree. If pending work exists and no session note was changed in the last 30 minutes, it writes one. The ordinary procedure also returns a summary of the close, which identifies warnings and incomplete work.
 4. **Recover.** A later session invokes wake-up against the same persistent project. The source note and pending-work list tell the receiving agent where to look. It reads the notes and plan, inspects the actual work and decides with the human what to do next.
 
 ## End-to-end demonstration: leave work and recover it
 
-This example was tested at AGET release v3.40.2. Run the blocks in order in one terminal session, because they share variables and the current directory.
+This example was tested at AGET release v3.40.2. Run the blocks in order in one terminal session, because they share variables and the current directory; to try again, start from the first block.
 
 The following walkthrough uses the released worker template rather than an isolated helper function. It runs the real wake-up and wind-down commands as separate processes. We create two simple synthetic project plans to test whether the lifecycle identifies incomplete work and excludes a completed item. You can run it without an AI API key or changing an existing agent's files. Requirements: Git, Python 3.10 or later, and network access to clone the public release. The commands below assume a POSIX shell on macOS or Linux.
 
@@ -182,7 +182,7 @@ Expected outcome:
 PASS: pending plan recovered; completed plan excluded; notes preserved.
 ```
 
-The receiving wake-up output identifies both the source file and the exact open plan. At that point, we can read `planning/PROJECT_PLAN_session_demo.md` and resume by reviewing the draft and checking links. The plan that was already complete has been left out of the handoff. This is an observable end-to-end property of the released lifecycle, independent of whether an AI tool offers conversation resumption.
+The receiving wake-up output identifies both the source file and the exact open plan. At that point, we can read `planning/PROJECT_PLAN_session_demo.md`, which says what is left: review the draft and check the links. (In this example the draft itself is imagined.) The plan that was already complete has been left out of the handoff. This is an observable end-to-end property of the released lifecycle, independent of whether an AI tool offers conversation resumption.
 
 ## What the v3.40.2 demonstration established
 
@@ -202,6 +202,8 @@ This was a concrete miniature project workflow, including an ordinary health che
 
 ## Applying the capability in your own work
 
+The worker template's [quick start](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start) shows how to make a new project with these scripts; adding them to a project you already have is not covered here.
+
 Ask your agent to capture the work's intent, decisions, supporting artifacts, outstanding items and next authorized action. Record any deferrals or outstanding approvals explicitly.
 
 When you return, start with wake-up, then have the receiving agent read the referenced session document and project plan. Ask it to state the outstanding work and identify any uncertainty before continuing. Inspect the current artifact or run the appropriate verification when its state could have changed. An old note may say a test is pending even though a different session has already performed it. The current evidence resolves that question.
@@ -213,7 +215,7 @@ The same files could support a change of harness or machine if the intended proj
 - **Discovery vs complete context.** Wake-up extracts a bounded summary from the most recently modified session note. It can truncate a long list, and a newly modified old note may affect which source is selected. Read the full handoff and current plan when completeness matters.
 - **Persistence vs correctness.** A durable file can preserve incomplete, stale or incorrect information. Context recovery requires source checks and applicable authority before executing consequential work.
 - **Project continuity vs runtime continuity.** The demonstration exercised released project lifecycle commands. Vendor transcript discovery, full transcript availability, and the ability to resume that exact conversation require independent checks specific to the harness.
-- **Recent-note guard and notes.** Wind-down defers to a session note written in the last 30 minutes and exits without writing a new one unless `--force` is given, so run the demonstration in a new temporary directory, as the commands do. Text passed with `--notes` is saved only in the session document, which wind-down writes when it finds open plans; with no open plan, or when the guard applies, the notes are not saved.
+- **Recent-note guard and notes.** Wind-down defers to a session note written in the last 30 minutes and exits without writing a new one unless `--force` is given, so run the demonstration in a new temporary directory, as the commands do. Wind-down writes the text of `--notes` into the project only when it finds open plans. With no open plan the text appears only in the `--json` output; when the guard applies, it is not recorded at all. To see whether your notes were saved, look for a file name after `session_file` (with `--json`) or `Session Note` (without).
 - **Structural vs semantic validation.** The completed-plan control and 14/14 health checks establish the observed behavior of this fixture. They do not show that a fresh AI model can recover all the human's intent, nor that it did the remaining work correctly.
 
 A useful follow-on trial is to give a fresh agent only the project copy and its handoff, ask it to recover the next authorized task, then compare its interpretation and work to a human-defined expected result.
@@ -229,4 +231,4 @@ A useful follow-on trial is to give a fresh agent only the project copy and its 
 
 ## Additional acknowledgements
 
-Drafted with OpenAI Codex for AGET Framework. The figures are newly drawn conceptual views of the referenced release behavior. The example was executed on a disposable checkout of the public v3.40.2 worker template; the verification statements above report that run by the authors. The example uses publicly released Apache-2.0 source. Before first publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. The update also keeps the commands from writing into your own folder if no temporary folder can be made.
+Drafted with OpenAI Codex for AGET Framework. The figures are newly drawn conceptual views of the referenced release behavior. The example was executed on a disposable checkout of the public v3.40.2 worker template; the verification statements above report that run by the authors. The example uses publicly released Apache-2.0 source. Before first publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. The update also keeps the commands from writing into your own folder if no temporary folder can be made. The update of December 29 corrects what is said about `--notes` and about when a note is written, and names one more limit; for it, an AI agent ran the example again on December 26, on a local copy of the public release, and a separate AI reviewer read the changed sentences.

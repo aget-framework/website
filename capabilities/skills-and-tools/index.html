@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>Skills and Tools in AGET: reading the steps an agent gets and checking them after an edit</title>
+<meta name="description" content="Open a skill as plain text, run the script it names yourself, and use three released checks to find a missing file, a missing skill or a changed text.">
+<link rel="canonical" href="https://www.aget.dev/capabilities/skills-and-tools/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skills and Tools in AGET: reading the steps an agent gets and checking them after an edit">
+<meta property="og:url" content="https://www.aget.dev/capabilities/skills-and-tools/">
+<meta property="og:description" content="Open a skill as plain text, run the script it names yourself, and use three released checks to find a missing file, a missing skill or a changed text.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Skills and Tools in AGET: reading the steps an agent gets and checking them after an edit",
+  "description": "Open a skill as plain text, run the script it names yourself, and use three released checks to find a missing file, a missing skill or a changed text.",
+  "url": "https://www.aget.dev/capabilities/skills-and-tools/",
+  "mainEntityOfPage": "https://www.aget.dev/capabilities/skills-and-tools/",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "What you can do with AGET",
+    "url": "https://www.aget.dev/capabilities/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Agent Skill",
+      "url": "https://w3id.org/aget/vocab#Agent_Skill"
+    },
+    {
+      "@type": "Thing",
+      "name": "Slash Command",
+      "url": "https://w3id.org/aget/vocab#Slash_Command"
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../guide.css">
+</head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
+<header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+id="skills-and-tools-in-aget-reading-the-steps-an-agent-gets-and-checking-them-after-an-edit">Skills
+and Tools in AGET: reading the steps an agent gets and checking them
+after an edit</h1>
+<p class="byline">By AGET Framework · December 29, 2026</p>
+<p>You can read the steps that an AI coding agent gets for a task,
+because they are a plain text file, and you can run the script they name
+yourself. After an edit, you can check whether the text still points to
+things that exist. AGET is a public set of templates and scripts for
+work with AI coding agents; it calls such a text file a skill. The
+example takes one command out of a skill, runs it, and then breaks the
+skill on purpose to see what three of AGET's checks report. It uses no
+AI model, so it does not show that an agent follows the steps.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<p>Two things are easy to confuse:</p>
+<ul>
+<li><strong>A skill</strong>, or <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent skill</a>, is text:
+steps for an agent, which reads them and decides what to do.</li>
+<li><strong>A tool</strong>, in this guide, is a script. It works the
+same way whether an agent or a person starts it.</li>
+</ul>
+<p>Because the one is text and the other an ordinary program, you
+can:</p>
+<ul>
+<li><strong>Read the steps first.</strong> See what the agent will be
+told before you let it start.</li>
+<li><strong>Run the script yourself.</strong> Look at the result without
+an agent in between.</li>
+<li><strong>Find a file that is missing.</strong> The file check looks
+up <code>.md</code>, <code>.py</code>, <code>.yaml</code> and
+<code>.json</code> files that a skill names and reports those that are
+not there. It works on your own project too.</li>
+<li><strong>Find a skill that is missing.</strong> The route check
+reports a skill that sends the agent on to another skill that does not
+exist.</li>
+<li><strong>Notice an edit.</strong> AGET's repository holds a
+fingerprint of three of its skills, and the package check tells you
+whether their text still matches it.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p><strong>Where they are.</strong> Each skill has its own folder with
+one main file. The folders are in <code>.claude/skills/</code>, inside
+the folder of Claude Code. Some skills also call a script:</p>
+<pre class="text"><code>.claude/skills/aget-study-topic/SKILL.md    the steps
+scripts/study_topic.py                      the script that the steps call</code></pre>
+<p>AGET has 13 templates, which are starter projects that you copy. The
+<a
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.2/.claude/skills">worker
+template</a> has 39 skills. The core repository,
+<code>aget-framework/aget</code>, holds the shared scripts and
+specifications and has 63 skills.</p>
+<p><strong>How a skill is called.</strong> In an AI coding tool that
+supports it, you type the skill's name as a <a class="term-link" href="https://w3id.org/aget/vocab#Slash_Command" title="AGET Vocabulary · Slash Command">slash command</a>, such
+as <code>/aget-study-topic release</code>. The <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/.claude/skills/aget-study-topic/SKILL.md">skill
+text</a> tells the agent to run <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/study_topic.py"><code>scripts/study_topic.py</code></a>
+with your topic. That script searches the project's notes, plans and
+specifications for it.</p>
+<p><strong>The file check.</strong> <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/validation/validate_skill_dependencies.py"><code>validate_skill_dependencies.py</code></a>
+looks in a skill for paths of files, such as
+<code>scripts/study_topic.py</code>, and says which of these files are
+missing. You can point it at any project; <a
+href="#in-your-own-project">what it sees and what it does not</a> is
+below.</p>
+<p><strong>The route check.</strong> Skills often send the agent on to
+another skill by its name, such as <code>/aget-wake-up</code>. AGET
+calls such a name a route. <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/check_skill_route_contract.py"><code>check_skill_route_contract.py</code></a>
+reads all skills of the repository it lies in. When a name has no skill
+folder, it fails and quotes the line, unless the line itself says that
+the skill is only planned or the like (see the limits below).</p>
+<p><strong>The package check.</strong> Three core skills,
+<code>aget-wake-up</code>, <code>aget-study-topic</code> and
+<code>aget-save-state</code>, are also offered as a <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md">package</a>,
+in a format meant for other AI coding tools too. A <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/AGENT_SKILLS_PACKAGE.json">list</a>
+holds a SHA-256 digest of each, a fingerprint that changes when the file
+changes. <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_agent_skill_package.py"><code>validate_agent_skill_package.py</code></a>
+compares the files with the list. It also checks the few lines at the
+top of each file, such as name and description, and whether scripts
+called as <code>python3 scripts/...</code> exist. The example shows only
+the fingerprint part.</p>
+<p>All three checks are in the core repository. No template has the
+route check or the package check, and the worker template has only an
+older copy of the file check.</p>
+<p>The <a
+href="https://www.aget.dev/capabilities/portability/">portability
+guide</a> uses the same three packaged skills. It is about where an AI
+coding tool looks for a skill; this guide is about what the skill
+says.</p>
+<h2 id="try-it">Try it</h2>
+<p>You need a terminal with bash or zsh, Git, Python 3.9 or later and an
+internet connection; the example takes about 20 MB of disk.
+<code>git --version</code> and <code>python3 --version</code> show what
+you have. We ran it on macOS with Python 3.14.8 and 3.9.6; we did not
+try Linux. The example needs no Python packages, API key or AI model. It
+uses AGET release v3.40.2 (core commit <code>9f940004</code>).</p>
+<p>Everything is written in one new temporary folder.
+<code>echo "$work"</code> prints where it is; keep it until you are done
+with this page. In the commands, <code>${work:?}</code> stands for that
+folder and stops the command if there is none, and <code>-B</code> keeps
+Python from writing cache files. Paste one block at a time, in order,
+into the same terminal window, and wait until each has finished.</p>
+<p>First, get a copy of the core repository and look up the command in
+the skill. This runs nothing from the copy yet.</p>
+<pre class="bash"><code>work=$(mktemp -d)
+cd &quot;${work:?}&quot;
+git clone --quiet --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/aget.git &quot;${work:?}/demo/aget&quot;
+cd &quot;${work:?}/demo/aget&quot;
+
+echo &quot;The skill tells the agent to run:&quot;
+grep -m 1 &#39;^python3 scripts/&#39; .claude/skills/aget-study-topic/SKILL.md</code></pre>
+<p>Now you can read both files before anything runs:
+<code>cat .claude/skills/aget-study-topic/SKILL.md</code> prints the
+whole skill, and <code>cat scripts/study_topic.py</code> prints the
+script. Then run the command yourself. The script's whole answer goes
+into <code>study.txt</code> in the temporary folder; the last line shows
+how many files it found.</p>
+<pre class="bash"><code>echo &quot;We run it ourselves with the topic release:&quot;
+python3 -B scripts/study_topic.py --topic &quot;release&quot; &gt; &quot;${work:?}/study.txt&quot;
+grep &#39;^Found&#39; &quot;${work:?}/study.txt&quot;</code></pre>
+<p>Next, keep a copy of the skill and run the three checks on the
+release as it is. At the end of the lines, <code>grep</code> picks the
+lines that matter, and <code>cut</code> leaves off two long
+fingerprints.</p>
+<pre class="bash"><code>cp .claude/skills/aget-study-topic/SKILL.md &quot;${work:?}/original.md&quot;
+echo &quot;--- as released&quot;
+python3 -B validation/validate_skill_dependencies.py --verbose \
+  --skill .claude/skills/aget-study-topic | grep -F &#39;[&#39;
+python3 -B scripts/check_skill_route_contract.py | grep -E &#39;^(PASS|FAIL)|SKILL.md:&#39;
+python3 -B scripts/validate_agent_skill_package.py | cut -c 1-41</code></pre>
+<p>Add a harmless line to the skill in the temporary folder and run the
+same checks:</p>
+<pre class="bash"><code>echo &quot;--- with a harmless line&quot;
+echo &#39;Read the result twice.&#39; \
+  &gt;&gt; &quot;${work:?}/demo/aget/.claude/skills/aget-study-topic/SKILL.md&quot;
+python3 -B validation/validate_skill_dependencies.py --verbose \
+  --skill .claude/skills/aget-study-topic | grep -F &#39;[&#39;
+python3 -B scripts/check_skill_route_contract.py | grep -E &#39;^(PASS|FAIL)|SKILL.md:&#39;
+python3 -B scripts/validate_agent_skill_package.py | cut -c 1-41</code></pre>
+<p>Add a line that names a skill and a script that do not exist:</p>
+<pre class="bash"><code>echo &quot;--- with two names that lead nowhere&quot;
+echo &#39;Then run /aget-brew-coffee and `scripts/brew_coffee.py`.&#39; \
+  &gt;&gt; &quot;${work:?}/demo/aget/.claude/skills/aget-study-topic/SKILL.md&quot;
+python3 -B validation/validate_skill_dependencies.py --verbose \
+  --skill .claude/skills/aget-study-topic | grep -F &#39;[&#39;
+python3 -B scripts/check_skill_route_contract.py | grep -E &#39;^(PASS|FAIL)|SKILL.md:&#39;
+python3 -B scripts/validate_agent_skill_package.py | cut -c 1-41</code></pre>
+<p>Put the original back and check once more:</p>
+<pre class="bash"><code>echo &quot;--- with the original put back&quot;
+cp &quot;${work:?}/original.md&quot; \
+  &quot;${work:?}/demo/aget/.claude/skills/aget-study-topic/SKILL.md&quot;
+python3 -B validation/validate_skill_dependencies.py --verbose \
+  --skill .claude/skills/aget-study-topic | grep -F &#39;[&#39;
+python3 -B scripts/check_skill_route_contract.py | grep -E &#39;^(PASS|FAIL)|SKILL.md:&#39;
+python3 -B scripts/validate_agent_skill_package.py | cut -c 1-41</code></pre>
+<h3 id="expected-output">Expected output</h3>
+<p>Observed on December 26, 2026 with Python 3.14.8 on macOS, in bash
+and zsh, each from an empty folder, with a local copy of the public
+release in place of the download. The FAIL and MISSING lines belong
+there: they are the point of the example. "Unhedged" means that the line
+has no word such as "future" or "planned"; see the limits below.</p>
+<pre class="text"><code>The skill tells the agent to run:
+python3 scripts/study_topic.py --topic &quot;$ARGUMENTS&quot;
+We run it ourselves with the topic release:
+Found **65** related artifacts:
+--- as released
+    [EXISTS] scripts/study_topic.py
+PASS — every unhedged route reference resolves.
+Agent Skills package: PASS (3 skills)
+--- with a harmless line
+    [EXISTS] scripts/study_topic.py
+PASS — every unhedged route reference resolves.
+Agent Skills package: FAIL (3 skills)
+  FAIL: aget-study-topic: sha256 mismatch
+--- with two names that lead nowhere
+    [MISSING] scripts/brew_coffee.py
+    [EXISTS] scripts/study_topic.py
+FAIL — 1 route(s) promised without hedge and absent:
+      aget-study-topic/SKILL.md:140: Then run /aget-brew-coffee and `scripts/brew_coffee.py`.
+Agent Skills package: FAIL (3 skills)
+  FAIL: aget-study-topic: sha256 mismatch
+--- with the original put back
+    [EXISTS] scripts/study_topic.py
+PASS — every unhedged route reference resolves.
+Agent Skills package: PASS (3 skills)</code></pre>
+<p>Git may also print a tag warning and a note about a "detached HEAD"
+while cloning. They are harmless here. A line that begins with
+<code>fatal:</code> is not: then the download failed, and you start
+again with the first block.</p>
+<p>The checks answer different questions. The file check and the route
+check let the harmless line pass and name the script and the skill that
+are not there. The package check notices every change in the text of the
+three packaged skills, also a harmless one, but not a change inside the
+scripts that they call. It cannot say whether a change is good.</p>
+<h3 id="in-your-own-project">In your own project</h3>
+<p><strong>Any project with skills in
+<code>.claude/skills/</code>.</strong> They need not come from AGET.
+First see which skills there are, with your own folder instead of
+<code>~/my-project</code>:</p>
+<pre class="text"><code>ls ~/my-project/.claude/skills</code></pre>
+<p>If there is no such folder, your skills may be in another one, such
+as <code>.agents/skills</code>: then use that name in the commands below
+too. Now run the file check from the temporary copy, in the same
+terminal window as the example; the first block of the example is
+enough. Write your own folder in both places instead of
+<code>~/my-project</code>, and one of the listed names instead of
+<code>my-skill</code>. The check only reads.</p>
+<pre class="text"><code>cd &quot;${work:?}/demo/aget&quot;
+python3 -B validation/validate_skill_dependencies.py --verbose \
+  --base-dir ~/my-project --skill ~/my-project/.claude/skills/my-skill</code></pre>
+<p>For each path that it finds it prints a line with
+<code>[EXISTS]</code> or <code>[MISSING]</code>. It sees paths that
+stand alone between backquotes, contain a folder and end in
+<code>.md</code>, <code>.py</code>, <code>.yaml</code> or
+<code>.json</code>. As a rule it says nothing about shell or JavaScript
+files, <code>.yml</code> files, names without a folder, or paths with
+<code>../</code>.</p>
+<p>It looks up the paths from the folder after <code>--base-dir</code>.
+If a skill names files from its own folder, such as
+<code>references/guide.md</code>, they are shown as
+<code>[MISSING]</code> although they are there. Then run the check a
+second time with the skill's folder after <code>--base-dir</code>, and
+look closer at the paths that are missing both times:</p>
+<pre class="text"><code>python3 -B validation/validate_skill_dependencies.py --verbose \
+  --base-dir ~/my-project/.claude/skills/my-skill \
+  --skill ~/my-project/.claude/skills/my-skill</code></pre>
+<p>If the check says <code>No SKILL.md found</code>, look at the folder
+and the name again. If it says <code>No file dependencies found</code>,
+it saw no path. In both cases the PASS at the end means nothing.</p>
+<p>The file check is a single script that needs nothing else from AGET,
+so you can copy it to a folder of your own and keep it.</p>
+<p><strong>A project made from an AGET template.</strong> Read a skill,
+then run the command it names, again with your own folder instead of
+<code>~/my-project</code>, and with your own topic:</p>
+<pre class="text"><code>cd ~/my-project &amp;&amp; cat .claude/skills/aget-study-topic/SKILL.md
+cd ~/my-project &amp;&amp; python3 scripts/study_topic.py --topic &quot;release&quot;</code></pre>
+<p>All 13 templates have this skill and its script. In our run on a new
+copy of the worker template, these commands changed no file. If you have
+no such project yet, <a href="https://www.aget.dev/#start">the home
+page</a> shows how to get one.</p>
+<p>When you are done with this page, type <code>echo "$work"</code> to
+see the name of the temporary folder, then <code>cd ~</code>, and delete
+that folder.</p>
+<h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The command in the skill runs, with our topic filled in</td>
+<td>One skill and one topic, run as a terminal command and not by
+calling the skill in an AI coding tool</td>
+</tr>
+<tr>
+<td>A missing script and a missing skill are reported</td>
+<td>One added line in one skill</td>
+</tr>
+<tr>
+<td>A changed skill no longer matches its fingerprint</td>
+<td>One of the three packaged skills</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not shown</strong></p>
+<ul>
+<li>That an agent follows the steps. The example asks no AI model to do
+so. A skill is an instruction, not a control.</li>
+<li>That the file check sees every file. Besides the limits named <a
+href="#in-your-own-project">above</a>, it skips paths that look like
+examples or placeholders, and it finds some paths without backquotes,
+but only in folders that AGET uses, such as <code>specs/</code>. Where
+the text has only the full command,
+<code>python3 scripts/study_topic.py --topic release</code>, it sees
+nothing. A command between backquotes that ends with the file name, such
+as <code>python3 scripts/study_topic.py</code>, it reports as missing
+even if the script is there. In the worker template we found three
+skills that tell the agent to run a script that is not there, and the
+check reports it for none of the three:
+<code>aget-analyze-ontology</code> (<code>record_invocation.py</code>),
+<code>aget-close-project</code>
+(<code>generate_project_plan_index.py</code>) and
+<code>aget-propose-initiative</code>
+(<code>validate_initiative_proposal.py</code>). So read a skill before
+you rely on it.</li>
+<li>That everything the file check reports matters. For all 39 skills of
+a new worker copy it reports 80 of 114 references as missing. Some are
+examples or files that you create later, so begin with one skill and
+judge each line yourself.</li>
+<li>That the route check finds every dead name. It knows only names that
+begin with <code>aget-</code>, as a rule with a slash in front, such as
+<code>/aget-wake-up</code>. It lets a name pass if it stands only in
+lines that also have a word such as "future" or "planned". At this
+release it lists 11 such names and still says PASS.</li>
+<li>That a skill is safe or comes from AGET. The fingerprints lie in the
+same repository as the skills, so someone who can change both can make
+them agree. They cover three of the 63 core skills. Of the other 60, 43
+have lines at the top that the package check would not accept; that is
+about the format of the package, not about whether they work in your AI
+coding tool.</li>
+</ul>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/.claude/skills/aget-study-topic/SKILL.md">The
+<code>aget-study-topic</code> skill</a> and <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/study_topic.py">its
+script</a></li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/validation/validate_skill_dependencies.py">File
+check</a>, <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/check_skill_route_contract.py">route
+check</a> and <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_agent_skill_package.py">package
+check</a></li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md">Agent
+Skills package guide</a>: what the package holds, what it does not
+carry, and how to copy a skill by hand</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/SKILL_NAMING_CONVENTION_SPEC.md">Skill
+naming specification</a>: how skills are named, and the rule that the
+files a skill names are checked before it is deployed</li>
+<li><a href="https://agentskills.io/specification">Agent Skills
+specification</a>: the external format that the package check
+follows</li>
+<li><a href="https://github.com/aget-framework/aget/tree/v3.40.2">AGET
+core at v3.40.2</a>, commit
+<code>9f9400043656bdb69db707cba0bd1afbf0fb366a</code>, and <a
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.2">worker
+template at v3.40.2</a>, commit
+<code>1394d88672d714a200d458c70957bc4407efaa7a</code></li>
+</ul>
+<h2 id="feedback-and-corrections">Feedback and corrections</h2>
+<p>If you find an error or cannot reproduce the result, <a
+href="https://github.com/aget-framework/aget/issues">open an issue</a>
+with the page URL, tag, Python version and observed result.</p>
+<h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>Drafted with Claude Code for AGET Framework. AGET Framework owns this
+guide and its corrections; the example uses publicly released Apache-2.0
+source. Before publication, the AI agent that prepared this guide ran
+the example in bash and zsh, with a local copy of the public release in
+place of the download. Separate AI reviewers checked the text for
+accuracy and readability.</p>
+<div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

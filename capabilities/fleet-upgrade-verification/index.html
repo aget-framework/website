@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/fleet-upgrade-verification/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/fleet-upgrade-verification/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-29",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -90,12 +90,12 @@
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do-with-fleet-upgrade-verification">What you can do
 with fleet upgrade verification</a></li><li><a href="#architecture-producer-migration-kit-and-receiver">Architecture:
 producer, migration kit and receiver</a></li><li><a href="#end-to-end-demonstration-applying-two-released-changes">End-to-end
-demonstration: applying two released changes</a></li><li><a href="#what-the-v3400-demonstration-established">What the v3.40.0
+demonstration: applying two released changes</a></li><li><a href="#what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</a></li><li><a href="#apply-the-capability-to-your-agents">Apply the capability to
 your agents</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="fleet-upgrade-verification-in-aget-how-to-tell-whether-an-upgrade-worked">Fleet
 Upgrade Verification in AGET: how to tell whether an upgrade worked</h1>
-<p class="byline">By AGET Framework · December 22, 2026</p>
+<p class="byline">By AGET Framework · December 22, 2026 · updated December 29, 2026</p>
 <p>“I installed an agent upgrade. Which checks tell me it worked?” In
 our own demonstration on a disposable copy of a worker template, two of
 six verification tests failed before we applied two updated release
@@ -137,7 +137,7 @@ through release-specific tests and the required receiver evidence. This
 fourth status, behavior verified, also requires a passing rejection path
 (a check that the receiver refuses what it should refuse) and no defect
 that blocks delivery. It is possible to have one of these observations
-before the others. The public v3.40.0 deployment specification gives the
+before the others. The public v3.40.2 deployment specification gives the
 receiver acceptance contract and the applicable pass conditions.</p>
 <p>A version label helps identify the intended edition. A file hash
 establishes whether a particular payload matches its declared contents.
@@ -156,11 +156,11 @@ outcome informs the next rollout decision.</figcaption></figure>
 the intended changes</h3>
 <p>An AGET release includes a deployment specification identifying the
 release and supported source versions, mandatory changes and relevant
-validations. For v3.40.0 the supported source version listed is v3.39.1.
-Within each mandatory change, the release can identify affected template
-archetypes (kinds of agent, such as the worker), payload paths and
-digests, and tests that exercise the change. The deployment
-specification is a versioned <a class="term-link" href="https://w3id.org/aget/vocab#Software_Specification" title="AGET Vocabulary · Software Specification">software
+validations. For v3.40.2 the specification lists v3.39.1, v3.40.0 and
+v3.40.1 as supported source versions. Within each mandatory change, the
+release can identify affected template archetypes (kinds of agent, such
+as the worker), payload paths and digests, and tests that exercise the
+change. The deployment specification is a versioned <a class="term-link" href="https://w3id.org/aget/vocab#Software_Specification" title="AGET Vocabulary · Software Specification">software
 specification</a> that a recipient can inspect.</p>
 <p>Public <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Template_Repository" title="AGET Vocabulary · Agent Template Repository">agent
 template repositories</a> provide the corresponding released
@@ -187,7 +187,8 @@ release, source versions, relevant template and scope, the apply or hold
 decisions, and validation commands. AGET's migration procedure allows
 the operator to coordinate a batch under a common release while tracking
 each member at its own revision and acceptance status.</p>
-<p>Two v3.40.0 kit instruments make the evidence contract more explicit.
+<p>Two kit instruments, new in v3.40.0 and unchanged in v3.40.2, make
+the evidence contract more explicit.
 <code>release_checks_declared.py</code> reads the release declaration
 and identifies release-specific tests and other declared validation
 information. It preserves that declaration in structured output,
@@ -222,7 +223,7 @@ receipt</a>: at its own source revision, tied to the release's tagged
 revisions, with the installation and verification evidence and exactly
 one final outcome: ACCEPTED; BEHAVIOUR_VERIFIED, the stronger result
 that also needs the rejection path and no blocking defect; REJECTED; or
-CANNOT-RUN. The v3.40.0 deployment contract requires a returned receiver
+CANNOT-RUN. The v3.40.2 deployment contract requires a returned receiver
 acknowledgment together with verification at the receiver's source
 revision. Required release-specific checks that fail or cannot run
 prevent the corresponding accepted or behavior-verified result. That
@@ -250,19 +251,20 @@ exposes a new incompatibility.</p>
 id="end-to-end-demonstration-applying-two-released-changes">End-to-end
 demonstration: applying two released changes</h2>
 <p>The demonstration below exercises the release-declaration and
-receiver validation path for two actual mandatory changes in v3.40.0. It
-starts at the public worker template v3.39.1, obtains the corresponding
-v3.40.0 tests and files, and operates on a separate disposable local
-checkout. It checks the identity of the input revisions, compares
-behavior before and after application, and verifies the declared payload
-hashes. It also exercises a malformed release declaration.</p>
+receiver validation path for two mandatory changes that v3.40.2 carries
+from v3.40.0. It starts at the public worker template v3.39.1, obtains
+the corresponding v3.40.2 tests and files, and operates on a separate
+disposable local checkout. It checks the identity of the input
+revisions, compares behavior before and after application, and verifies
+the declared payload hashes. It also exercises a malformed release
+declaration.</p>
 <figure><a href="workflow.png"><img src="workflow.png"
 alt="Workflow from release specification to declared checks, failed baseline, two hash-verified payload applications, passing identical checks, plus malformed-declaration rejection" /></a><figcaption>Figure 2. The demonstration selects two release rows and tests
 them against the previous template implementation. The same test files
 measure the behavior after applying the exact declared
 payloads.</figcaption></figure>
 <h3 id="reproduce-the-example">Reproduce the example</h3>
-<p>This example was tested at AGET release v3.40.0, on a disposable copy
+<p>This example was tested at AGET release v3.40.2, on a disposable copy
 of the worker template.</p>
 <p>Use Git, Python 3.12 or later with normal assertions enabled, and
 network access. The commands call <code>python3</code>, so check
@@ -272,16 +274,16 @@ Python 3.14.8, PyYAML 6.0.3 and pytest 9.0.2. Save the companion <a
 href="demo.py">demo.py</a> in your current directory. You can use a new
 Python virtual environment to reproduce the tested dependencies.</p>
 <pre class="bash"><code>work=$(mktemp -d)
-python3 -m venv &quot;$work/venv&quot;
-&quot;$work/venv/bin/python&quot; -m pip install PyYAML==6.0.3 pytest==9.0.2
-git clone --depth 1 --branch v3.40.0 \
-  https://github.com/aget-framework/aget.git &quot;$work/aget&quot;
+python3 -m venv &quot;${work:?}/venv&quot;
+&quot;${work:?}/venv/bin/python&quot; -m pip install PyYAML==6.0.3 pytest==9.0.2
+git clone --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/aget.git &quot;${work:?}/aget&quot;
 git clone --depth 1 --branch v3.39.1 \
-  https://github.com/aget-framework/template-worker-aget.git &quot;$work/old-worker&quot;
-git clone --depth 1 --branch v3.40.0 \
-  https://github.com/aget-framework/template-worker-aget.git &quot;$work/new-worker&quot;
-&quot;$work/venv/bin/python&quot; -B demo.py &quot;$work/aget&quot; &quot;$work/old-worker&quot; \
-  &quot;$work/new-worker&quot; &quot;$work/example&quot;</code></pre>
+  https://github.com/aget-framework/template-worker-aget.git &quot;${work:?}/old-worker&quot;
+git clone --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/template-worker-aget.git &quot;${work:?}/new-worker&quot;
+&quot;${work:?}/venv/bin/python&quot; -B demo.py &quot;${work:?}/aget&quot; &quot;${work:?}/old-worker&quot; \
+  &quot;${work:?}/new-worker&quot; &quot;${work:?}/example&quot;</code></pre>
 <p>Git prints a detached-HEAD notice and warnings such as
 <code>refs/tags/&lt;tag&gt; … is not a commit!</code> while cloning;
 they are harmless here. The helper checks that all three input checkouts
@@ -296,30 +298,30 @@ before continuing:</p>
 </thead>
 <tbody>
 <tr>
-<td>AGET core v3.40.0</td>
-<td><code>5cda1eecd4bc0f3714f3216a8df8254cb6195f39</code></td>
+<td>AGET core v3.40.2</td>
+<td><code>9f9400043656bdb69db707cba0bd1afbf0fb366a</code></td>
 </tr>
 <tr>
 <td>Worker v3.39.1</td>
 <td><code>212090321c27044b8adebcc5eff9f1bee5174e29</code></td>
 </tr>
 <tr>
-<td>Worker v3.40.0</td>
-<td><code>d04a116826d1224f887cb7a4bbb776b2e6c4fd3b</code></td>
+<td>Worker v3.40.2</td>
+<td><code>1394d88672d714a200d458c70957bc4407efaa7a</code></td>
 </tr>
 </tbody>
 </table></div>
 <p>The helper creates a local clone of the old worker, removes that
 clone's origin, and keeps test outputs and declaration results in the
 new example directory (<code>$work/example</code>; run
-<code>echo "$work"</code> in the same shell to print it). Your initial
-tagged checkouts remain intact. The code uses the released migration-kit
-declaration readers and released tests. It applies the two selected
-files in the disposable receiver directly for clarity.</p>
+<code>echo "$work/example"</code> in the same shell to print it). Your
+initial tagged checkouts remain intact. The code uses the released
+migration-kit declaration readers and released tests. It applies the two
+selected files in the disposable receiver directly for clarity.</p>
 <h3 id="identify-what-the-release-requires">Identify what the release
 requires</h3>
 <p>Read the public <a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/DEPLOYMENT_SPEC_v3.40.0.yaml"><code>DEPLOYMENT_SPEC_v3.40.0.yaml</code></a>.
+href="https://github.com/aget-framework/aget/blob/v3.40.2/DEPLOYMENT_SPEC_v3.40.2.yaml"><code>DEPLOYMENT_SPEC_v3.40.2.yaml</code></a>.
 Two of its mandatory changes are <code>M-3.40-1</code>, concerning
 <code>scripts/fleet_scope.py</code>, and <code>M-3.40-2</code>,
 concerning <code>scripts/sync_checker.py</code>. The rows identify the
@@ -345,7 +347,7 @@ invocation in the old worker's CI. The observation is recorded in
 the result is the observed declaration.</p>
 <h3 id="establish-the-previous-behavior">Establish the previous
 behavior</h3>
-<p>Copy the v3.40.0 files containing the two tests into the disposable
+<p>Copy the v3.40.2 files containing the two tests into the disposable
 old receiver, leaving the earlier implementations under test. Run the
 two test files together. This exposes the change-sensitive baseline: two
 tests fail and four pass. The passing cases provide additional context
@@ -365,7 +367,7 @@ dependency, failure or skip appears, it stops.</p>
 <h3 id="apply-the-selected-artifacts-and-repeat-the-observation">Apply
 the selected artifacts and repeat the observation</h3>
 <p>Next copy only <code>scripts/fleet_scope.py</code> and
-<code>scripts/sync_checker.py</code> from the v3.40.0 worker source. The
+<code>scripts/sync_checker.py</code> from the v3.40.2 worker source. The
 helper compares the SHA-256 digest of each source file with the
 corresponding payload declaration before copying it and verifies the
 received bytes afterward.</p>
@@ -390,11 +392,11 @@ Expected failing cases and reasons verified: 2 of 2
 After applying two release files: 6 passed
 Malformed release declaration: rejected (exit 2)
 PASS: both declared payload hashes matched; behavior tests passed on the disposable receiver.</code></pre>
-<p>Our run completed successfully on December 22, 2026. The helper
+<p>Our run completed successfully on December 26, 2026. The helper
 retains the command results, declaration JSON and before/after JUnit
 reports in the example directory. The positive and negative results
 supply evidence for the named path at the named release.</p>
-<h2 id="what-the-v3400-demonstration-established">What the v3.40.0
+<span id="what-the-v3400-demonstration-established"></span><h2 id="what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</h2>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
@@ -406,7 +408,7 @@ demonstration established</h2>
 <tbody>
 <tr>
 <td>Release-specific declaration</td>
-<td>The helper selected two v3.40.0 mandatory-change rows and confirmed,
+<td>The helper selected two v3.40.2 mandatory-change rows and confirmed,
 from the released reader's output, that their declared test files match
 that selection.</td>
 </tr>
@@ -439,7 +441,7 @@ packet and receiver-authored acknowledgment remain separate evidence
 requirements. Therefore the measured result concerns these two
 implementation changes and their six verification cases. It supplies no
 live fleet acceptance or adoption statistic, and it does not show that
-release v3.40.0 has been used successfully on a live agent or fleet. The
+release v3.40.2 has been used successfully on a live agent or fleet. The
 release's own deployment specification lists as a known limitation that
 no real member was upgraded with this version of the migration kit
 before the release.</p>
@@ -475,18 +477,18 @@ observed versions and tested behaviors.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul>
 <li><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/release-notes/v3.40.0.md">AGET
-v3.40.0 release notes</a>.</li>
+href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md">AGET
+v3.40.2 release notes</a>.</li>
 <li><a
-href="https://github.com/aget-framework/aget/blob/v3.40.0/DEPLOYMENT_SPEC_v3.40.0.yaml">v3.40.0
+href="https://github.com/aget-framework/aget/blob/v3.40.2/DEPLOYMENT_SPEC_v3.40.2.yaml">v3.40.2
 Deployment Specification</a> — applicable changes and receiver
 acceptance contract.</li>
 <li><a
-href="https://github.com/aget-framework/aget/tree/v3.40.0/scripts/migration_kit">Migration
+href="https://github.com/aget-framework/aget/tree/v3.40.2/scripts/migration_kit">Migration
 Kit scripts</a> — released declaration readers and packet tooling.</li>
 <li><a
-href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.0">Worker
-template v3.40.0</a> — source files and release tests.</li>
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.2">Worker
+template v3.40.2</a> — source files and release tests.</li>
 <li><a href="https://w3id.org/aget/vocab">AGET public vocabulary</a> —
 stable terminology and relationships.</li>
 </ul>
@@ -504,5 +506,9 @@ The example uses the publicly released Apache-2.0 source and tests; see
 the linked release repositories for their license and notices. Before
 publication, an independent AI reviewer ran the example as written, and
 separate AI reviewers checked the text for accuracy, rights and
-readability.</p>
+readability. The update of December 29 moves the example from v3.40.0 to
+v3.40.2; for it, an AI agent ran the example again on December 26, on a
+local copy of the public release, and a separate AI reviewer read the
+changed sentences. In that run pytest and PyYAML were already installed,
+so their download was not tried again.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

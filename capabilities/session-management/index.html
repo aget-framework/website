@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/session-management/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/session-management/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-29",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -73,17 +73,17 @@ capability in your own work</a></li><li><a href="#references-and-implementation"
 implementation</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="session-management-in-aget-preserving-work-across-agent-sessions">Session
 Management in AGET: preserving work across agent sessions</h1>
-<p class="byline">By AGET Framework · December 22, 2026 · updated December 26, 2026</p>
+<p class="byline">By AGET Framework · December 22, 2026 · updated December 29, 2026</p>
 <p><strong>The promise:</strong> AGET's session scripts save a handoff
 into a project's files when a plan is still open; at the next wake-up
 they list the unfinished plans and point to the handoff note, so a fresh
 coding session can find the unfinished work. In this guide we run <a class="term-link" href="https://w3id.org/aget/vocab#Initialization_Protocol" title="AGET Vocabulary · Initialization Protocol">wake-up</a>,
 <a class="term-link" href="https://w3id.org/aget/vocab#Termination_Protocol" title="AGET Vocabulary · Termination Protocol">wind-down</a>
 and wake-up again as scripts on the public worker template, with the
-work between them simulated by two sample plan files. No AI model took
-part, so the guide does not show that an agent understands or completes
-the recovered work. We also examine the architecture behind the
-continuity and the boundaries of the capability.</p>
+work between them simulated by two sample plan files. The example uses
+no AI model, so the guide does not show that an agent understands or
+completes the recovered work. We also examine the architecture behind
+the continuity and the boundaries of the capability.</p>
 <h2 id="why-session-boundaries-matter">Why session boundaries
 matter</h2>
 <p>Suppose you and an AI coding agent have spent the afternoon drafting
@@ -230,9 +230,9 @@ if its contents reflect the state of the work. Important outcomes and
 explicit deferrals belong in durable project records.</li>
 <li><strong>Close.</strong> At wind-down the canonical program checks
 health, scans plans and inspects the working tree. If pending work
-exists it writes a session note. The ordinary procedure also returns a
-summary of the close, which identifies warnings and incomplete
-work.</li>
+exists and no session note was changed in the last 30 minutes, it writes
+one. The ordinary procedure also returns a summary of the close, which
+identifies warnings and incomplete work.</li>
 <li><strong>Recover.</strong> A later session invokes wake-up against
 the same persistent project. The source note and pending-work list tell
 the receiving agent where to look. It reads the notes and plan, inspects
@@ -242,7 +242,7 @@ the actual work and decides with the human what to do next.</li>
 demonstration: leave work and recover it</h2>
 <p>This example was tested at AGET release v3.40.2. Run the blocks in
 order in one terminal session, because they share variables and the
-current directory.</p>
+current directory; to try again, start from the first block.</p>
 <p>The following walkthrough uses the released worker template rather
 than an isolated helper function. It runs the real wake-up and wind-down
 commands as separate processes. We create two simple synthetic project
@@ -361,11 +361,12 @@ PY</code></pre>
 <pre class="text"><code>PASS: pending plan recovered; completed plan excluded; notes preserved.</code></pre>
 <p>The receiving wake-up output identifies both the source file and the
 exact open plan. At that point, we can read
-<code>planning/PROJECT_PLAN_session_demo.md</code> and resume by
-reviewing the draft and checking links. The plan that was already
-complete has been left out of the handoff. This is an observable
-end-to-end property of the released lifecycle, independent of whether an
-AI tool offers conversation resumption.</p>
+<code>planning/PROJECT_PLAN_session_demo.md</code>, which says what is
+left: review the draft and check the links. (In this example the draft
+itself is imagined.) The plan that was already complete has been left
+out of the handoff. This is an observable end-to-end property of the
+released lifecycle, independent of whether an AI tool offers
+conversation resumption.</p>
 <span id="what-the-v3400-demonstration-established"></span><h2 id="what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</h2>
 <p>On December 25, 2026, we cloned the public tag and ran the three
@@ -430,6 +431,10 @@ also does not show that release v3.40.2 has been used successfully by a
 live agent or fleet (a group of agents managed together).</p>
 <h2 id="applying-the-capability-in-your-own-work">Applying the
 capability in your own work</h2>
+<p>The worker template's <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start">quick
+start</a> shows how to make a new project with these scripts; adding
+them to a project you already have is not covered here.</p>
 <p>Ask your agent to capture the work's intent, decisions, supporting
 artifacts, outstanding items and next authorized action. Record any
 deferrals or outstanding approvals explicitly.</p>
@@ -470,10 +475,13 @@ the harness.</li>
 <li><strong>Recent-note guard and notes.</strong> Wind-down defers to a
 session note written in the last 30 minutes and exits without writing a
 new one unless <code>--force</code> is given, so run the demonstration
-in a new temporary directory, as the commands do. Text passed with
-<code>--notes</code> is saved only in the session document, which
-wind-down writes when it finds open plans; with no open plan, or when
-the guard applies, the notes are not saved.</li>
+in a new temporary directory, as the commands do. Wind-down writes the
+text of <code>--notes</code> into the project only when it finds open
+plans. With no open plan the text appears only in the
+<code>--json</code> output; when the guard applies, it is not recorded
+at all. To see whether your notes were saved, look for a file name after
+<code>session_file</code> (with <code>--json</code>) or
+<code>Session Note</code> (without).</li>
 <li><strong>Structural vs semantic validation.</strong> The
 completed-plan control and 14/14 health checks establish the observed
 behavior of this fixture. They do not show that a fresh AI model can
@@ -522,5 +530,9 @@ written, and separate AI reviewers checked the text for accuracy, rights
 and readability. For the update of December 26, the AI agent that
 prepared it ran the example again, and separate AI reviewers read the
 changed sentences. The update also keeps the commands from writing into
-your own folder if no temporary folder can be made.</p>
+your own folder if no temporary folder can be made. The update of
+December 29 corrects what is said about <code>--notes</code> and about
+when a note is written, and names one more limit; for it, an AI agent
+ran the example again on December 26, on a local copy of the public
+release, and a separate AI reviewer read the changed sentences.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

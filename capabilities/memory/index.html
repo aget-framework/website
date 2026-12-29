@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>Memory in AGET: finding a decision after its conversation has ended</title>
+<meta name="description" content="Write a decision into your project as a short note and find it again by topic, with a search that prints the list of places it looks in.">
+<link rel="canonical" href="https://www.aget.dev/capabilities/memory/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Memory in AGET: finding a decision after its conversation has ended">
+<meta property="og:url" content="https://www.aget.dev/capabilities/memory/">
+<meta property="og:description" content="Write a decision into your project as a short note and find it again by topic, with a search that prints the list of places it looks in.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Memory in AGET: finding a decision after its conversation has ended",
+  "description": "Write a decision into your project as a short note and find it again by topic, with a search that prints the list of places it looks in.",
+  "url": "https://www.aget.dev/capabilities/memory/",
+  "mainEntityOfPage": "https://www.aget.dev/capabilities/memory/",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AGET Framework",
+    "url": "https://www.aget.dev/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "What you can do with AGET",
+    "url": "https://www.aget.dev/capabilities/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Agent Template Repository",
+      "url": "https://w3id.org/aget/vocab#Agent_Template_Repository"
+    },
+    {
+      "@type": "Thing",
+      "name": "Agent Skill",
+      "url": "https://w3id.org/aget/vocab#Agent_Skill"
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../guide.css">
+</head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
+<header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+id="memory-in-aget-finding-a-decision-after-its-conversation-has-ended">Memory
+in AGET: finding a decision after its conversation has ended</h1>
+<p class="byline">By AGET Framework · December 29, 2026</p>
+<p>You can write a decision into your project as a short note, end the
+conversation in which you made it, and later find the note again by its
+topic. AGET is a public set of templates and scripts for work with AI
+coding agents such as Claude Code or Codex CLI. One of its scripts does
+the search and prints the list of places it looks in. You need a
+terminal, Git and Python, but no AI agent. The script compares words,
+not meaning, so search with a word that stands in the note. The example
+saves three small notes and searches before and after. It uses no AI
+model, so it does not show that an agent looks for a note, understands
+it or acts on it.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<p>A conversation with an AI coding agent ends, or grows too long to
+keep, and what you decided in it is easily lost. AGET keeps such things
+as plain text files in your project. You can read them, and an agent can
+read them too, if it is told to look.</p>
+<ul>
+<li><strong>Save a decision.</strong> Write a few lines in a text file
+whose name ends in <code>.md</code>, and put it in the folder
+<code>knowledge/</code>. Any such name works there; some of the other
+folders below ask for certain names.</li>
+<li><strong>Find it by topic.</strong> One command lists the files that
+match your word best, at most five of each kind.</li>
+<li><strong>Judge an empty result.</strong> The report prints the list
+of places the script looks in. That list is mostly fixed: it also names
+places that your project does not have, and it does not name other
+folders of yours, such as <code>decisions/</code>. Before you trust an
+empty result, check that your note lies in one of the listed
+places.</li>
+</ul>
+<p>You can do this in a project you already have, with one file from
+AGET (<a href="#in-your-own-project">see below</a>). AGET's worker <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Template_Repository" title="AGET Vocabulary · Agent Template Repository">template</a>,
+a starter project that you copy, has a folder for each kind of note:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What belongs there</th>
+<th>What the search can find there (<code>*</code> stands for any
+text)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>knowledge/</code></td>
+<td>Facts and decisions about your own work</td>
+<td><code>*.md</code> and <code>*.yaml</code></td>
+</tr>
+<tr>
+<td><code>.aget/evolution/</code></td>
+<td>Lessons that would help other projects too</td>
+<td><code>L*.md</code>, and every <code>*.md</code> in subfolders</td>
+</tr>
+<tr>
+<td><code>planning/</code></td>
+<td>Project plans</td>
+<td><code>PROJECT_PLAN*.md</code></td>
+</tr>
+<tr>
+<td><code>governance/</code></td>
+<td>What the agent is for and what it may decide</td>
+<td><code>*.md</code></td>
+</tr>
+<tr>
+<td><code>sops/</code></td>
+<td>Written procedures</td>
+<td><code>SOP_*.md</code></td>
+</tr>
+<tr>
+<td><code>sessions/</code></td>
+<td>Notes from one sitting (the template keeps them out of Git)</td>
+<td>Nothing, unless you ask</td>
+</tr>
+</tbody>
+</table></div>
+<p>The template's guide to <code>planning/</code> also suggests files
+named <code>DECISION_POINT_*.md</code> for decisions. This search does
+not find them, so keep a decision in <code>knowledge/</code>. For a
+lesson, the template's <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/knowledge/README.md">knowledge
+guide</a> asks whether it would still be useful in another company or
+field. If yes, use <code>.aget/evolution/</code>; if no, use
+<code>knowledge/</code>.</p>
+<p>Two other guides are close to this one. <a
+href="https://www.aget.dev/capabilities/session-management/">Session
+Management</a> is about taking up unfinished work where it stopped. <a
+href="https://www.aget.dev/capabilities/learning/">Learning</a> is about
+recording a lesson that others can use. This guide is about finding what
+was decided.</p>
+<h2 id="how-it-works">How it works</h2>
+<p><strong>The search.</strong> <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py"><code>scripts/study_topic.py</code></a>
+takes a topic and compares its words with the text and the name of each
+file. Start with one uncommon word that stands in the note. With more
+words, a file needs about half of them, and a common word can push a
+rare one aside (<a href="#when-your-note-is-not-in-the-list">see
+below</a>). Words such as "the" are left out. The script reads files,
+changes none, sends nothing over the network, and needs nothing but
+Python. (If your project has a file
+<code>scripts/study_topic_ext.py</code>, the script runs that too; the
+template has none.)</p>
+<p><strong>The report.</strong> It gives the names of the files and the
+number of matches, for a lesson also its heading, but not the text, so
+open the file to read the decision. The <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md">session
+specification</a> requires the report to name the places it searched and
+those it left out. The report does not name everything:
+<code>AGENTS.md</code> and <code>CLAUDE.md</code>, for example, are not
+searched and not mentioned, so a decision that stands only there is not
+found.</p>
+<p><strong>What else is searched.</strong> The search reads a few more
+places, among them the specifications, patterns and vocabulary in your
+project, initiatives and their proposals below <code>planning/</code>,
+and notes in <code>inbox/</code> that changed in the last 14 days. The
+script also looks into the folders beside your project and one level up,
+but only for a copy of AGET's main repository. If it finds one, it
+searches the specifications and patterns there too, and the report names
+their path.</p>
+<p><strong>Your agent.</strong> The template has an <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent skill</a>, a
+written instruction for the agent, named <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-study-topic/SKILL.md"><code>aget-study-topic</code></a>.
+It tells the agent to run this search before it proposes a change. In a
+project without the skill, you can write it into your agent's
+instructions file, <code>AGENTS.md</code> or, for Claude Code,
+<code>CLAUDE.md</code>: "Before you propose a change, run
+<code>python3 scripts/study_topic.py --topic</code> with one word of the
+subject, and read the notes it lists." This guide does not test whether
+an agent follows either.</p>
+<h2 id="try-it">Try it</h2>
+<p>You need a terminal with bash or zsh, Git, Python 3.9 or later, an
+internet connection and about 5 MB of disk. <code>git --version</code>
+and <code>python3 --version</code> show whether you have the two
+programs; Python comes from python.org. You need no API key, Python
+package or AI model. We ran the example on macOS with Python 3.14.8 and
+3.9.6; we did not try Linux. It uses AGET release v3.40.2 (worker
+template commit <code>1394d886</code>).</p>
+<p>Run the three blocks in order in one terminal window. They write only
+in a new temporary folder, and your terminal stays in the folder where
+it is now. To repeat the example, start again with the first block.</p>
+<p>The first block gets a copy of the template and searches for a topic
+before any note about it exists. <code>find_topic</code> is a small
+helper: it runs the search and shows only the lines that matter
+here.</p>
+<pre class="bash"><code>work=$(mktemp -d)
+git clone --quiet --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/template-worker-aget.git \
+  &quot;${work:?}/demo/worker&quot;
+
+counts=&quot;&quot;
+find_topic() {
+  python3 -B &quot;${work:?}/demo/worker/scripts/study_topic.py&quot; \
+    --topic &quot;billing cutoff&quot; &quot;$@&quot; &gt; &quot;${work:?}/report.txt&quot;
+  grep -E &#39;^(Found|- )&#39; &quot;${work:?}/report.txt&quot;
+  counts=&quot;$counts $(grep &#39;^Found&#39; &quot;${work:?}/report.txt&quot; | tr -dc 0-9)&quot;
+}
+
+echo &quot;Before the notes:&quot;
+find_topic</code></pre>
+<p>The second block saves a decision, an open plan and a note from a
+meeting.</p>
+<pre class="bash"><code>cat &gt; &quot;${work:?}/demo/worker/knowledge/billing_cutoff.md&quot; &lt;&lt;&#39;EOF&#39;
+# Billing cutoff at month end
+
+Decided on December 23, 2026: orders that arrive after 17:00
+on the last working day are billed in the next month.
+Reason: the finance team closes the books that evening.
+EOF
+
+cat &gt; &quot;${work:?}/demo/worker/planning/PROJECT_PLAN_billing_cutoff.md&quot; &lt;&lt;&#39;EOF&#39;
+# Move the billing cutoff
+
+**Plan_Status**: In Progress
+
+- Ask the finance team about an earlier billing cutoff.
+EOF
+
+cat &gt; &quot;${work:?}/demo/worker/sessions/billing_meeting.md&quot; &lt;&lt;&#39;EOF&#39;
+# Notes from the billing meeting
+
+We agreed on the billing cutoff and will ask the finance team.
+EOF</code></pre>
+<p>The third block searches twice more, the second time with the session
+notes, and checks the three counts.</p>
+<pre class="bash"><code>echo &quot;After the notes:&quot;
+find_topic
+echo &quot;With session notes:&quot;
+find_topic --include-sessions
+
+if [ &quot;$counts&quot; = &quot; 0 2 3&quot; ]; then
+  echo &quot;PASS: nothing before; the decision and the plan after; the meeting only on request.&quot;
+else
+  echo &quot;FAIL: expected 0, 2 and 3 files, got:$counts&quot;
+  false
+fi</code></pre>
+<h3 id="expected-output">Expected output</h3>
+<p>Observed on December 26, 2026 on macOS, in bash and in zsh, with
+Python 3.14.8 and with 3.9.6 (exit code 0 each time).</p>
+<pre class="text"><code>Before the notes:
+Found **0** related artifacts:
+After the notes:
+Found **2** related artifacts:
+- PROJECT_PLAN_billing_cutoff.md [ACTIVE] (8 matches)
+- knowledge/billing_cutoff.md (6 matches)
+With session notes:
+Found **3** related artifacts:
+- PROJECT_PLAN_billing_cutoff.md [ACTIVE] (8 matches)
+- knowledge/billing_cutoff.md (6 matches)
+- billing_meeting (5 matches)
+PASS: nothing before; the decision and the plan after; the meeting only on request.</code></pre>
+<p>Git may also print a tag warning and a note about a "detached HEAD".
+They are harmless here.</p>
+<p>The first search is the control: the same words find nothing until
+the notes exist. The example shows only a few lines of each report;
+<code>cat "$work/report.txt"</code> prints the last one in full, with
+the lists of searched and unsearched folders. <code>echo "$work"</code>
+prints the temporary folder. You can delete it after the next step,
+which takes one file from it.</p>
+<h3 id="in-your-own-project">In your own project</h3>
+<p>The search is one file that also works without the rest of AGET.
+First run at least the first block of the example, and stay in that
+terminal window, because the file comes from its temporary folder. Then
+go to the top folder of your project: type
+<code>cd "/path/to/your project"</code> with the full path of that
+folder, and copy the file. If your project has
+<code>scripts/study_topic.py</code> already, as one made from an AGET
+template does, skip the copy.</p>
+<pre class="text"><code>ls &quot;${work:?}/demo/worker/scripts/study_topic.py&quot; &amp;&amp;
+  mkdir -p scripts knowledge &amp;&amp;
+  cp -n &quot;${work:?}/demo/worker/scripts/study_topic.py&quot; scripts/</code></pre>
+<p>Save your decision as a new file, here
+<code>knowledge/billing_cutoff.md</code>, with your own topic in the
+file name and the text:</p>
+<pre class="markdown"><code># Billing cutoff at month end
+
+Decided on December 23, 2026: orders that arrive after 17:00
+on the last working day are billed in the next month.
+Reason: the finance team closes the books that evening.</code></pre>
+<p>Then search for it and commit it. Search with the one word of your
+note that few other files contain, and put in your own file name (twice)
+and message. If you skipped the copy, leave out
+<code>scripts/study_topic.py</code> in both Git commands:</p>
+<pre class="text"><code>python3 scripts/study_topic.py --topic &quot;cutoff&quot;
+git add scripts/study_topic.py knowledge/billing_cutoff.md
+git commit -m &quot;Record the billing cutoff&quot; scripts/study_topic.py knowledge/billing_cutoff.md</code></pre>
+<p>The report is long; look for your note under "Related
+Knowledge/Ontology" (an ontology is a list of agreed terms). The two Git
+commands are for a project that uses Git. Run them also in an AGET
+project: from v3.40.2 on, the scripts that end a session, wind-down and
+sign-off, commit only files that you added with <code>git add</code>.
+Sign-off can also run <code>git push</code>, which sends your commits to
+the project's shared copy; wind-down does not. (In a project made with
+an older AGET release, those scripts can still commit and send every
+file that Git does not ignore: see the <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md">release
+notes</a>.) Your colleagues have the note after your next
+<code>git push</code> and their next <code>git pull</code>. Everyone who
+has the project can read it, so leave out passwords and private
+matters.</p>
+<h3 id="when-your-note-is-not-in-the-list">When your note is not in the
+list</h3>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Possible reason</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The note uses another word or form: <code>cutoffs</code> does not
+find <code>cutoff</code>, and <code>deadline</code> does not find it
+either</td>
+<td>Search for one word exactly as it stands in the note</td>
+</tr>
+<tr>
+<td>You added a general word. In our check <code>billing</code> found
+the note, but <code>billing agent</code> listed 31 other files and not
+the note: when one word is rare in the project and the other common, the
+script asks only for the common one</td>
+<td>Leave the general word out</td>
+</tr>
+<tr>
+<td>The match is weak, for example a single match in a plan or a
+procedure. The report says how many it hid</td>
+<td>Add <code>--no-floor</code></td>
+</tr>
+<tr>
+<td>More than five files of that kind match. The report lists five; its
+table counts all</td>
+<td>Add <code>--json</code> for the complete, more technical list</td>
+</tr>
+<tr>
+<td>It is a note from one sitting, in <code>sessions/</code></td>
+<td>Add <code>--include-sessions</code>. It takes notes without a date
+in their name, and dated ones from the last 90 days</td>
+</tr>
+<tr>
+<td>Its ending, name or place does not fit the table of folders, as with
+<code>knowledge/note.txt</code>, <code>sops/refund.md</code>,
+<code>docs/note.md</code> or
+<code>planning/old/PROJECT_PLAN_x.md</code></td>
+<td>Give it the name and place that the table asks for, or save it in
+<code>knowledge/</code> as a <code>.md</code> file</td>
+</tr>
+<tr>
+<td>The script stopped with <code>PermissionError</code>: a folder near
+your project is closed to you, and the last line of the error shows
+which. In our test Python 3.9.6 and 3.13.15 stopped there, and Python
+3.14.8 skipped the folder</td>
+<td>Use Python 3.14. Only if you cannot, move your project two folders
+deeper</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The decision and the plan are found only once they exist</td>
+<td>One topic, in a fresh copy of the worker template</td>
+</tr>
+<tr>
+<td>Every search is a new process</td>
+<td>Nothing passes from one search to the next except files on disk</td>
+</tr>
+<tr>
+<td>The plan is marked <code>[ACTIVE]</code></td>
+<td>So is every plan, unless its status line (without one, the file
+itself) begins with a word such as Complete, Closed or Abandoned</td>
+</tr>
+<tr>
+<td>The meeting note appears only on request</td>
+<td>Notes in <code>sessions/</code> are left out unless you ask</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not shown</strong></p>
+<ul>
+<li>That an agent searches before it acts, or uses what it finds. The
+example uses no AI model and no coding tool.</li>
+<li>That a note is right or still valid. The script compares words and
+judges nothing.</li>
+<li>That a search finds everything. The table above lists the reasons we
+know.</li>
+<li>That notes from one sitting reach your colleagues. The template's <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.gitignore"><code>.gitignore</code></a>
+lists <code>sessions/</code>, so Git leaves new notes there out. Your
+own project does that only if you add the line <code>sessions/</code> to
+its <code>.gitignore</code>. Move what should last to
+<code>knowledge/</code>.</li>
+<li>That the script follows its specification in every point. It should
+rank a file higher when the topic is in the file's name
+(CAP-SESSION-007-10), but works out this bonus and then drops it.
+<code>--quiet</code> prints the full report.</li>
+</ul>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li><a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py">Topic
+search script</a> in the <a
+href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.2">worker
+template at v3.40.2</a>, commit
+<code>1394d88672d714a200d458c70957bc4407efaa7a</code>.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md">AGET
+Session Specification</a>: topic search (CAP-SESSION-007).</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_MEMORY_SURFACE_SPEC.md">AGET
+Memory Surface Specification</a>, marked as a draft: what belongs in the
+project, and what in the memory that Claude Code keeps for itself.</li>
+<li><a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md">AGET
+v3.40.2 release notes</a>: what wind-down and sign-off commit.</li>
+</ul>
+<h2 id="feedback-and-corrections">Feedback and corrections</h2>
+<p>If you find an error or cannot reproduce the result, <a
+href="https://github.com/aget-framework/aget/issues">open an issue</a>
+with the page URL, tag, Python version, the topic you searched for and
+the observed result.</p>
+<h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>Drafted with Claude Code for AGET Framework. AGET Framework owns this
+guide and its corrections; the example uses publicly released Apache-2.0
+source. Before publication, the AI agent that prepared this guide ran
+the example in bash and zsh, with a local copy of the public release in
+place of the download. Separate AI reviewers compared the statements
+with the released files and read the page as newcomers.</p>
+<div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

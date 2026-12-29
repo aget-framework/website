@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise v3.40.0 release-specific checks against a disposable v3.39.1 worker checkout."""
+"""Exercise v3.40.2 release-specific checks against a disposable v3.39.1 worker checkout."""
 import argparse
 import hashlib
 import json
@@ -36,9 +36,9 @@ def check_cases(report, expected_failures):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("core", type=Path, help="public aget repository at v3.40.0")
+    parser.add_argument("core", type=Path, help="public aget repository at v3.40.2")
     parser.add_argument("old_worker", type=Path, help="public worker repository at v3.39.1")
-    parser.add_argument("new_worker", type=Path, help="public worker repository at v3.40.0")
+    parser.add_argument("new_worker", type=Path, help="public worker repository at v3.40.2")
     parser.add_argument("output", type=Path, help="new disposable output directory")
     args = parser.parse_args()
     core, old, new, folder = (p.resolve() for p in (args.core, args.old_worker, args.new_worker, args.output))
@@ -58,9 +58,9 @@ def main():
         return result.stdout
 
     folder.mkdir(parents=True)
-    pins = ((core, "5cda1eecd4bc0f3714f3216a8df8254cb6195f39"),
+    pins = ((core, "9f9400043656bdb69db707cba0bd1afbf0fb366a"),
             (old, "212090321c27044b8adebcc5eff9f1bee5174e29"),
-            (new, "d04a116826d1224f887cb7a4bbb776b2e6c4fd3b"))
+            (new, "1394d88672d714a200d458c70957bc4407efaa7a"))
     for checkout, pin in pins:
         require(run(["git", "rev-parse", "HEAD"], checkout).strip() == pin, f"Wrong revision: {checkout}")
         require(not run(["git", "status", "--porcelain"], checkout).strip(), f"Dirty checkout: {checkout}")
@@ -69,7 +69,7 @@ def main():
     # This is an isolated teaching checkout. No migration command will launch agents or push changes.
     run(["git", "remote", "remove", "origin"], receiver)
     kit = core / "scripts/migration_kit"
-    release = core / "DEPLOYMENT_SPEC_v3.40.0.yaml"
+    release = core / "DEPLOYMENT_SPEC_v3.40.2.yaml"
     paths = ("scripts/fleet_scope.py", "scripts/sync_checker.py")
     tests = ("tests/test_fleet_scope_weak_hash_b324.py", "tests/test_sync_checker_weak_hash_b324.py")
     cmd = [sys.executable, "-B", str(kit / "release_checks_declared.py"), str(release)]
@@ -87,7 +87,7 @@ def main():
     (folder / "declared-scan.json").write_text(json.dumps(scan, indent=2) + "\n")
     for test in tests:
         shutil.copyfile(new / test, receiver / test)
-    pytest_cmd = [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", "-q", *tests]
+    pytest_cmd = [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", f"--basetemp={folder / 'pytest-tmp'}", "-q", *tests]
     before_report = folder / "before.xml"
     before = run([*pytest_cmd, f"--junitxml={before_report}"], receiver, expected=1)
     require("2 failed" in before and "4 passed" in before, before)

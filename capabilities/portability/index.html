@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/portability/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/portability/",
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-29",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -69,20 +69,20 @@ with one added rule</a></li><li><a href="#what-this-shows-and-what-it-does-not-s
 what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="portability-in-aget-one-set-of-project-files-for-more-than-one-ai-coding-tool">Portability
 in AGET: one set of project files for more than one AI coding tool</h1>
-<p class="byline">By AGET Framework · December 26, 2026</p>
+<p class="byline">By AGET Framework · December 26, 2026 · updated December 29, 2026</p>
 <p>You can keep one instructions file and one copy of each shared skill,
-and place them where more than one AI coding tool looks for them. You
-can also check which parts of a project are in a shared location and
-which are set up for one tool only. Two catches: Codex CLI 0.180.0 did
-not list skills linked the way AGET's advisor template ships them, so
-link the folder, not the file (on an advisor copy, the old folders go
-first); and it loads only the first 32,768 bytes of
-<code>AGENTS.md</code>. The example starts no AI coding tool. Below we
-also report what Codex listed, and what three tools answered about one
-added rule. None of this shows that the tools support AGET equally.</p>
+and place them where more than one AI coding tool looks for them. AGET
+is a public set of templates and scripts for work with AI coding agents;
+a skill is a folder with instructions for one kind of task. You can also
+check which parts of a project are in a shared location and which are
+set up for one tool only. Two catches: Codex CLI 0.180.0 did not list a
+skill when only its file was linked, so link the whole skill folder; and
+it loaded only the first 32,768 bytes of <code>AGENTS.md</code>, the
+instructions file. The example starts no AI coding tool. Below we also
+report what Codex listed, and what three tools answered about one added
+rule. None of this shows that the tools support AGET equally.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>AGET is a public set of templates and scripts for work with AI coding
-agents. With it you can:</p>
+<p>With AGET you can:</p>
 <ul>
 <li><strong>Write a rule once.</strong> AGET templates, which are
 starter projects that you copy, keep their instructions in
@@ -120,7 +120,8 @@ this folder.</li>
 href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_codex_skill_discovery.py"><code>validate_codex_skill_discovery.py</code></a>
 looks for those three skills in <code>.agents/skills/</code> or
 <code>.codex/skills/</code>. Its name refers to Codex CLI, but it only
-reads files, so it passes on the advisor's file links.</li>
+reads files: PASS does not mean that Codex lists the skills. So it
+passes on the advisor's file links.</li>
 <li><a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_agent_skill_package.py"><code>validate_agent_skill_package.py</code></a>
 checks the core repository's entries for the three skills, including the
@@ -133,16 +134,19 @@ that runs on an event. It is written for Claude Code.</li>
 <p>The <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md">skills
 package guide</a> says what does not travel with the three skills: the
-scripts they call, hooks, permission settings and push controls. It also
-says that the <code>allowed-tools</code> line in a skill must not be
-read as enforcement in another tool.</p>
+scripts they call, hooks, permission settings and push controls. A skill
+can have an <code>allowed-tools</code> line. It does not limit the
+agent: in Claude Code the listed tools can run without asking you, and
+another AI tool may ignore the line. Set the permissions in each tool
+yourself.</p>
 <h2 id="link-the-folder-not-the-file">Link the folder, not the file</h2>
 <p>AGET's <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.29.0.md">v3.29.0
 release notes</a> announced these three skills for Codex-native
 discovery. We checked: we built the startup prompt of Codex CLI 0.180.0
 with <code>codex debug prompt-input</code>, which calls no model, in
-fresh copies of the two templates, with an empty home folder.</p>
+fresh copies of the core repository and the two templates, with an empty
+home folder.</p>
 <ul>
 <li>Advisor template as released, with three file links: Codex listed
 none of the three skills.</li>
@@ -165,22 +169,26 @@ check showed no warning. The advisor template's file is 29,754 bytes, so
 about 3,000 bytes of your own rules fit, and a rule added at the end is
 the first to be lost. <code>AGENTS.md</code> files in subfolders on the
 way to where you work share the same limit. Put your own rules near the
-top, keep the file under the limit, or raise it with
+top, keep the file under the limit (in its folder,
+<code>wc -c AGENTS.md</code> prints its size in bytes), or raise it with
 <code>project_doc_max_bytes = 65536</code> near the top of
 <code>~/.codex/config.toml</code>, before any <code>[section]</code>,
 which brought the lost line back in our check.</p>
 <h2 id="try-it">Try it</h2>
-<p>You need a POSIX shell such as bash or zsh, Git, Python 3 and network
-access for the clones. We ran it on macOS with Python 3.14.8 and 3.9.6;
-we did not try Linux. The example needs no Python packages, API key or
-AI model. It uses AGET release v3.40.2 (core commit
-<code>9f940004</code>, advisor template <code>650cfeaa</code>, worker
-template <code>1394d886</code>). Everything is written in one temporary
-folder, which you can delete afterwards. Run the blocks in order in one
-terminal session; to try again, start from the first block. On a Mac,
-paste into zsh, or save the blocks to a file and run it: the bash that
-comes with macOS can garble a paste of more than about 1,000
-characters.</p>
+<p>You need a terminal with bash or zsh, Git, Python 3.9 or later and an
+internet connection; the example takes about 30 MB of disk. We ran it on
+macOS with Python 3.14.8 and 3.9.6; we did not try Linux. The example
+needs no Python packages, API key or AI model. It uses AGET release
+v3.40.2 (core commit <code>9f940004</code>, advisor template
+<code>650cfeaa</code>, worker template <code>1394d886</code>).
+Everything is written in one temporary folder. <code>echo "$work"</code>
+prints its name; if you run the blocks from a file, make that the last
+line of the file. When you are done, type <code>cd ~</code> and delete
+that folder. Run the blocks in order in one terminal session; to try
+again, start from the first block. On a Mac, paste into zsh, or save the
+blocks to a file and run it: the bash that comes with macOS can garble a
+paste of more than about 1,000 characters. Do not add
+<code>set -e</code> to that file: some checks are meant to fail.</p>
 <p>First, add a rule to <code>AGENTS.md</code> and look for it through
 <code>CLAUDE.md</code>. As a control, look for it in a separate copy
 made before the change.</p>
@@ -263,15 +271,15 @@ fi</code></pre>
 its skills. As written it repairs the temporary copy. For your own
 advisor copy, replace the second line with
 <code>old=".agents/skills/$skill"</code> and run the loop from the
-copy's top folder. It changes a folder only where <code>.claude/</code>
-holds the real file and the folder's one entry is a link to it, as the
-template ships them. If <code>.agents/skills</code> itself cannot be
-written, the loop deletes the file links, cannot replace the folders,
-and still prints "left as it was".</p>
+copy's top folder. It deletes only links and the folders that held them,
+never the text of a skill: it changes a folder only where
+<code>.claude/</code> holds the real file and the folder's one entry is
+a link to it, as the template ships them.</p>
 <pre class="bash"><code>for skill in aget-wake-up aget-study-topic aget-save-state; do
   old=&quot;${work:?}/template-advisor-aget/.agents/skills/$skill&quot;
   real=&quot;$old/../../../.claude/skills/$skill/SKILL.md&quot;
-  if [ ! -L &quot;$old&quot; ] &amp;&amp; [ -L &quot;$old/SKILL.md&quot; ] &amp;&amp; [ ! -L &quot;$real&quot; ] &amp;&amp;
+  if [ -w &quot;${old%/*}&quot; ] &amp;&amp; [ ! -L &quot;$old&quot; ] &amp;&amp;
+     [ -L &quot;$old/SKILL.md&quot; ] &amp;&amp; [ ! -L &quot;$real&quot; ] &amp;&amp;
      [ &quot;$old/SKILL.md&quot; -ef &quot;$real&quot; ] &amp;&amp; [ &quot;$(ls -A &quot;$old&quot;)&quot; = &quot;SKILL.md&quot; ]; then
     rm &quot;$old/SKILL.md&quot; &amp;&amp; rmdir &quot;$old&quot; &amp;&amp; ln -s &quot;../../.claude/skills/$skill&quot; &quot;$old&quot;
   fi
@@ -282,10 +290,12 @@ and still prints "left as it was".</p>
   fi
 done</code></pre>
 <h3 id="expected-output">Expected output</h3>
-<p>Observed on December 25, 2026 with Python 3.14.8 on macOS, in bash
-and zsh, each from an empty folder (exit code 0 both times). Judge your
-run by the PASS line, not by the exit code: after a failed download the
-last block still ends with exit code 0.</p>
+<p>Observed on December 26, 2026 with Python 3.14.8 and 3.9.6 on macOS,
+in bash and zsh, each from an empty folder (exit code 0 each time).
+Judge your run by the line that begins with
+<code>PASS: linked files</code>, not by the exit code: after a failed
+download the last block still ends with exit code 0. The three lines
+after it report the last block.</p>
 <pre class="text"><code>New rule visible through CLAUDE.md: 1
 New rule visible in the separate copy: 0
 Skills in .claude/skills: 41
@@ -302,8 +312,10 @@ PASS: linked files stayed in step and the missing skills were reported
 aget-wake-up: the folder is now a link
 aget-study-topic: the folder is now a link
 aget-save-state: the folder is now a link</code></pre>
-<p>Git may also print a tag warning and a note about a "detached HEAD"
-while cloning. They are harmless here.</p>
+<p>The <code>1 of 3</code> and the one <code>FAIL</code> are expected;
+"What this shows" below explains both. Git may also print a tag warning
+and a note about a "detached HEAD" while cloning. They are harmless
+here.</p>
 <h2 id="what-three-tools-did-with-one-added-rule">What three tools did
 with one added rule</h2>
 <p>This check is separate from the example. On December 25, 2026 we
@@ -343,7 +355,7 @@ the rule.</li>
 <code>.claude/skills/</code> in this template.</li>
 <li><strong>The released check fails for the worker template and passes
 after three folders are linked.</strong> It looks for the files, and for
-the word recover, resume or checkpoint in <code>aget-save-state</code>.
+the text recover, resume or checkpoint in <code>aget-save-state</code>.
 It does not run a skill.</li>
 <li><strong>Two of the advisor's three shared skills do not meet the
 header rules AGET applies to its core copies.</strong> The discovery
@@ -371,7 +383,7 @@ while Standard and Enterprise subscriptions and API-key access are
 reported unaffected. It lists the successor, Antigravity CLI, as
 experimental, and Cursor, Aider and Windsurf as not validated. Its
 original checks were made at AGET 3.4.0.</li>
-<li>Skill commands in every tool. An <a
+<li>How to start a shared skill in each tool. An <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/handoffs/RELEASE_HANDOFF_v3.29.0.md">earlier
 release note for adopters</a> says that finding skills in
 <code>.agents/skills/</code> does not promise typed <code>/aget-*</code>
@@ -418,5 +430,10 @@ source. Before publication, the AI agent that prepared this guide ran
 the example as written in bash and zsh. An AI reviewer that did not
 write this page ran its commands on December 25, 2026, on macOS in bash
 and zsh, and got the printed output. Separate AI reviewers checked the
-text for accuracy, rights and readability.</p>
+text for accuracy, rights and readability. The update of December 29
+repairs the last loop, which removed the three links when
+<code>.agents/skills</code> could not be written, and makes several
+sentences plainer; for it, an AI agent ran the example again on December
+26, on a local copy of the public release, and a separate AI reviewer
+read the changed sentences.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

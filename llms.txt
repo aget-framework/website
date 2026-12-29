@@ -17,6 +17,10 @@
 - [Tests That Name Requirements in AGET](https://www.aget.dev/capabilities/tests-name-requirements/index.md): Trace a requirement to the tests that name it, then break what the requirement asks and watch its test fail. AGET has no public tool yet that measures the share.
 - [Gated Plans in AGET](https://www.aget.dev/capabilities/gated-plans/index.md): Write a plan in gates with a test and a decision point in each, and use two released scripts to report a gate without a test and a plan with a step still marked open.
 - [Portability in AGET](https://www.aget.dev/capabilities/portability/index.md): Keep one instructions file and one copy of each shared skill where more than one AI coding tool looks for them, and check which parts of a project are set up for one tool only.
+- [Memory in AGET](https://www.aget.dev/capabilities/memory/index.md): Write a decision into your project as a short note and find it again by topic, with a search that prints the list of places it looks in.
+- [Learning in AGET](https://www.aget.dev/capabilities/learning/index.md): Save one lesson from your work as a small numbered file, find it later by its topic, and check that no such file is missing from the project's list.
+- [Vocabulary in AGET](https://www.aget.dev/capabilities/vocabulary/index.md): Look up which words in a text already have an agreed term, read what the term means, link to it, and run a released check that reports a link to a term that does not exist.
+- [Skills and Tools in AGET](https://www.aget.dev/capabilities/skills-and-tools/index.md): Open a skill as plain text, run the script it names yourself, and use three released checks to find a missing file, a missing skill or a changed text.
 
 ## Optional
 
