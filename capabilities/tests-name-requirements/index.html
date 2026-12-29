@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/tests-name-requirements/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/tests-name-requirements/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-29",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -67,7 +67,7 @@
 what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="tests-that-name-requirements-in-aget-checking-what-a-test-protects">Tests
 That Name Requirements in AGET: checking what a test protects</h1>
-<p class="byline">By AGET Framework · December 22, 2026 · updated December 26, 2026</p>
+<p class="byline">By AGET Framework · December 22, 2026 · updated December 29, 2026</p>
 <p>You can trace a requirement to the tests that name it. You can then
 check that such a <a class="term-link" href="https://w3id.org/aget/vocab#Verification_Test" title="AGET Vocabulary · Verification Test">verification
 test</a> detects a violation: break one thing the requirement asks and
@@ -132,13 +132,14 @@ run only <code>tests/test_fleet_scope_weak_hash_b324.py</code>.</p>
 <pre class="bash"><code>work=$(mktemp -d)
 cd &quot;${work:?}&quot;
 python3 -m venv &quot;${work:?}/venv&quot;
-&quot;$work/venv/bin/python&quot; -m pip install --quiet pytest==9.0.2
+&quot;${work:?}/venv/bin/python&quot; -m pip install --quiet pytest==9.0.2
 git clone --quiet --depth 1 --branch v3.40.2 \
   https://github.com/aget-framework/template-worker-aget.git &quot;${work:?}/worker&quot;
 cd &quot;${work:?}/worker&quot;
 curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/v3.40.2/specs/AGET_SECURITY_SPEC.md | grep -n &quot;CAP-SEC-009-0[12] &quot; | cut -c1-200
 grep -n &quot;CAP-SEC-009&quot; tests/*.py
-&quot;$work/venv/bin/python&quot; -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py
+&quot;${work:?}/venv/bin/python&quot; -m pytest -q --tb=no -p no:cacheprovider \
+  --basetemp=&quot;${work:?}/pytest-tmp&quot; tests/test_fleet_scope_weak_hash_b324.py
 python3 - &quot;${work:?}/worker&quot; &lt;&lt;&#39;PY&#39;
 import sys
 from pathlib import Path
@@ -148,8 +149,9 @@ old = &quot;hashlib.md5(p.read_bytes(), usedforsecurity=False)&quot;
 assert s.count(old) == 1
 p.write_text(s.replace(old, &quot;hashlib.md5(p.read_bytes())&quot;))
 PY
-git -C &quot;${work:?}/worker&quot; diff --stat
-&quot;$work/venv/bin/python&quot; -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py || echo &quot;pytest exit $?&quot;</code></pre>
+git --no-pager -C &quot;${work:?}/worker&quot; diff --stat
+&quot;${work:?}/venv/bin/python&quot; -m pytest -q --tb=no -p no:cacheprovider \
+  --basetemp=&quot;${work:?}/pytest-tmp&quot; tests/test_fleet_scope_weak_hash_b324.py || echo &quot;pytest exit $?&quot;</code></pre>
 <h3 id="observed-output">Observed output</h3>
 <p>The output is shortened to the lines that matter: pip, pytest and git
 print a few more lines, and the timings vary. Git prints a detached-HEAD
@@ -275,5 +277,8 @@ the text for accuracy, rights and readability. For the update of
 December 26, the AI agent that prepared it ran the example again, and
 separate AI reviewers read the changed sentences. The update also keeps
 the commands from writing into your own folder if no temporary folder
-can be made.</p>
+can be made. The update of December 29 keeps the files of the test run
+in the temporary folder; for it, an AI agent ran the example again on
+December 26, on a local copy of the public release, and a separate AI
+reviewer read the changed sentences.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

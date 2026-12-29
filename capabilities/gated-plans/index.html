@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/gated-plans/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/gated-plans/",
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-29",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -58,20 +58,20 @@ what it does not show</a></li><li><a href="#sources-and-further-reading">Sources
 id="gated-plans-in-aget-checking-a-plan-before-it-starts-and-before-it-closes">Gated
 Plans in AGET: checking a plan before it starts and before it
 closes</h1>
-<p class="byline">By AGET Framework · December 26, 2026</p>
+<p class="byline">By AGET Framework · December 26, 2026 · updated December 29, 2026</p>
 <p>You can write a plan in which each step has its own test and its own
-decision point, and use released scripts that report a step with no
-written test, or a plan that is not ready to close because a step is
-still marked open. Both checks miss some ways of writing a step, so
-write each step as shown under "How it works". The example checks three
-small plans, two of which should be refused at some point. It does not
-show that an AI agent obeys a plan, or that a person really gave the
-approval a plan records.</p>
+decision point. AGET is a public set of templates and scripts for work
+with AI coding agents; two of its scripts check such a plan. One reports
+a step with no written test, the other a plan that is not ready to close
+because a step is still marked open. Both checks miss some ways of
+writing a step, so write each step as shown under "How it works". The
+example checks three small plans, two of which should be refused at some
+point. It does not show that an AI agent obeys a plan, or that a person
+really gave the approval a plan records.</p>
 <h2 id="what-you-can-do">What you can do</h2>
 <p>An AI coding agent can do a lot of work between two messages from
 you. Two questions then matter: what was it allowed to do, and where
-should it have stopped? AGET, a public set of templates and scripts for
-work with AI coding agents, keeps the answers in project files:</p>
+should it have stopped? AGET keeps the answers in project files:</p>
 <ul>
 <li><strong>Scope.</strong> State what the agent may decide alone and
 what needs approval.</li>
@@ -120,10 +120,46 @@ the plan. The template's <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-close-project/SKILL.md">close-project
 skill</a> tells the agent to run it before changing the plan's
 status.</p>
-<p><strong>How to write a step.</strong> Head it like
-<code>## Gate 2: Publish</code>, and directly below write
-<code>**Status**: Pending</code> (<code>**Gate_Status**: Pending</code>
-works too), with the colon after the bold marks. In our runs the closing
+<p><strong>How to write a step.</strong> Keep the headings and bold
+labels of this form exactly and put in your own words and test; a step
+written another way can pass unchecked. This is a whole small plan with
+one step; write the next step in the same form, as
+<code>## Gate 2: ...</code>:</p>
+<pre class="markdown"><code># PROJECT_PLAN: Write the guide
+
+**Plan_Status**: In Progress
+
+## Executive Summary
+
+Draft the guide.
+
+## Gate 1: Draft the guide
+
+**Objective**: Draft the guide
+**Status**: Pending
+
+Deliverables:
+
+1. The draft in guide.md
+
+**Verification Tests**
+
+```
+test -s guide.md
+# Expected: exit code 0
+```
+
+**Decision Point**: GO or NOGO from the owner</code></pre>
+<p>The test in this step, <code>test -s guide.md</code>, succeeds when
+the file exists and is not empty. When the step is done, change
+<code>Pending</code> to <code>Complete</code>. Keep the three parts
+above the step: without the title or the summary the plan check reports
+an error, and without the <code>**Plan_Status**</code> line the closing
+check refuses the plan even when every step is complete. The plan check
+also names recommended parts that this small plan leaves out, such as an
+owner and a rollback; those are only warnings.</p>
+<p>Keep the colon after the bold marks;
+<code>**Gate_Status**: Pending</code> works too. In our runs the closing
 check let an open step pass when its status read
 <code>**Status:** Pending</code> (the form the specification writes) or
 <code>Planned</code>, stood in a list item or below a sub-heading, or
@@ -138,13 +174,15 @@ which records finished gates and can refuse a gate when the earlier one
 you name has no pass on record. We read this script but did not use it
 in the example.</p>
 <h2 id="try-it">Try it</h2>
-<p>You need a POSIX shell such as bash or zsh, Git, Python 3 and network
-access for the clone. We ran it on macOS with Python 3.14.8 and 3.9.6;
-we did not try Linux. The example needs no Python packages, API key or
-AI model. It uses AGET release v3.40.2 (core commit
-<code>9f940004</code>). The example writes its files in one temporary
-folder, which you can delete afterwards; Apple's
-<code>/usr/bin/python3</code> also caches compiled files in
+<p>You need a terminal with bash or zsh, Git, Python 3.9 or later and an
+internet connection; the example takes about 20 MB of disk. We ran it on
+macOS with Python 3.14.8 and 3.9.6; we did not try Linux. The example
+needs no Python packages, API key or AI model. It uses AGET release
+v3.40.2 (core commit <code>9f940004</code>). The example writes its
+files in one temporary folder. <code>echo "$work"</code> prints its
+name; if you run the blocks from a file, make that the last line of the
+file. When you are done, type <code>cd ~</code> and delete that folder.
+Apple's <code>/usr/bin/python3</code> also caches compiled files in
 <code>~/Library/Caches</code>.</p>
 <p>The first block clones the core repository and writes three versions
 of the same plan. The plan has two gates: draft a guide, then publish
@@ -158,7 +196,9 @@ test.</li>
 </ul>
 <p>Run both blocks in order in one terminal session. On a Mac, paste
 into zsh, or save the blocks to a file and run it: the bash that comes
-with macOS can garble a paste of more than about 1,000 characters.</p>
+with macOS can garble a paste of more than about 1,000 characters. Do
+not add <code>set -e</code> to that file: two of the checks are meant to
+fail.</p>
 <pre class="bash"><code>work=$(mktemp -d)
 cd &quot;${work:?}&quot;
 git clone --quiet --depth 1 --branch v3.40.2 \
@@ -202,7 +242,11 @@ for folder, text in plans.items():
 PY</code></pre>
 <p>The second block runs the plan check on the first two plans. It then
 asks the closing check whether the <code>waiting</code> and
-<code>finished</code> plans may start closing as complete.</p>
+<code>finished</code> plans may start closing as complete. This is the
+first of two closing checks (<code>--phase entry</code>); the second
+(<code>--phase exit</code>) runs after you have written a closing
+record. This page does not show it; the close-project skill named above
+does.</p>
 <pre class="bash"><code>python3 -B verification/validate_project_plan.py --strict \
   &quot;$work/waiting/PROJECT_PLAN_guide.md&quot; &gt; &quot;${work:?}/accepted.txt&quot;; accepted=$?
 python3 -B verification/validate_project_plan.py --strict \
@@ -223,9 +267,8 @@ else
   false
 fi</code></pre>
 <h3 id="expected-output">Expected output</h3>
-<p>Observed on December 25, 2026 with Python 3.14.8 on macOS, once in
-bash and once in zsh, each from an empty folder (exit code 0 both
-times).</p>
+<p>Observed on December 26, 2026 with Python 3.14.8 and 3.9.6 on macOS,
+in bash and zsh, each from an empty folder (exit code 0 each time).</p>
 <pre class="text"><code>Gates missing Verification Tests: ## Gate 2: Publish t
 close-gate: BLOCK
 close-gate: PASS
@@ -240,6 +283,13 @@ check shortens the gate title itself.</p>
 returned 1 because the publishing gate had no test. The closing check
 returned 2 because publishing was still pending. The same closing check
 returned 0 once both gates said <code>Complete</code>.</p>
+<p>For your own plan, run the same two commands with the full path of
+your file, in the folder of the <code>aget</code> copy. Pasted blocks
+leave you there; after a run from a file, first type
+<code>cd "NAME/aget"</code>, with the printed folder for
+<code>NAME</code>.</p>
+<pre class="text"><code>python3 -B verification/validate_project_plan.py --strict &quot;/path/to/your/plan.md&quot;
+python3 -B scripts/close_gate_check.py --phase entry --disposition Complete &quot;/path/to/your/plan.md&quot;</code></pre>
 <h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</h2>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -252,8 +302,9 @@ what it does not show</h2>
 <tbody>
 <tr>
 <td>Plan with tests accepted</td>
-<td>The strict plan check reported no error for one small plan. It did
-print warnings; see below.</td>
+<td>The strict plan check reported no error for one small plan. It also
+warned, wrongly, that the plan is marked complete; ignore that here
+("That every warning is right" below says why).</td>
 </tr>
 <tr>
 <td>Plan with a gate that has no written test rejected</td>
@@ -276,7 +327,7 @@ print warnings; see below.</td>
 under "How it works" passed in our runs, among them the specification's
 own <code>**Status:** Pending</code>.</li>
 <li>That the sample plan meets the specification. It holds what these
-two scripts look for; the specification also asks for things such as a
+two scripts require; the specification also asks for things such as a
 checklist in each gate.</li>
 <li>That the work was done. The scripts read the plan's text. They do
 not run the tests written in it. Changing the word <code>Pending</code>
@@ -308,6 +359,8 @@ after the closing record is written; the example does not run it.</li>
 <code>**Status**:</code> line it finds. In this example that line
 belongs to the first gate, so the saved output wrongly warns that the
 plan is marked complete.</li>
+<li>How to add AGET to a project you already have. The two commands for
+your own plan work without that.</li>
 <li>Use by a live <a class="term-link" href="https://w3id.org/aget/vocab#Aget_Agent" title="AGET Vocabulary · Aget Agent">Aget
 agent</a> or a group of agents. The example uses sample plans in a
 disposable folder.</li>
@@ -351,5 +404,9 @@ source. Before publication, the AI agent that prepared this guide ran
 the example as written in bash and zsh. An AI reviewer that did not
 write this page ran its commands on December 25, 2026, on macOS in bash
 and zsh, and got the printed output. Separate AI reviewers checked the
-text for accuracy, rights and readability.</p>
+text for accuracy, rights and readability. The update of December 29
+adds a step to copy and the commands for your own plan, and makes
+several sentences plainer; for it, an AI agent ran the example again on
+December 26, on a local copy of the public release, and a separate AI
+reviewer read the changed sentences.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

@@ -1,6 +1,6 @@
 # Tests That Name Requirements in AGET: checking what a test protects
 
-By AGET Framework · December 22, 2026 · updated December 26, 2026
+By AGET Framework · December 22, 2026 · updated December 29, 2026
 
 You can trace a requirement to the tests that name it. You can then check that such a [verification test](https://w3id.org/aget/vocab#Verification_Test) detects a violation: break one thing the requirement asks and watch the test fail. This gives operators and maintainers of AI coding agents a concrete way to inspect that link. Two ratios could be measured: what share of requirements have a test naming them, and what share of tests name a requirement. AGET has no public tool yet that measures either. The example follows a public requirement through its test references and a deliberate break in a script.
 
@@ -31,13 +31,14 @@ CAP-SEC-009-01 requires content-fingerprint calls to `hashlib.md5` or `hashlib.s
 work=$(mktemp -d)
 cd "${work:?}"
 python3 -m venv "${work:?}/venv"
-"$work/venv/bin/python" -m pip install --quiet pytest==9.0.2
+"${work:?}/venv/bin/python" -m pip install --quiet pytest==9.0.2
 git clone --quiet --depth 1 --branch v3.40.2 \
   https://github.com/aget-framework/template-worker-aget.git "${work:?}/worker"
 cd "${work:?}/worker"
 curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/v3.40.2/specs/AGET_SECURITY_SPEC.md | grep -n "CAP-SEC-009-0[12] " | cut -c1-200
 grep -n "CAP-SEC-009" tests/*.py
-"$work/venv/bin/python" -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py
+"${work:?}/venv/bin/python" -m pytest -q --tb=no -p no:cacheprovider \
+  --basetemp="${work:?}/pytest-tmp" tests/test_fleet_scope_weak_hash_b324.py
 python3 - "${work:?}/worker" <<'PY'
 import sys
 from pathlib import Path
@@ -47,8 +48,9 @@ old = "hashlib.md5(p.read_bytes(), usedforsecurity=False)"
 assert s.count(old) == 1
 p.write_text(s.replace(old, "hashlib.md5(p.read_bytes())"))
 PY
-git -C "${work:?}/worker" diff --stat
-"$work/venv/bin/python" -m pytest -q --tb=no -p no:cacheprovider tests/test_fleet_scope_weak_hash_b324.py || echo "pytest exit $?"
+git --no-pager -C "${work:?}/worker" diff --stat
+"${work:?}/venv/bin/python" -m pytest -q --tb=no -p no:cacheprovider \
+  --basetemp="${work:?}/pytest-tmp" tests/test_fleet_scope_weak_hash_b324.py || echo "pytest exit $?"
 ```
 
 ### Observed output
@@ -108,4 +110,4 @@ If you find an error or cannot reproduce the result, [open an issue](https://git
 
 ## Additional acknowledgements
 
-Drafted with OpenAI Codex for AGET Framework. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source and tests. Before first publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. The update also keeps the commands from writing into your own folder if no temporary folder can be made.
+Drafted with OpenAI Codex for AGET Framework. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source and tests. Before first publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. The update also keeps the commands from writing into your own folder if no temporary folder can be made. The update of December 29 keeps the files of the test run in the temporary folder; for it, an AI agent ran the example again on December 26, on a local copy of the public release, and a separate AI reviewer read the changed sentences.
