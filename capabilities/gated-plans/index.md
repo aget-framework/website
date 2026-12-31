@@ -1,8 +1,8 @@
 # Gated Plans in AGET: checking a plan before it starts and before it closes
 
-By AGET Framework · December 26, 2026 · updated December 29, 2026
+By AGET Framework · December 26, 2026 · updated December 30, 2026
 
-You can write a plan in which each step has its own test and its own decision point. AGET is a public set of templates and scripts for work with AI coding agents; two of its scripts check such a plan. One reports a step with no written test, the other a plan that is not ready to close because a step is still marked open. Both checks miss some ways of writing a step, so write each step as shown under "How it works". The example checks three small plans, two of which should be refused at some point. It does not show that an AI agent obeys a plan, or that a person really gave the approval a plan records.
+Before asking to close a project, compare each planned step with its test, result and recorded decision. AGET provides templates and scripts for work with AI coding agents. One script can flag a missing test section. The other can flag an open step. Both look for particular text. A passing result leaves you responsible for checking the actual work and the owner’s approval.
 
 ## What you can do
 
@@ -16,15 +16,15 @@ The scope part is written guidance. The plan part has scripts behind it. The exa
 
 ## How it works
 
-**Scope files.** The worker template, a starter project that you copy, has a [charter](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/governance/CHARTER.md) and a [scope boundaries file](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/governance/SCOPE_BOUNDARIES.md). The second one has a table of decisions. For example, task execution is "Autonomous", while external communication "Requires approval". The [create-project skill](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-create-project/SKILL.md) tells the agent to read this file before it starts a plan, and to warn if the topic does not fit. We searched the Python and shell files of the core and of the 13 templates. Those that name the file check that it exists or write one; we found none that compares actual work with it.
+**Scope files.** The worker template, a starter project that you copy, has a [charter](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/governance/CHARTER.md) and a [scope boundaries file](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/governance/SCOPE_BOUNDARIES.md). The second one has a table of decisions. For example, task execution is "Autonomous", while external communication "Requires approval". The [create-project skill](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-create-project/SKILL.md) tells the agent to read this file before it starts a plan, and to warn if the topic does not fit. The original authors report searching the Python and shell files of the core and 13 templates. They found checks for the presence of the file and code to write it. Their search found no comparison of actual work with those boundaries.
 
 **Plan format.** The [project plan specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_PROJECT_PLAN_SPEC.md) says what a plan and a gate contain. It requires every gate to have [verification tests](https://w3id.org/aget/vocab#Verification_Test) and a decision point. Write the tests under a bold `**Verification Tests**` line: the plan check does not see the heading form that the specification shows (see below).
 
-**Plan check.** [`validate_project_plan.py`](https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_project_plan.py) reads a plan and reports missing parts. With `--strict`, a gate without tests is an error. Without `--strict`, it is a warning. A missing decision point is a warning in both cases. This script is in the core repository, `aget-framework/aget`. None of the 13 templates ships it; all 13 ship the closing check below.
+**Plan check.** [`validate_project_plan.py`](https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_project_plan.py) looks for a bold test label and a recognized fenced block somewhere in each gate it detects. It can accept an unrelated block. Missing either part is an error with `--strict` and a warning otherwise. A missing decision point is a warning in both modes. The example uses the core repository for both checks.
 
 **Closing check.** [`close_gate_check.py`](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/close_gate_check.py) looks for signs that a plan is unfinished, such as a gate that is still pending. The script reports and returns an exit code; it does not lock the plan. The template's [close-project skill](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-close-project/SKILL.md) tells the agent to run it before changing the plan's status.
 
-**How to write a step.** Keep the headings and bold labels of this form exactly and put in your own words and test; a step written another way can pass unchecked. This is a whole small plan with one step; write the next step in the same form, as `## Gate 2: ...`:
+**How to write a step.** This is a minimal illustration of the format the scripts recognize. It omits parts required for a real plan, including a checklist. Keep the headings and bold labels in this form. The next step would begin with `## Gate 2: ...`.
 
 ````markdown
 # PROJECT_PLAN: Write the guide
@@ -54,7 +54,7 @@ test -s guide.md
 **Decision Point**: GO or NOGO from the owner
 ````
 
-The test in this step, `test -s guide.md`, succeeds when the file exists and is not empty. When the step is done, change `Pending` to `Complete`. Keep the three parts above the step: without the title or the summary the plan check reports an error, and without the `**Plan_Status**` line the closing check refuses the plan even when every step is complete. The plan check also names recommended parts that this small plan leaves out, such as an owner and a rollback; those are only warnings.
+The sample test, `test -s guide.md`, checks for a path of nonzero size. You still need evidence that it is the intended file and that its contents meet the objective. For real work, the owner should check the results and decision record before accepting a change of status. The example uses a title, an executive summary and a separate `**Plan_Status**` line. The plan check treats a missing owner or rollback as a warning.
 
 Keep the colon after the bold marks; `**Gate_Status**: Pending` works too. In our runs the closing check let an open step pass when its status read `**Status:** Pending` (the form the specification writes) or `Planned`, stood in a list item or below a sub-heading, or was missing, and when the heading read `## Gate 2 Publish`. The plan check did not see a gate headed `## Gate 2 - Publish`, `## Gate 2 Publish` or `### Gate 2: Publish`: with no test, each passed `--strict`.
 
@@ -62,22 +62,34 @@ Keep the colon after the bold marks; `**Gate_Status**: Pending` works too. In ou
 
 ## Try it
 
-You need a terminal with bash or zsh, Git, Python 3.9 or later and an internet connection; the example takes about 20 MB of disk. We ran it on macOS with Python 3.14.8 and 3.9.6; we did not try Linux. The example needs no Python packages, API key or AI model. It uses AGET release v3.40.2 (core commit `9f940004`). The example writes its files in one temporary folder. `echo "$work"` prints its name; if you run the blocks from a file, make that the last line of the file. When you are done, type `cd ~` and delete that folder. Apple's `/usr/bin/python3` also caches compiled files in `~/Library/Caches`.
+**Checked with public downloads.** Read each diagnostic alongside its exit code. Two reports include a misleading completion warning. [See the independent verification](#independent-verification).
 
-The first block clones the core repository and writes three versions of the same plan. The plan has two gates: draft a guide, then publish it.
+The exercise requires a fresh disposable environment with its own home, temporary storage and Git configuration, no mounted projects, shared caches, credentials or custom hooks. Use only approved public downloads. If you cannot verify those conditions, stop. After a failure, abandon the environment and start fresh. After inspecting the results, discard it. This keeps downloads, temporary files and caches separate from your work.
+
+The earlier example used macOS, Python 3.14.8 and 3.9.6, bash and zsh. Linux was untested. The script uses Bash, Git, Python 3.14.8 and GitHub access. It requires no additional Python packages, API key or AI model. Allow space for a checkout, three plans, caches and four output files.
+
+The script clones AGET core v3.40.2 and checks its revision. It then creates three versions of a two-gate plan to draft a guide and publish it. No guide is published.
 
 - `waiting`: the draft is complete and publishing is pending.
 - `untested`: the same, but the publishing gate has no test.
 - `finished`: both gates are marked complete.
 
-Run both blocks in order in one terminal session. On a Mac, paste into zsh, or save the blocks to a file and run it: the bash that comes with macOS can garble a paste of more than about 1,000 characters. Do not add `set -e` to that file: two of the checks are meant to fail.
+This is one script to save and run as a file in the empty environment. The setup stops on error. The checks handle the two expected refusals explicitly. The last two commands test entry to closure. The [close-project skill](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-close-project/SKILL.md) describes a later exit check after a closing record exists.
+
+If `example.sh` already exists, stop and choose a fresh workspace. Save the complete block as `example.sh` in the disposable workspace. Run it with `bash example.sh`.
 
 ```bash
+set -eu
 work=$(mktemp -d)
+test -n "$work" && test -d "$work" || exit 1
+printf 'Exercise directory: %s\n' "$work"
 cd "${work:?}"
 git clone --quiet --depth 1 --branch v3.40.2 \
   https://github.com/aget-framework/aget.git "${work:?}/aget"
-cd "${work:?}/aget"
+test "$(git -C "$work/aget" rev-parse HEAD)" = 9f9400043656bdb69db707cba0bd1afbf0fb366a
+changes=$(git -C "$work/aget" status --porcelain)
+test -z "$changes"
+cd "$work/aget"
 
 python3 - "${work:?}" <<'PY'
 import sys
@@ -114,20 +126,28 @@ for folder, text in plans.items():
     target.mkdir()
     (target / "PROJECT_PLAN_guide.md").write_text(text)
 PY
-```
 
-The second block runs the plan check on the first two plans. It then asks the closing check whether the `waiting` and `finished` plans may start closing as complete. This is the first of two closing checks (`--phase entry`); the second (`--phase exit`) runs after you have written a closing record. This page does not show it; the close-project skill named above does.
-
-```bash
-python3 -B verification/validate_project_plan.py --strict \
-  "$work/waiting/PROJECT_PLAN_guide.md" > "${work:?}/accepted.txt"; accepted=$?
-python3 -B verification/validate_project_plan.py --strict \
-  "$work/untested/PROJECT_PLAN_guide.md" > "${work:?}/rejected.txt"; rejected=$?
-python3 -B scripts/close_gate_check.py --phase entry --disposition Complete \
-  "$work/waiting/PROJECT_PLAN_guide.md" > "${work:?}/early.txt"; early=$?
-python3 -B scripts/close_gate_check.py --phase entry --disposition Complete \
-  "$work/finished/PROJECT_PLAN_guide.md" > "${work:?}/ready.txt"; ready=$?
-
+plan_check() {
+  python3 -B verification/validate_project_plan.py --strict "$work/$1/PROJECT_PLAN_guide.md"
+}
+close_check() {
+  python3 -B scripts/close_gate_check.py --phase entry --disposition Complete \
+    "$work/$1/PROJECT_PLAN_guide.md"
+}
+plan_check waiting > "$work/accepted.txt"
+accepted=$?
+rejected=0
+plan_check untested > "$work/rejected.txt" || rejected=$?
+test "$rejected" = 1
+grep -F 'Gates missing Verification Tests: ## Gate 2: Publish' "$work/rejected.txt" >/dev/null
+early=0
+close_check waiting > "$work/early.txt" || early=$?
+test "$early" = 2
+grep -F 'close-gate: BLOCK' "$work/early.txt" >/dev/null
+grep -F 'Gate 2: Publish the guide -> Pending' "$work/early.txt" >/dev/null
+close_check finished > "$work/ready.txt"
+ready=$?
+grep -F 'close-gate: PASS' "$work/ready.txt" >/dev/null
 grep -o 'Gates missing.*' "$work/rejected.txt"
 grep -ohE 'close-gate: (PASS|BLOCK)' "$work/early.txt" "$work/ready.txt"
 echo "exit codes: $accepted $rejected $early $ready"
@@ -140,9 +160,9 @@ else
 fi
 ```
 
-### Expected output
+### Output of the earlier example
 
-Observed on December 26, 2026 with Python 3.14.8 and 3.9.6 on macOS, in bash and zsh, each from an empty folder (exit code 0 each time).
+On December 26, 2026 the earlier example returned 0 on macOS with Python 3.14.8 and 3.9.6 in bash and zsh. That replay used local copies. Its output follows. The revised script adds the exercise directory and checks individual diagnostics. The [independent verification](#independent-verification) covers the newer script.
 
 ```text
 Gates missing Verification Tests: ## Gate 2: Publish t
@@ -152,18 +172,13 @@ exit codes: 0 1 2 0
 PASS: plan with tests accepted; gate without a test rejected; early close blocked; finished plan cleared.
 ```
 
-Git may also print a tag warning and a note about a "detached HEAD" while cloning. They are harmless here.
+A detached HEAD is normal for a tag checkout. Stop if Git fails or the revision differs.
 
-The scripts print more than this. The commands save the full output in the temporary folder and show only the lines that matter. The plan check shortens the gate title itself.
+Read all four output files before interpreting the result. The plan check shortens the gate title. Confirm that the refusal in `early.txt` identifies the pending publishing gate. If the reason is missing or differs, treat the result as inconclusive even if the script prints PASS.
 
 The two refusals are the point of the example. The plan check returned 1 because the publishing gate had no test. The closing check returned 2 because publishing was still pending. The same closing check returned 0 once both gates said `Complete`.
 
-For your own plan, run the same two commands with the full path of your file, in the folder of the `aget` copy. Pasted blocks leave you there; after a run from a file, first type `cd "NAME/aget"`, with the printed folder for `NAME`.
-
-```text
-python3 -B verification/validate_project_plan.py --strict "/path/to/your/plan.md"
-python3 -B scripts/close_gate_check.py --phase entry --disposition Complete "/path/to/your/plan.md"
-```
+For your own plan, compare the written gate labels, tests, deliverables and approvals with the example. Keep private project files out of the exercise. Ask the project owner for the approved local checking and closure procedure. When switching AI tools, the plan text travels. Check skill discovery, permissions and actual stops again in the intended mode before relying on them.
 
 ## What this shows and what it does not show
 
@@ -180,12 +195,18 @@ python3 -B scripts/close_gate_check.py --phase entry --disposition Complete "/pa
 - That the sample plan meets the specification. It holds what these two scripts require; the specification also asks for things such as a checklist in each gate.
 - That the work was done. The scripts read the plan's text. They do not run the tests written in it. Changing the word `Pending` to `Complete` is all that separates the `waiting` plan from the `finished` one.
 - That a person said GO. The scripts do not check who made a decision.
-- That an agent is forced to use these scripts. The template's close-project skill tells it to run the closing check; no template skill names the plan check. The worker template's [settings file](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/settings.json) registers one hook, which is for something else, so nothing there stops a direct edit of a plan.
-- That a plan written exactly as the specification shows will pass. The specification writes `### Verification Tests` as a heading. The plan check looks for the bold text `**Verification Tests**`, so a plan in the specification's form fails with `--strict`. All three plan templates in the core repository also fail the strict check as shipped: [one](https://github.com/aget-framework/aget/blob/v3.40.2/templates/PROJECT_PLAN_TEMPLATE.md), [two](https://github.com/aget-framework/aget/blob/v3.40.2/templates/TEMPLATE_PROJECT_PLAN.md) and the [research plan](https://github.com/aget-framework/aget/blob/v3.40.2/templates/poc/RESEARCH_PROJECT_PLAN.template.md).
+- That an agent is forced to use these scripts. The template's close-project skill calls for the closing check. The [worker settings file](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/settings.json) registers a prompt capture hook. This supplies no evidence that an unattended process will stop before editing a plan.
+- That a plan written exactly as the specification shows will pass. The specification writes `### Verification Tests` as a heading. The plan check looks for the bold text `**Verification Tests**`, so a plan in the specification's form fails with `--strict`. The authors also reported strict-check failures for the three shipped core templates, [PROJECT_PLAN_TEMPLATE.md](https://github.com/aget-framework/aget/blob/v3.40.2/templates/PROJECT_PLAN_TEMPLATE.md), [TEMPLATE_PROJECT_PLAN.md](https://github.com/aget-framework/aget/blob/v3.40.2/templates/TEMPLATE_PROJECT_PLAN.md) and the [research plan](https://github.com/aget-framework/aget/blob/v3.40.2/templates/poc/RESEARCH_PROJECT_PLAN.template.md).
 - What closing itself needs. The closing check has a second phase, for after the closing record is written; the example does not run it.
 - That every warning is right. The plan check uses the first `**Status**:` line it finds. In this example that line belongs to the first gate, so the saved output wrongly warns that the plan is marked complete.
-- How to add AGET to a project you already have. The two commands for your own plan work without that.
+- How to install AGET or validate a live project with its own policies.
 - Use by a live [Aget agent](https://w3id.org/aget/vocab#Aget_Agent) or a group of agents. The example uses sample plans in a disposable folder.
+
+## Independent verification
+
+AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+
+The four checks returned 0, 1, 2 and 0 in order. The second identified the missing test in Gate 2. The third stopped closure while publishing was still pending. Both strict reports also warned that the plan was marked complete even though it was in progress. Read the specific diagnostic before deciding what needs to change.
 
 ## Sources and further reading
 
@@ -197,8 +218,14 @@ python3 -B scripts/close_gate_check.py --phase entry --disposition Complete "/pa
 
 ## Feedback and corrections
 
-If you find an error or cannot reproduce the result, [open an issue](https://github.com/aget-framework/aget/issues) with the page URL, tag, Python version and observed result.
+For a new security problem or a risk of losing, overwriting or disclosing data, [report privately](https://github.com/aget-framework/aget/security/advisories/new). Use this route if unsure. It requires a GitHub account. Use test values only. Without an account, keep the details private.
+
+AGET Framework handles corrections through [AGET issues](https://github.com/aget-framework/aget/issues). Issues are public. Share only approved synthetic results, the guide URL, tag and Python version. Keep plans, logs and private paths out of the report. If permission is unclear, do not post.
 
 ## Additional acknowledgements
 
+The earlier guide reports the following credits and checks, including those for its former instructions on checking a reader’s own plan.
+
 Drafted with Claude Code for AGET Framework. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source. Before publication, the AI agent that prepared this guide ran the example as written in bash and zsh. An AI reviewer that did not write this page ran its commands on December 25, 2026, on macOS in bash and zsh, and got the printed output. Separate AI reviewers checked the text for accuracy, rights and readability. The update of December 29 adds a step to copy and the commands for your own plan, and makes several sentences plainer; for it, an AI agent ran the example again on December 26, on a local copy of the public release, and a separate AI reviewer read the changed sentences.
+
+This revision was prepared with OpenAI Codex.

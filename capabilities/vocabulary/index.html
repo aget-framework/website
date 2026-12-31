@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Vocabulary in AGET: finding the agreed term and catching a link to one that does not exist</title>
-<meta name="description" content="Look up which words in a text already have an agreed term, read what the term means, link to it, and run a released check that reports a link to a term that does not exist.">
+<meta name="description" content="Read a core term’s definition and see which misspelled identifiers the checker can catch.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/vocabulary/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Vocabulary in AGET: finding the agreed term and catching a link to one that does not exist">
 <meta property="og:url" content="https://www.aget.dev/capabilities/vocabulary/">
-<meta property="og:description" content="Look up which words in a text already have an agreed term, read what the term means, link to it, and run a released check that reports a link to a term that does not exist.">
+<meta property="og:description" content="Read a core term’s definition and see which misspelled identifiers the checker can catch.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,11 +16,11 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Vocabulary in AGET: finding the agreed term and catching a link to one that does not exist",
-  "description": "Look up which words in a text already have an agreed term, read what the term means, link to it, and run a released check that reports a link to a term that does not exist.",
+  "description": "Read a core term’s definition and see which misspelled identifiers the checker can catch.",
   "url": "https://www.aget.dev/capabilities/vocabulary/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/vocabulary/",
   "datePublished": "2026-12-29",
-  "dateModified": "2026-12-29",
+  "dateModified": "2026-12-30",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -59,41 +59,37 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="vocabulary-in-aget-finding-the-agreed-term-and-catching-a-link-to-one-that-does-not-exist">Vocabulary
 in AGET: finding the agreed term and catching a link to one that does
 not exist</h1>
-<p class="byline">By AGET Framework · December 29, 2026</p>
-<p>You can give a script a text and see which of its words already have
-an agreed meaning. You can read that meaning, link the word to it, and
-run a check that reports a link to a term that does not exist. AGET is a
-public set of templates and scripts for work with AI coding agents. Two
-of its scripts do this for one list of 36 terms, most of them about
-vocabularies and about describing things. Your own terms are not in that
-list, and these two scripts do not read them. The last block of the
-example shows how to keep a term of your own in a project, where AGET's
-search finds it. The example uses no AI model, so it does not show that
-an agent picks the right term or keeps to it.</p>
+<p class="byline">By AGET Framework · December 29, 2026 · updated December 30, 2026</p>
+<p>Does “vocabulary steward” already have a definition? AGET, a set of
+templates and scripts for AI coding agents, includes a list of 36 core
+terms at release v3.40.2. One script suggests matching names. Another
+flags recognized identifiers missing from that list. A successful check
+can overlook malformed identifiers and cannot decide whether the meaning
+fits your sentence. Read the definition first. A local term can be found
+by a separate file search without joining the core list.</p>
 <h2 id="what-you-can-do">What you can do</h2>
 <p>Two people, or two AI agents, can use different words for the same
 thing, or one word for different things. A list of agreed terms helps.
 Each entry has one preferred name and a definition, and often other
 names that people use for the same thing. With it you can:</p>
 <ul>
-<li><strong>Look up a text.</strong> A script lists the names in your
-text that belong to a listed term, with the line number.</li>
-<li><strong>Read the meaning.</strong> The list is an ordinary text
-file.</li>
-<li><strong>Link a word to its term.</strong> Write the term's
+<li><p><strong>Look up a text.</strong> A script suggests matching names
+and shows the line where it found each one.</p></li>
+<li><p><strong>Read the meaning.</strong> The list is an ordinary text
+file.</p></li>
+<li><p><strong>Link a word to its term.</strong> Write the term's
 identifier beside the word, for example
 <code>aget:concept/HealthyFriction</code>. It is plain text, not
-something to click: the next reader searches the list for it.</li>
-<li><strong>Check the links.</strong> A second script reports an
-identifier that is not in the list, for example one with a letter
-missing.</li>
-<li><strong>Keep your own terms.</strong> Write them in a small file in
-your project. AGET's search finds that file by a term's name or other
-name. The two scripts above do not read it.</li>
+something to click: the next reader searches the list for it.</p></li>
+<li><p><strong>Check the links.</strong> A second script reports a
+recognized identifier missing from the core list.</p></li>
+<li><p><strong>Recognize a local term.</strong> In the example the
+worker’s text search finds a file by an alternative name. Neither core
+script loads this local list.</p></li>
 </ul>
 <h2 id="how-it-works">How it works</h2>
 <p>AGET has more than one list, and the two scripts read only the first
@@ -116,8 +112,8 @@ term file</a>, used in the example</td>
 </tr>
 <tr>
 <td><a href="https://w3id.org/aget/vocab">Published vocabulary</a>, a
-web page for anyone</td>
-<td>28 on December 26, 2026</td>
+published list in Turtle format</td>
+<td>28 on December 30, 2026</td>
 <td><code>https://w3id.org/aget/vocab#Agent_Skill</code></td>
 </tr>
 <tr>
@@ -151,51 +147,82 @@ It reports the <code>aget:concept/</code> links that have no entry in
 the core term file. When it reports one, the option
 <code>--strict</code> makes it end with exit code 1, which tells another
 program that something is wrong; without <code>--strict</code>, the exit
-code is 0 even then. It reads a name only if it begins with a letter
-from A to Z, and stops at the first sign that is not such a letter, a
-digit or an underscore. So <code>aget:concept/2ndCheck</code> and
-<code>aget:concept/HealthyFriction-old</code> pass without a message.
-Keep the copy in a folder named <code>aget</code>, as in the example,
-because the script looks for that name.</p>
+code is 0 even then. The name must start with an ASCII letter, followed
+by at least one ASCII letter, digit or underscore. Parsing stops at the
+first other character. A one-letter name is ignored. It skips
+<code>aget:concept/2ndCheck</code> and reads only the valid prefix of
+<code>aget:concept/HealthyFriction-old</code>. Neither triggers a
+warning. Keep the copy in a folder named <code>aget</code>, as in the
+example, because the script looks for that name.</p>
 <p>AGET's own <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/.github/workflows/ci.yml">automated
 checks</a> run the link check with <code>--strict</code>, so a link that
 it reports makes them fail. The worker template ships neither
 script.</p>
 <h2 id="try-it">Try it</h2>
-<p>You need a terminal with bash or zsh, Git, Python 3.9 or later and an
-internet connection; <code>git --version</code> and
-<code>python3 --version</code> show what you have. The example takes
-about 25 MB of disk. We ran it on macOS with Python 3.14.8 and 3.9.6; we
-did not try Linux. It needs no Python packages, API key or AI model. It
-uses AGET release v3.40.2 (core commit <code>9f940004</code>, worker
-template commit <code>1394d886</code>).</p>
-<p>Everything is written in one temporary folder; after the first block,
-<code>echo "$work"</code> prints where it is. Run the four blocks in
-order in one terminal session, and keep the folder for the steps after
-the example.</p>
-<p>First, download the core repository, write a note of three lines and
-look it up:</p>
-<pre class="bash"><code>work=$(mktemp -d)
-cd &quot;${work:?}&quot;
+<p><strong>Checked with public downloads.</strong> Compare the two
+suggested concepts with the identifier the strict check rejects. <a
+href="#independent-verification">See the independent verification</a>.
+For zsh, set the private temporary-file prefix as shown below. The
+results cover the local checkout. The shared framework pattern and
+specification collections were unavailable to the search.</p>
+<p>Use macOS, Git, bash or zsh, and Python 3.14.8 or 3.9.6, as in the
+earlier trials. The downloads require internet access. Check with
+<code>git --version</code> and <code>python3 --version</code>. This
+exercise uses AGET v3.40.2 (core <code>9f940004</code>, worker
+<code>1394d886</code>) without extra Python packages, API keys or AI
+models.</p>
+<p>Use a fresh, disposable macOS environment with no private files,
+saved credentials, custom Git hooks or project settings. The example
+contacts GitHub and runs downloaded code. The worker search can read
+nearby folders. Use only the sample data. If you cannot isolate the
+exercise or verify the source, stop here.</p>
+<p>Save the whole block as <code>example.sh</code> in the empty
+workspace. Run it with <code>bash example.sh</code> or use the zsh
+instructions below.</p>
+<p><strong>If you use zsh</strong>, first verify that
+<code>TMPDIR</code> is an absolute path to a writable, private temporary
+directory inside this disposable environment. If it is unset, shared or
+uncertain, stop. The shell can otherwise try to write outside the
+environment even when <code>TMPDIR</code> is set. Give zsh a private
+file prefix when you start it with
+<code>TMPPREFIX="${TMPDIR%/}/zsh" zsh example.sh</code>.</p>
+<p>The script prints a fresh temporary path for the downloads, sample
+files and reports. On any unexpected error or missing confirmation, stop
+and abandon the environment. A failed attempt can leave an empty file.
+Discard the environment after inspection, including the script and
+temporary files. Start fresh to repeat.</p>
+<p>Look for two suggestions in a three-line note. Compare the good and
+bad spellings in the two files, then look for a separate local term.
+Only the strict check of BAD.md should return 1. The core checkout must
+be named <code>aget</code> for the checker to read this copy of the
+files.</p>
+<p>Allow extra disk space for downloads and temporary files. The
+December 30 Bash run with Python 3.14.8 used about 22.4 MB in its
+exercise directory at completion. Peak usage can be higher.</p>
+<pre class="bash"><code>(
+set -eu
+unset AGET_STUDY_ROOT AGET_CANONICAL_ROOT
+work=$(mktemp -d)
+test -d &quot;${work:?}&quot;
+printf &#39;Temporary folder: %s\n&#39; &quot;$work&quot;
 git clone --quiet --depth 1 --branch v3.40.2 \
-  https://github.com/aget-framework/aget.git &quot;${work:?}/aget&quot;
-cd &quot;${work:?}/aget&quot;
-
+  https://github.com/aget-framework/aget.git &quot;$work/aget&quot;
+test &quot;$(git -C &quot;$work/aget&quot; rev-parse HEAD)&quot; = 9f9400043656bdb69db707cba0bd1afbf0fb366a
+cd &quot;$work/aget&quot;
 cat &gt; &quot;${work:?}/aget/specs/NOTE.md&quot; &lt;&lt;&#39;EOF&#39;
 Ask the vocabulary steward before you add a term.
 Healthy friction at this step is fine.
 The glossary warden reads it too.
 EOF
 python3 -B scripts/ground_artifact.py --file specs/NOTE.md &gt; &quot;${work:?}/found.txt&quot;
-grep &#39;^  L&#39; &quot;${work:?}/found.txt&quot;</code></pre>
-<p>Next, read what the first term means. The list's wording is formal; a
-plain version stands under the output.</p>
-<pre class="bash"><code>grep -A 5 &#39;prefLabel: Vocabulary Governance Body&#39; \
-  ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml</code></pre>
-<p>Then link the word to its term in two files, once correctly and once
-with a letter missing, and check both:</p>
-<pre class="bash"><code>cat &gt; &quot;${work:?}/aget/specs/GOOD.md&quot; &lt;&lt;&#39;EOF&#39;
+grep &#39;^  L&#39; &quot;${work:?}/found.txt&quot;
+grep -Fq &#39;aget:concept/VocabularyGovernanceBody (C656)&#39; &quot;$work/found.txt&quot;
+grep -Fq &#39;aget:concept/HealthyFriction (C1066)&#39; &quot;$work/found.txt&quot;
+grep -A 5 &#39;prefLabel: Vocabulary Governance Body&#39; \
+  ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml
+
+cat &gt; &quot;${work:?}/aget/specs/GOOD.md&quot; &lt;&lt;&#39;EOF&#39;
 Ask the vocabulary steward (`aget:concept/VocabularyGovernanceBody`).
 EOF
 cat &gt; &quot;${work:?}/aget/specs/BAD.md&quot; &lt;&lt;&#39;EOF&#39;
@@ -208,12 +235,15 @@ python3 -B scripts/validate_spec_binding.py --strict --spec GOOD.md \
 python3 -B scripts/validate_spec_binding.py --strict --spec BAD.md \
   &gt; &quot;${work:?}/bad.txt&quot; || bad=$?
 tail -n 2 &quot;${work:?}/good.txt&quot;
-tail -n 2 &quot;${work:?}/bad.txt&quot;</code></pre>
-<p>Now a term of your own. A project made from the worker template keeps
-its terms in the folder <code>ontology/</code>. Get a copy of the
-template, write a term there, and search for it by its other name:</p>
-<pre class="bash"><code>git clone --quiet --depth 1 --branch v3.40.2 \
-  https://github.com/aget-framework/template-worker-aget.git &quot;${work:?}/demo/worker&quot;
+tail -n 2 &quot;${work:?}/bad.txt&quot;
+test &quot;$good&quot; = 0
+test &quot;$bad&quot; = 1
+grep -Fq &#39;1/1 specs carry&#39; &quot;$work/good.txt&quot;
+grep -Fq &#39;BAD.md: VocabularyGovernanceBdy&#39; &quot;$work/bad.txt&quot;
+
+git clone --quiet --depth 1 --branch v3.40.2 \
+  https://github.com/aget-framework/template-worker-aget.git &quot;$work/demo/worker&quot;
+test &quot;$(git -C &quot;$work/demo/worker&quot; rev-parse HEAD)&quot; = 1394d88672d714a200d458c70957bc4407efaa7a
 cat &gt; &quot;${work:?}/demo/worker/ontology/ONTOLOGY_orders_v1.0.yaml&quot; &lt;&lt;&#39;EOF&#39;
 concepts:
   - id: C9001
@@ -230,14 +260,19 @@ grep -o &#39;^- ontology/[^ ]*&#39; &quot;${work:?}/search.txt&quot;
 found=$(grep -c &#39;^  L&#39; &quot;${work:?}/found.txt&quot;)
 kept=$(grep -c &#39;^- ontology/ONTOLOGY_orders&#39; &quot;${work:?}/search.txt&quot;)
 if [ &quot;$found $good $bad $kept&quot; = &quot;2 0 1 1&quot; ]; then
-  echo &quot;PASS: terms found, wrong link reported, own term kept and found.&quot;
+  grep -Fq -- &#39;- ontology/ONTOLOGY_orders_v1.0.yaml (&#39; &quot;$work/search.txt&quot;
 else
-  echo &quot;FAIL: unexpected results $found $good $bad $kept&quot;
-  false
-fi</code></pre>
-<h3 id="expected-output">Expected output</h3>
-<p>Observed on December 26, 2026 with Python 3.14.8 and 3.9.6 on macOS,
-in bash and in zsh, each time from an empty folder (exit code 0).</p>
+  exit 1
+fi
+echo &#39;Verified the two core suggestions, the misspelling and the local file.&#39;
+)</code></pre>
+<span id="expected-output"></span><h3 id="what-the-earlier-example-printed">What the earlier example
+printed</h3>
+<p>On December 26, 2026 the author reported exit 0 on macOS with Python
+3.14.8 and 3.9.6, in bash and zsh. The original PASS line combined
+counts and exit codes. The revised script adds the temporary path and
+checks for specific identifiers before a different final
+confirmation.</p>
 <pre class="text"><code>  L   1  &quot;Vocabulary Steward&quot;  →  aget:concept/VocabularyGovernanceBody (C656)
   L   2  &quot;Healthy Friction&quot;  →  aget:concept/HealthyFriction (C1066)
     prefLabel: Vocabulary Governance Body
@@ -261,70 +296,46 @@ script suggests nothing for it.</li>
 <li><code>1/1</code> means that the script saw a link in
 <code>GOOD.md</code>. A "phantom ref" is a link to a term that is not in
 the list. <code>BAD.md</code> has one, because its identifier lacks the
-letter o. To see the right identifier again, type
-<code>python3 -B scripts/ground_artifact.py --file specs/BAD.md</code>.</li>
+letter o.</li>
 <li>The line that begins with <code>- ontology/</code> names the file
 that holds your new term, found by its other name. Open that file to
 read the definition.</li>
 </ul>
 <p>Git may also print a tag warning and a note about a "detached HEAD"
-while cloning. They are harmless here. The scripts print more than this;
-the commands save the rest in the temporary folder.</p>
+while cloning. They are harmless here. The commands save the full
+reports in the temporary folder.</p>
 <h3 id="look-up-your-own-text">Look up your own text</h3>
-<p>In the same terminal, put the path of your own file in place of the
-one shown. The file must be plain text in UTF-8, such as
-<code>.md</code> or <code>.txt</code>, not a Word file. Write the whole
-path from the first <code>/</code>, not with <code>~</code>, because the
-script looks for any other path in the core copy.</p>
-<pre class="text"><code>cd &quot;${work:?}/aget&quot;
-python3 -B scripts/ground_artifact.py --file &quot;/full/path/to/my-text.md&quot;</code></pre>
-<p>The answer <code>HONEST NO-MATCH</code> means that it found nothing
-by the rules under "How it works". Expect it often, because the list is
-short. <code>Already grounded</code> means only that your text has a
-link and that the script found no further listed name. It does not mean
-that the link is right; the link check tells you that.</p>
-<p>The link check does not read your own folders, so put a copy of your
-file into <code>specs/</code>. After each correction in your file, copy
-it again.</p>
-<pre class="text"><code>cp &quot;/full/path/to/my-text.md&quot; &quot;${work:?}/aget/specs/MY_TEXT.md&quot;
-python3 -B scripts/validate_spec_binding.py --strict --spec MY_TEXT.md</code></pre>
+<p>Start by comparing your sentence with the definition in the core term
+file. Read the entire identifier, including its last character. If the
+text is sensitive, keep it in its approved location. The lookup script
+can print paths and surrounding text. This exercise is for sample files
+only.</p>
+<p><code>HONEST NO-MATCH</code> means the lookup recognized neither an
+inline identifier nor a qualifying label. <code>Already grounded</code>
+means it recognized an identifier and has no additional suggestion. That
+second result returns 1 even if the identifier is valid. The
+<strong>strict link checker</strong> uses 1 for a different result, an
+unresolved name. Check which tool ran. If coverage is zero, the checker
+has seen no reference. Even positive coverage says only that it saw at
+least one reference.</p>
 <h3 id="keep-your-own-terms">Keep your own terms</h3>
-<p>In your project, save the lines between the two <code>EOF</code>
-marks of the fourth block as a new file in the folder
-<code>ontology/</code> (make it if there is none). Give it a name that
-ends in <code>.yaml</code>, for example
-<code>ONTOLOGY_orders_v1.0.yaml</code>; AGET's search does not open a
-<code>.yml</code> or <code>.txt</code> file. Keep the line
-<code>concepts:</code>, the words before the colons and the indentation,
-and change the rest to yours:</p>
-<ul>
-<li><code>prefLabel</code> is the preferred name, <code>altLabel</code>
-lists other names, and <code>definition</code> says what the term means.
-The <a
+<p>The worker’s sample uses <code>prefLabel</code>,
+<code>altLabel</code> and <code>definition</code> to store a preferred
+name, another name and an explanation. The <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_VOCABULARY_SPEC.md">vocabulary
-specification</a> requires a preferred name and a definition for every
-term (CAP-VOC-001).</li>
-<li><code>uri</code> is the identifier to write beside the word in your
-texts: keep <code>aget:concept/</code> and add a name of letters from A
-to Z, digits or underscores that begins with a letter.</li>
-<li><code>id</code> is a short code for the entry, such as
-<code>C9001</code>.</li>
-</ul>
-<p><strong>Find them in your project.</strong> Search from its top
-folder, with a name of your term:</p>
-<pre class="text"><code>python3 scripts/study_topic.py --topic &quot;invoicing deadline&quot;</code></pre>
-<p>The report lists your file under "Related Knowledge/Ontology" if it
-is among the five best matches there. A project made from the worker
-template has this search; the template's <a
-href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start">quick
-start</a> shows how to make one. The <a
-href="https://www.aget.dev/capabilities/memory/">memory guide</a> says
-more about the search and shows how to copy it into a project that you
-already have. Add and commit your file with Git, or it stays outside the
-project's history.</p>
-<p>When you have finished with the temporary folder, type
-<code>cd ~</code> and delete it. Everything the example made goes with
-it, the new term too.</p>
+specification</a> requires a preferred name and definition for each term
+(CAP-VOC-001). The example illustrates a file search, without validating
+that schema. The code <code>C9001</code> and the sample URI are
+fictional. Ask your project’s vocabulary maintainer which identifiers it
+owns before proposing a real term.</p>
+<p>The <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start">worker
+quick start</a> describes the template. The <a
+href="https://www.aget.dev/capabilities/memory/">memory guide</a>
+explains why a file may be outside the five displayed matches. Here, the
+search can return Markdown and <code>.yaml</code> files in
+<code>ontology/</code>. A <code>.yml</code> file can influence word
+frequency without appearing in those results.</p>
 <h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</h2>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -350,17 +361,17 @@ checked with <code>--strict</code></td>
 </tr>
 <tr>
 <td>Own term found in a project by its other name</td>
-<td>One entry in a fresh copy of the worker template. We also ran the
-search without the other name in the entry: it found nothing</td>
+<td>One entry in a fresh copy of the worker template. The original
+authors report no match after removing the alternate name</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Not shown</strong></p>
 <ul>
-<li>That an agent uses the agreed terms. The example uses no AI model.
-You can ask for it in your project's instructions file,
-<code>AGENTS.md</code>, for example "Use the preferred names in
-<code>ontology/</code>"; we did not test what that changes.</li>
+<li>That an agent uses the agreed terms. A new tool may have the same
+files. Check whether it discovers the instructions, has permission to
+read the right list and uses the intended definition. No skill,
+connection or approval behavior was tested.</li>
 <li>That a suggestion is right. The script compares names, not the
 meaning of your sentence.</li>
 <li>That no suggestion means no such term. The script knows only its
@@ -369,21 +380,39 @@ works".</li>
 <li>That other kinds of link are checked. A wrong
 <code>https://w3id.org/aget/vocab#</code> address or a wrong
 <code>aget:archetype/</code> link passes the check without a message. A
-wrong address of the vocabulary still opens its page, so look for the
-term there.</li>
+wrong fragment can still open the vocabulary page, so look for the term
+there.</li>
 <li>That your own entries are right. No script in the example checks an
 entry.</li>
 <li>That the two scripts know your own terms. They do not read your
-file, and the link check reports a link to your own term as
-missing.</li>
+file, and the link check reports a recognized local identifier as
+missing if it is absent from core.</li>
 <li>That these files are free of faults.
-<code>ground_artifact.py --self-test</code> stops with an error, because
-it expects more than 100 terms and the public file has 36. The worker
-template's <a
+<code>ground_artifact.py --self-test</code> fails with Python assertions
+enabled because it expects more than 100 terms and the public file has
+36. The worker template's <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/ontology/README.md"><code>ontology/README.md</code></a>
 says that the folder is empty and calls the agent an advisor. Neither
 changes the results above.</li>
 </ul>
+<h2 id="independent-verification">Independent verification</h2>
+<p>AGET Framework arranged this internal check. On December 30, 2026, an
+independent AI operator ran this example with fresh public downloads.
+The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
+separate AI reviewer checked the files the exercise produced. Both
+agents used the same computer. Bash also completed with Python 3.9.6. In
+an earlier trial without the private prefix, zsh 5.9 stopped on both
+Python versions while creating a temporary file for multi-line input.
+Each attempt left an empty sample file in the disposable copy. The
+retries succeeded after the operator set the prefix. In a separate test
+of the revised directions, an independent operator started the printed
+zsh command from Bash with no inherited <code>TMPPREFIX</code>. It
+completed on the first attempt with both Python versions.</p>
+<p>The tool suggested two core concepts, C656 and C1066. The valid
+example passed. The strict check reported the misspelled identifier and
+returned 1. The search then found the added local vocabulary file once.
+Recognizing a name does not establish that it expresses the intended
+meaning.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul>
 <li><a href="https://w3id.org/aget/vocab">Published AGET vocabulary</a>:
@@ -410,15 +439,23 @@ href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.
 v3.40.2 release notes</a>.</li>
 </ul>
 <h2 id="feedback-and-corrections">Feedback and corrections</h2>
-<p>If you find an error or cannot reproduce the result, <a
+<p>For a new security problem or a risk of losing, overwriting or
+disclosing data, <a
+href="https://github.com/aget-framework/aget/security/advisories/new">report
+privately</a>. Use this route if unsure. It requires a GitHub account.
+Use test values only. Without an account, keep the details private.</p>
+<p>For a reproducible error, <a
 href="https://github.com/aget-framework/aget/issues">open an issue</a>
-with the page URL, tag, Python version, the step that differed and the
-observed result.</p>
+only if you are authorized to publish it. Include the page URL, release,
+Python version, failing step and a short result from the synthetic
+example. Omit local paths, private text, credentials and raw logs. If in
+doubt, keep the report private.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>Drafted with Claude Code for AGET Framework. AGET Framework owns this
-guide and its corrections; the example uses publicly released Apache-2.0
-source. Before publication, the AI agent that prepared this guide ran
-the example in bash and zsh, with a local copy of the public release in
-place of the download. Separate AI reviewers checked the text for
-accuracy and readability.</p>
+<p>The original guide was drafted with Claude Code for AGET Framework.
+This revision used OpenAI Codex. AGET Framework owns this guide and its
+corrections; the example uses publicly released Apache-2.0 source.
+Before the original publication, the AI agent that prepared this guide
+ran the earlier example in bash and zsh, with a local copy of the public
+release in place of the download. Separate AI reviewers checked the text
+for accuracy and readability.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

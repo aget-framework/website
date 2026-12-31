@@ -23,11 +23,11 @@ AGET brings persistent knowledge, shared memory, and human supervision to reposi
 
 ## Start with one local trial.
 
-Your first session. See how AGET carries context before setting up a fleet. You’ll need Git, Python 3 with pip and venv, and a working coding assistant that can open a local repository.
+Your first session. See how AGET carries context before setting up a fleet. You’ll need Git, Python 3 with pip and venv, and a working coding assistant that can open a local repository. A repository is a project folder whose history Git keeps; cloning AGET’s public templates needs no GitHub account.
 
 ### 1. Make a local copy
 
-In a macOS or Linux terminal, run the commands below. Use a new folder and keep the default folder name for this trial.
+In a macOS or Linux terminal, run the commands below. Use a new folder and keep the default folder name for this trial. We ran the step 2 tests on macOS with v3.41.1 and pytest already installed. The template is set to run its tests on Linux on GitHub. We have not tried Windows.
 
 ```
 git clone https://github.com/aget-framework/template-supervisor-aget.git
@@ -50,7 +50,7 @@ Ready to continue: the test summary shows no failures. Some checks may be skippe
 
 ### 3. Open your first session
 
-Open this same folder in your coding assistant. Then send this message:
+Use an isolated copy with no private files or credentials. A request to leave files unchanged cannot prevent writes. Check your assistant’s permissions before opening the folder. Then send this message.
 
 ```
 Read AGENTS.md, then wake up.
@@ -71,5 +71,7 @@ Explore AGET
 - [Follow the releases](https://github.com/aget-framework/aget/releases): See what changed and how the framework evolves.
 - [Articles & Posts](https://www.aget.dev/articles/): Writing and perspectives on AGET and related practices.
 - [Capabilities](https://www.aget.dev/capabilities/): Practical guides with architecture, reproducible examples, and what each example shows.
+- [Add AGET to your project](https://www.aget.dev/capabilities/existing-project/): Keep your own instructions, and take it out again.
+- [Without writing code](https://www.aget.dev/for-business-owners/): For business owners: keeping decisions with AGET, and what it does not do.
 
 [Open source · Apache 2.0](https://github.com/aget-framework/aget/blob/main/LICENSE)

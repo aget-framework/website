@@ -1,30 +1,29 @@
 # Learning in AGET: saving a lesson so that you can find it again
 
-By AGET Framework · December 29, 2026
+By AGET Framework · December 29, 2026 · updated December 30, 2026
 
-You can save one lesson from your work in a small numbered file, find it again later by typing its topic, and run a check that tells you if such a file is missing from the project's list of lessons. AGET is a public set of starter projects and scripts for work with AI coding agents; it provides the folder, the form, the search and the check. The example saves one lesson that we wrote by hand and uses no AI model, so it does not show that an agent notices a lesson by itself or uses it later.
+A lesson can be on a list and still be impossible to find by topic. In this example, renaming one file makes the search miss it while the list check still passes. AGET provides starter projects and scripts for AI coding agents. You can use the scripts yourself to find a lesson by its words and check its number against the project’s index. The check compares IDs, so it cannot tell whether each file has a unique entry or whether anyone applies the lesson.
 
 ## What you can do
 
-A step that always fails, a report that cannot be trusted: such a lesson is often said once in a conversation with an AI coding agent, and the next conversation may start without it. With AGET you can:
+When a backup job reports success but copies an empty folder, the next person needs to know what went wrong and how to check the backup.
 
 - **Save it.** One lesson is one text file, which you or your agent can write, read and correct.
 - **Find it.** Give a script a topic, and it names the lessons that match best.
-- **Check the list.** Another script compares the numbered lesson files with the project's list of lessons and names those that are not on it.
-- **Ask your agent.** AGET has two skills for this in Claude Code: `/aget-record-lesson` and a sentence about the lesson ask the agent to save it, and `/aget-study-topic` and a topic ask it to search before it starts to work. We did not run them for this page. Everything else here works from the terminal, without Claude Code.
+- **Check its number.** A second script reports numbers it finds in eligible filenames but cannot find in the index.
 
-Your project does not have to come from AGET. "Record your own lesson" below shows how to copy the few files that it needs.
+The worker includes written instructions for Claude Code called `/aget-record-lesson` and `/aget-study-topic`. The recording skill can lead to an issue on GitHub. The example uses neither skill and sends no lesson to an agent or issue tracker.
 
-First decide whom the lesson helps:
+First decide whom the lesson helps.
 
-- **It is a rule for the work that would also help in a project about something else.** Save it in the project's folder `.aget/evolution/`, with a number. "Restore one file before you trust a backup" is such a lesson. The record-lesson skill calls this kind "Framework".
-- **It depends on your own subject or setup,** such as the day your invoices close. Save it in `knowledge/patterns/`, without a number. The skill calls this kind "Domain".
+- **It is a rule for the work that would also help in a project about something else.** The worker uses `.aget/evolution/`, with a number. "Restore one file before you trust a backup" is such a lesson. The record-lesson skill calls this kind "Framework".
+- **It depends on your own subject or setup,** such as the day your invoices close. The worker uses `knowledge/patterns/`, without a number. The skill calls this kind "Domain".
 
-Either way the file stays in this project until you copy it to another one. This guide follows the first kind. The second kind is simpler: it needs no number and no list, and the guide on [memory](https://www.aget.dev/capabilities/memory/) shows how to save and find it.
+This page follows the first kind. For the second, the guide on [memory](https://www.aget.dev/capabilities/memory/) explains file search. Before recording real information, ask your maintainer who can read it and whether the project shares files or issues.
 
 ## How it works
 
-**The file.** AGET calls a lesson file a [learning document](https://w3id.org/aget/vocab#Learning_Document), or L-doc. Its name is `L`, a number of three or four digits, an underscore, a short title in lower case with underscores between the words, and `.md`: for example `L001_check_backup_by_restoring.md`. Copy this form and put in your own number, title, date, summary and text. Keep the quotation marks around the title and the two spaces before the summary. For a first lesson, leave the other lines as they are:
+**The file.** AGET calls a lesson file a [learning document](https://w3id.org/aget/vocab#Learning_Document), or L-doc. Its name is `L`, a number of three or four digits, an underscore, a short title in lower case with underscores between the words, and `.md`: for example `L001_check_backup_by_restoring.md`. Here is the form used in the exercise. Notice the matching number in the heading and the two spaces before the summary.
 
 ```markdown
 ---
@@ -66,33 +65,46 @@ Other lessons or links, or "None".
 
 The form follows the [L-doc specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_LDOC_SPEC.md). `scope: universal` says that the lesson holds beyond AGET, and `status: observation` that it was noticed and is not confirmed yet. The specification lists the other values, also for `category`.
 
-**The list.** The file `.aget/evolution/index.json` is the project's list of lessons. Each numbered lesson should have an entry there, and `next_id` holds the number for the next one. No starter project comes with `next_id`; a short script in the example adds it for you.
+**The list.** The worker’s `.aget/evolution/index.json` contains older records. The demo adds a top-level entry named `L001` and sets `next_id` to 2. That number is a hint. It cannot reserve a number for someone editing a shared project.
 
-**The search.** [`study_topic.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py) is in every AGET [template](https://w3id.org/aget/vocab#Agent_Template_Repository), as AGET calls its starter projects. It reads the lesson files themselves, not the list. Directly in `.aget/evolution/` it reads only files whose names start with `L`. It matches words, not meaning, so use the words that you would search for.
+**The search.** [`study_topic.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py) is included in the worker [template](https://w3id.org/aget/vocab#Agent_Template_Repository). It reads the lesson files themselves, not the list. Directly in `.aget/evolution/` it returns only Markdown files whose names start with `L`. It matches words, not meaning, so use the words that you would search for.
 
-**The list check.** [`validate_ldoc_index.py`](https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_ldoc_index.py) names the numbered lessons that have no entry, ten at most. It then ends with exit code 1, the usual sign of a script that found a problem; 0 means that it found no such lesson. No template has this script. It is in a second download, AGET's core repository, which the example fetches too.
+**The list check.** [`validate_ldoc_index.py`](https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_ldoc_index.py) looks directly in `.aget/evolution/` for Markdown filenames beginning with `L`, digits and an underscore. It compares the set of those IDs with recognized entries in the index and prints up to ten missing IDs. Exit 1 can also mean that the index itself is missing or invalid. Check the message. Exit 0 allows duplicate IDs and entries without files. The example gets this checker from the core repository.
 
-**The agent's part.** `/aget-record-lesson` starts an [agent skill](https://w3id.org/aget/vocab#Agent_Skill), which is a [page of written steps](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-record-lesson/SKILL.md) for the agent and not a program. The steps include the entry on the list, but not its form, and nothing makes sure that the agent adds it. So afterwards run the short script from the example and then the list check, as in step 5 below.
+**The agent's part.** `/aget-record-lesson` starts an [agent skill](https://w3id.org/aget/vocab#Agent_Skill), which is a [page of written steps](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-record-lesson/SKILL.md) for the agent and not a program. The steps include the entry on the list, but not its form, and nothing makes sure that the agent adds it. A new tool must be checked for skill discovery, project access, external connections and approval behavior. Sharing a file does not establish any of those.
 
 ## Try it
 
-You need a terminal with bash or zsh, Git, Python 3.9 or later and an internet connection. The example downloads two public repositories from GitHub, together about 22 MB on disk. `git --version` and `python3 --version` show what you have; a missing program comes from git-scm.com or python.org. We ran it on macOS with Python 3.14.8 and 3.9.6; we did not try Linux or Windows. It needs no Python packages, API key or AI model. It uses AGET release v3.40.2 (core commit `9f940004`, worker template `1394d886`).
+**Checked with public downloads.** Check whether a lesson remains searchable after its filename changes. [See the independent verification](#independent-verification). For zsh, set the private temporary-file prefix as shown below. The results cover the local checkout. The shared framework pattern and specification collections were unavailable to the search.
 
-The commands write only in one temporary folder and leave your terminal where it is. `echo "$work"` prints its name, and you can delete it when you are done with this page. Paste the four blocks unchanged and in order into one terminal window. On a Mac, type `zsh` and press Enter first: the bash that comes with macOS can garble a paste of more than about 1,000 characters.
+Use Git, bash or zsh, and Python 3.14.8 or 3.9.6 on macOS, as in the earlier trials. The downloads need an internet connection. Check the programs with `git --version` and `python3 --version`. The example uses AGET v3.40.2 (core `9f940004`, worker `1394d886`) without extra Python packages, API keys or AI models.
 
-The first block downloads a fresh project, the worker template, and the core repository with the list check.
+Use a fresh, disposable macOS environment with no private files, saved credentials, custom Git hooks or project settings. The example contacts GitHub and runs downloaded code. The worker search can read nearby folders. Use only the sample data. If you cannot isolate the exercise or verify the source, stop here.
+
+Save the whole block as `example.sh` in the empty workspace. Run it with `bash example.sh` or use the zsh instructions below.
+
+**If you use zsh**, first verify that `TMPDIR` is an absolute path to a writable, private temporary directory inside this disposable environment. If it is unset, shared or uncertain, stop. The shell can otherwise try to write outside the environment even when `TMPDIR` is set. Give zsh a private file prefix when you start it with `TMPPREFIX="${TMPDIR%/}/zsh" zsh example.sh`.
+
+The script prints a fresh temporary path for the downloads, sample files and reports. On any unexpected error or missing confirmation, stop and abandon the environment. A failed attempt can leave an empty file. Discard the environment after inspection, including the script and temporary files. Start fresh to repeat.
+
+The script saves one synthetic lesson, adds an index entry, then renames the file. Expect the **first** check to name L001 as missing. The helper is specific to this disposable worker. It rewrites the index, uses a fixed temporary name and can add entries for other files. Never run it on an existing project.
+
+Allow extra disk space for downloads and temporary files. The December 30 Bash run with Python 3.14.8 used about 22.4 MB in its exercise directory at completion. Peak usage can be higher.
 
 ```bash
+(
+set -eu
+unset AGET_STUDY_ROOT AGET_CANONICAL_ROOT
 work=$(mktemp -d)
+test -d "${work:?}"
+printf 'Temporary folder: %s\n' "$work"
 git clone --quiet --depth 1 --branch v3.40.2 \
-  https://github.com/aget-framework/template-worker-aget.git "${work:?}/demo/worker"
+  https://github.com/aget-framework/template-worker-aget.git "$work/demo/worker"
+test "$(git -C "$work/demo/worker" rev-parse HEAD)" = 1394d88672d714a200d458c70957bc4407efaa7a
 git clone --quiet --depth 1 --branch v3.40.2 \
-  https://github.com/aget-framework/aget.git "${work:?}/core"
-```
+  https://github.com/aget-framework/aget.git "$work/core"
+test "$(git -C "$work/core" rev-parse HEAD)" = 9f9400043656bdb69db707cba0bd1afbf0fb366a
 
-The second block saves the lesson as `L001`.
-
-```bash
 cat > "${work:?}/demo/worker/.aget/evolution/L001_check_backup_by_restoring.md" <<'EOF'
 ---
 id: L001
@@ -130,11 +142,7 @@ Sample lesson written for this example.
 
 None.
 EOF
-```
 
-The third block saves a short script that we wrote for this page, because no script of this AGET release writes an entry that the list check can read. It adds an entry at the top level of the list for each numbered lesson that has none there, sets `next_id` and keeps the rest of the list.
-
-```bash
 cat > "${work:?}/add_to_list.py" <<'EOF'
 import json
 import re
@@ -171,46 +179,47 @@ new = folder / "index.json.new"
 new.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
 new.replace(path)
 EOF
-```
 
-The fourth block searches for the topic "backup restore" and runs the list check three times: with the saved lesson, after it is added to the list, and after its file gets a name without `L001_`, which is the mistake to avoid.
-
-```bash
 check_lesson() {
   python3 -B "${work:?}/demo/worker/scripts/study_topic.py" \
     --topic "backup restore" > "${work:?}/search.txt"
   found=no
-  if grep -q check_backup_by_restoring "${work:?}/search.txt"; then found=yes; fi
+  if grep -Eq '^[-] [*][*](L001_)?check_backup_by_restoring[*][*]:' "$work/search.txt"; then
+    found=yes
+  else
+    test "$?" = 1
+  fi
   code=0
   python3 -B "${work:?}/core/verification/validate_ldoc_index.py" \
     "${work:?}/demo/worker" > "${work:?}/list_check.txt" || code=$?
   echo "$1 found: $found, list check: exit $code"
-  grep "not in index" "${work:?}/list_check.txt" || true
+  if [ "$code" = 1 ]; then
+    grep -F 'L-doc file not in index: L001' "$work/list_check.txt"
+  else
+    test "$code" = 0
+    grep -Fq 'PASS: L-doc index is consistent' "$work/list_check.txt"
+  fi
   results="$results$found$code "
 }
-
 results=""
 check_lesson "Saved:"
-
-python3 -B "${work:?}/add_to_list.py" "${work:?}/demo/worker"
+test "$results" = "yes1 "
+python3 -B "$work/add_to_list.py" "$work/demo/worker"
 check_lesson "On the list:"
-grep -F "**L001_" "${work:?}/search.txt" || true
-
+test "$results" = "yes1 yes0 "
+grep -F "**L001_" "$work/search.txt"
 mv "${work:?}/demo/worker/.aget/evolution/L001_check_backup_by_restoring.md" \
   "${work:?}/demo/worker/.aget/evolution/check_backup_by_restoring.md"
 check_lesson "Without L001_:"
-
-if [ "$results" = "yes1 yes0 no0 " ]; then
-  echo "PASS: found and on the list as L001, not found under the wrong name."
-else
-  echo "FAIL: unexpected results: $results"
-  false
-fi
+test "$results" = "yes1 yes0 no0 " && grep -Fq '| Ldocs | 0 |' "$work/search.txt" || exit 1
+test -f "$work/demo/worker/.aget/evolution/check_backup_by_restoring.md"
+echo 'Verified the three states. The renamed file still exists.'
+)
 ```
 
-### Expected output
+### What the earlier example printed
 
-Observed on December 26, 2026 with Python 3.14.8 on macOS, in bash and zsh, each from an empty folder.
+On December 26, 2026 the author recorded this output with Python 3.14.8 on macOS, in bash and zsh. The revised block prints the temporary path and ends with a different confirmation.
 
 ```text
 Saved: found: yes, list check: exit 1
@@ -222,56 +231,17 @@ Without L001_: found: no, list check: exit 0
 PASS: found and on the list as L001, not found under the wrong name.
 ```
 
-Git may also print a tag warning and a note about a "detached HEAD" while downloading. They are harmless here. If the last line is not `PASS`, look at the first error message above it. After a failed download, start again with the first block.
-
 The search finds the lesson as soon as its file is there, and the list check names it until it has an entry. The third try is the trap: without `L001_` in its name the file is still in the folder, but the search does not find it, and the list check reports no problem because it looks only at numbered files. So a quiet list check is not enough: the search must also find your lesson.
 
 ## Record your own lesson
 
-This works in a project made from an AGET template, and in a project of your own that has nothing from AGET yet. We tried the steps on a copy of the worker template and on a made-up project.
+Start by drafting the rule in words. What failed, what evidence showed it, and what should someone check next time? A successful backup message is weaker evidence than a working restore. For an unconfirmed idea, the example’s observation status makes that uncertainty visible.
 
-1. In the terminal window of the example, type `cd` and a space, drag your project's folder from the Finder into the window (or type its path), and press Enter. Then type `pwd`: it must print your project's folder before you go on. If you skipped the example or closed the window, first run the first and the third block.
-2. Copy the three scripts into your project, once. These lines replace no file that you have. If a script of your own already has one of the three names, stop here, because step 5 would run yours.
+For a real project, give the maintainer a non-sensitive description and ask which process allocates a unique number and updates the index. The earlier authors reported trials in a worker copy and a made-up project. They did not establish safe installation into an existing repository. In particular, adding a skill can change future agent behavior. The example does not authorize a software installation, index replacement, Git operation or issue filing.
 
-   ```text
-   mkdir -p .aget/evolution scripts
-   cp -n "${work:?}/demo/worker/scripts/study_topic.py" scripts/
-   cp -n "${work:?}/core/verification/validate_ldoc_index.py" scripts/
-   cp -n "${work:?}/add_to_list.py" scripts/
-   ```
+Before sharing a lesson, inspect staged files and every outgoing commit. In the v3.40.2 worker [session script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/aget_session_protocol.py), wind-down and sign-off can commit staged files. Sign-off can also push to the remote. When it detects a name such as `.env` or a file ending in `.pem` in outgoing changes, it holds the push. The local commit can remain. A `.key` suffix alone does not trigger this check. It can miss files, does not scan their contents and cannot protect a separate `git push`.
 
-   If you use Claude Code, also copy the two skills. The first may offer to file a lesson as an issue on GitHub, which can be public. Say no if the lesson is private.
-
-   ```text
-   mkdir -p .claude/skills
-   cp -Rn "${work:?}/demo/worker/.claude/skills/aget-record-lesson" .claude/skills/
-   cp -Rn "${work:?}/demo/worker/.claude/skills/aget-study-topic" .claude/skills/
-   ```
-
-3. Find your number. `ls .aget/evolution | grep '^L'` shows the lessons that are there; some templates come with one or two. After `L007` comes `L008`, and if nothing shows, yours is `L001`. After your first lesson, `grep next_id .aget/evolution/index.json` shows the next number too: `"next_id": 2` means `L002`. If the two differ, take the higher one.
-4. In a text editor, fill in the form from "How it works" and save it in `.aget/evolution/` under a name like `L001_check_backup_by_restoring.md`, with your number and title. Use the same number in `id` and in the heading. On a Mac, Command-Shift-period shows folders like `.aget` in the save window, and in TextEdit first choose Format > Make Plain Text.
-5. Add the lesson to the list, run the list check and search for it, with your own topic in place of `backup restore`:
-
-   ```text
-   python3 scripts/add_to_list.py .
-   python3 scripts/validate_ldoc_index.py .
-   python3 scripts/study_topic.py --topic "backup restore"
-   ```
-
-   - The first line must say "Added to the list" with your lesson. (It can also add lessons that came with your template; a second run adds nothing.) If your lesson does not show, check the file name: `L`, the number, an underscore, the title, `.md`.
-   - The second should end with "PASS: L-doc index is consistent".
-   - The third prints a long report. Your lesson should stand under "Related L-docs", which shows the five best matches. If it does not, try one word exactly as it stands in the lesson; the guide on [memory](https://www.aget.dev/capabilities/memory/) names more reasons.
-
-6. If your project uses Git, record both files. Take out passwords and private matters first: a later `git push` sends the files to your project's shared copy, if it has one. Put in your own file name (twice) and number:
-
-   ```text
-   git add .aget/evolution/index.json .aget/evolution/L001_check_backup_by_restoring.md
-   git commit -m "Record lesson L001" .aget/evolution/index.json .aget/evolution/L001_check_backup_by_restoring.md
-   ```
-
-   Add and commit the copied scripts and skills in the same way. AGET's commands for the end of a session, wind-down and sign-off, commit only files that you added with `git add` (since release v3.40.2). Sign-off can also run `git push`, which sends your commits to the project's shared copy; wind-down does not.
-
-The search also looks into the folders beside your project and one level up, but only for a copy of AGET's main repository. If it stops with `PermissionError`, a folder there is closed to you; the last line of the error shows which. Python 3.14 skipped such a folder in our test, and 3.9 and 3.13 stopped. If you cannot use Python 3.14, move your project two folders deeper.
+If the search stops with a permissions error, treat the result as incomplete. The original authors reported that Python 3.14 skipped a nearby folder where 3.9 and 3.13 stopped. Skipping a folder still leaves a gap.
 
 ## What this shows and what it does not show
 
@@ -284,12 +254,17 @@ The search also looks into the folders beside your project and one level up, but
 **Not shown**
 
 - That an agent notices a lesson, writes it well, or looks for lessons without being asked. The example uses no AI model, and we did not start Claude Code for it or run a skill.
-- That a "PASS" of the list check means more than this: every numbered lesson file has an entry. An entry whose file is gone passes, and so do two lessons with the same number, which can happen when two people save at the same time. In a project from a template, `python3 scripts/health_check.py` warns of a double number.
+- That the lesson has a unique number or a current entry. Two filenames with the same ID collapse into one number in the check, and an outdated entry can pass.
 - That a lesson has the right form. The form on this page follows the specification. The `aget-record-lesson` skill gives your agent another layout, without the fields at the top; in our test the search and the list check accepted both. The release's own checkers of the form disagree: `migrate_ldoc_to_v2.py --validate` accepts the form on this page, and `validate_learning_doc.py` rejects it because it looks for the word "Insight". The checker that the specification names, `validate_ldoc.py`, is not in the release.
-- That AGET's own scripts can make this list. Do not run the core repository's `generate_ldoc_index.py`, or `migrate_ldoc_to_v2.py` with `--update-index`, on it. The first replaces the whole file with `--force` or once you have more than 50 lessons, the second also together with `--validate`. They keep no backup, and in our test the list check then named our lesson as missing. The list check also overlooks an entry that an agent or a person adds to the `entries` list, which most templates bring for older records.
-- That your agent asks you which kind of lesson it is. The skill lets it decide clear cases itself. To decide yourself, add the word "Framework" or "Domain" to your sentence.
-- That a lesson stays private when an agent records it. For some lessons the skill tells the agent to offer an issue on GitHub. Before you say yes, read the text and ask where it goes: in this release it can end up in AGET's public repository.
-- That older records are found. The advisor, consultant and worker templates each come with 219 older files in `.aget/evolution/` that the search skips, because their names do not start with `L`.
+- That AGET's own scripts can make this list. Do not run the core repository's `generate_ldoc_index.py`, or `migrate_ldoc_to_v2.py` with `--update-index`, on it. The first can replace the index when forced or when it counts over 50 matching files and considers the index stale. The second can rewrite it even during validation. The authors reported that the checker then flagged their sample ID as missing. The list check also overlooks an entry that an agent or a person adds to the `entries` list, which this worker uses for older records.
+- That a skill keeps your lesson private. A filing can be public. The project owner should confirm what is allowed before any information leaves the project.
+- That older records appear in results. In this worker release, 219 top-level Markdown files lack the initial `L` and fall outside the lesson search.
+
+## Independent verification
+
+AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer. Bash also completed with Python 3.9.6. In an earlier trial without the private prefix, zsh 5.9 stopped on both Python versions while creating a temporary file for multi-line input. Each attempt left an empty sample file in the disposable copy. The retries succeeded after the operator set the prefix. In a separate test of the revised directions, an independent operator started the printed zsh command from Bash with no inherited `TMPPREFIX`. It completed on the first attempt with both Python versions.
+
+The lesson was searchable before it had an index entry. The first check named L001 as missing. The second accepted the new entry. After the rename, the file remained on disk and the index check passed, yet the search returned no lesson. A successful index check alone cannot prove that the lesson is discoverable.
 
 ## Sources and further reading
 
@@ -300,8 +275,10 @@ The search also looks into the folders beside your project and one level up, but
 
 ## Feedback and corrections
 
-If you find an error or cannot reproduce the result, [open an issue](https://github.com/aget-framework/aget/issues) with the page URL, tag, Python version and observed result.
+For a new security problem or a risk of losing, overwriting or disclosing data, [report privately](https://github.com/aget-framework/aget/security/advisories/new). Use this route if unsure. It requires a GitHub account. Use test values only. Without an account, keep the details private.
+
+For a reproducible error, [open an issue](https://github.com/aget-framework/aget/issues) only if you are authorized to publish it. Include the page URL, release, Python version, failing step and a short result from the synthetic example. Omit local paths, private text, credentials and raw logs. If in doubt, keep the report private.
 
 ## Additional acknowledgements
 
-Drafted with Claude Code for AGET Framework. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source. Before publication, the AI agent that prepared this guide ran the example as written in bash and zsh, with a local copy of the public release in place of the download. Separate AI reviewers compared the text with the released files and read it as newcomers.
+The original guide was drafted with Claude Code for AGET Framework. This revision used OpenAI Codex. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source. Before the original publication, the AI agent that prepared this guide ran the earlier example in bash and zsh, with a local copy of the public release in place of the download. Separate AI reviewers compared the text with the released files and read it as newcomers.

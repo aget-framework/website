@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Friction Management in AGET: finding and addressing recurring interruptions</title>
-<meta name="description" content="Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.">
+<meta name="description" content="Compare two complete synthetic reviews, then spot the missing member in a third.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/friction-management/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Friction Management in AGET: finding and addressing recurring interruptions">
 <meta property="og:url" content="https://www.aget.dev/capabilities/friction-management/">
-<meta property="og:description" content="Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.">
+<meta property="og:description" content="Compare two complete synthetic reviews, then spot the missing member in a third.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,11 +16,11 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Friction Management in AGET: finding and addressing recurring interruptions",
-  "description": "Capture agent interruptions, classify their value and compare them across agents in a ranked report; run the full cycle on synthetic agents.",
+  "description": "Compare two complete synthetic reviews, then spot the missing member in a third.",
   "url": "https://www.aget.dev/capabilities/friction-management/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/friction-management/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-29",
+  "dateModified": "2026-12-30",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -77,18 +77,17 @@ friction management</a></li><li><a href="#architecture-from-the-member-to-the-de
 from the member to the decision maker</a></li><li><a href="#end-to-end-demonstration-two-members-successive-reviews">End-to-end
 demonstration: two members, successive reviews</a></li><li><a href="#what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</a></li><li><a href="#apply-the-capability-to-your-agents">Apply the capability to
-your agents</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+your agents</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="friction-management-in-aget-finding-and-addressing-recurring-interruptions">Friction
 Management in AGET: finding and addressing recurring interruptions</h1>
-<p class="byline">By AGET Framework · December 22, 2026 · updated December 29, 2026</p>
-<p>When an agent repeatedly stops to request information, recover from
-an interrupted tool, or perform a manual setup, its operator has a
-decision to make. Which interruptions deserve engineering work? Which
-protect a consequential decision? AGET's friction management capability
-makes these events durable, supports classification by their value, and
-produces a comparative review across agents. This guide walks through
-the architecture and reproduces a complete capture-to-review cycle using
-the public v3.40.2 code.</p>
+<p class="byline">By AGET Framework · December 22, 2026 · updated December 30, 2026</p>
+<p>Which interruptions deserve engineering work, and which protect an
+important decision? If you operate several AI coding agents, start with
+the coverage line in a friction report. In AGET’s v3.40.2 example, the
+leading cause changes between two complete reviews of synthetic records.
+A third review shows what happens when one member’s records disappear.
+Its ranking is provisional because it covers only one of two members. It
+leaves real prompt delivery and the value of any change untested.</p>
 <h2 id="what-you-can-do-with-friction-management">What you can do with
 friction management</h2>
 <p>Imagine operating two persistent agents that share some tools but
@@ -151,15 +150,18 @@ agents and can compare patterns. The human can then decide how to
 allocate work or preserve controls.</p>
 <h3 id="capture-near-the-interruption">Capture near the
 interruption</h3>
-<p>The public <code>capture_friction.py</code> utility accepts an
-observed event and records a framed capture in
-<code>sessions/friction_captures.md</code>. Each completed capture
-receives a durable <a
+<p>Before recording an interruption, confirm permission to store the
+text and who may read it. Use only the minimum approved detail. Leave
+out private prompts, identities, project paths and secrets. When the
+audience or permission is uncertain, stop. Use synthetic examples for
+practice.</p>
+<p>The public <code>capture_friction.py</code> utility records a
+submitted observation in <code>sessions/friction_captures.md</code>.
+Each completed capture receives a <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L48">capture
-identifier</a>, a timestamp and its captured content. The capture is
-evidence that something occurred during the agent's work. It preserves
-material that would otherwise disappear from an ephemeral conversation
-or tool result.</p>
+identifier</a>, timestamp and content. The record establishes what was
+reported. The underlying event and cause may still require
+corroboration.</p>
 <p>A <a class="term-link" href="https://w3id.org/aget/vocab#Software_Hook" title="AGET Vocabulary · Software Hook">software
 hook</a> can supply an observation when a user submits a prompt
 containing a <a
@@ -173,6 +175,13 @@ The demonstration below supplies representative hook-shaped input
 directly to the released capture script. This makes the capture logic
 reproducible in a terminal independent of any particular interactive
 model or vendor runtime.</p>
+<p>The marker can match inside a longer message, and the text after it
+can include subsequent lines. A capture failure can leave the prompt
+running with exit code zero. Check the capture ID against the entry
+before relying on it. A linked Git worktree can write to the main
+checkout. When changing tools, the saved files can travel. The new
+tool’s hook, permission settings and event IDs need a separate check in
+each interaction mode.</p>
 <p>An event can be delivered twice. The released capture path recognizes
 repeat delivery for the same event identity, session and body and
 recovers the original capture identifier. Independent events may have
@@ -210,9 +219,12 @@ ledger entries from those locations, tracks previously observed records
 in an external <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L52">custody
 record</a>, checks that record against a separate checkpoint, and
-evaluates the available evidence. The first authorized review
-establishes a baseline. Until that baseline exists, the reviewer cannot
-infer complete observation of the fleet from the files it sees.</p>
+evaluates the available evidence. An ordinary first review reports the
+baseline as unavailable. Establishing one requires a separate,
+authorized review with <code>--baseline</code>. In this exercise that
+first baseline is incomplete. Until that baseline exists, the reviewer
+cannot infer complete observation of the fleet from the files it
+sees.</p>
 <p>Completeness is particularly important when sources disappear. A
 review of a ledger that has become unreadable cannot infer that its
 member encountered zero interruptions. If it did, removal of a file
@@ -260,26 +272,62 @@ alt="Workflow from unavailable pre-baseline state through two complete comparati
 available evidence path and the unavailable-member path. Two complete
 follow-up reports establish an observable change in ordering.</figcaption></figure>
 <h3 id="reproduce-the-example">Reproduce the example</h3>
-<p>This example was tested at AGET release v3.40.2.</p>
-<p>Use Git and Python 3.10 or later on macOS or Linux; no other Python
-packages are needed. The original run used Python 3.14.8. The tagged
-framework revision is
-<code>9f9400043656bdb69db707cba0bd1afbf0fb366a</code>. Save the
-companion <a href="demo.py">demo.py</a> in your current directory and
-run:</p>
-<pre class="bash"><code>work=$(mktemp -d)
+<p>The earlier demonstration used AGET release v3.40.2.</p>
+<p><strong>Checked with public downloads.</strong> Watch the leader
+change, then check which member disappears from the final comparison. <a
+href="#independent-verification">See the independent
+verification</a>.</p>
+<p>The exercise requires a fresh disposable environment with its own
+home, temporary storage and Git configuration, no mounted projects,
+shared caches, credentials or custom hooks. Use only approved public
+downloads. If you cannot verify those conditions, stop. After a failure,
+abandon the environment and start fresh. After inspecting the results,
+discard it. This keeps downloads, temporary files and caches separate
+from your work.</p>
+<p>The December 26 replay used Python 3.14.8 and a local copy of the
+public release. This Bash script uses Git, GitHub and Python 3.10 or
+later (<code>python3</code>) with assertions enabled. It needs no extra
+Python packages. Optimization can skip even the repeat delivery while
+still allowing the helper to print PASS. The tagged framework revision
+is <code>9f9400043656bdb69db707cba0bd1afbf0fb366a</code>.</p>
+<p>Save the linked <a href="demo.py">demo.py</a> in an empty directory
+inside that environment. Stop if the name is already taken. The Bash
+script below checks that file before running it. It is intended to run
+as one saved script from that directory. A failed check ends the script.
+The helper makes local commits in two synthetic repositories and writes
+captures, decisions, a custody record, a separate checkpoint and
+reports. It temporarily moves one synthetic ledger.</p>
+<p>If <code>example.sh</code> already exists, stop and choose a fresh
+workspace. Save the complete block as <code>example.sh</code> in the
+disposable workspace beside <code>demo.py</code>. Run it with
+<code>bash example.sh</code>.</p>
+<pre class="bash"><code>set -eu
+work=$(mktemp -d)
+test -n &quot;$work&quot; &amp;&amp; test -d &quot;$work&quot; || exit 1
+printf &#39;Exercise directory: %s\n&#39; &quot;$work&quot;
+python3 -B - &lt;&lt;&#39;PY&#39;
+import hashlib
+from pathlib import Path
+if not __debug__:
+    raise SystemExit(&quot;Enable Python assertions&quot;)
+if hashlib.sha256(Path(&quot;demo.py&quot;).read_bytes()).hexdigest() != &quot;09c7f2ceb16d2ae9c6904d09fa59d844d2705d5759a39c3fda9fbd3b770646e6&quot;:
+    raise SystemExit(&quot;Unexpected demo.py&quot;)
+PY
 git clone --depth 1 --branch v3.40.2 \
   https://github.com/aget-framework/aget.git &quot;${work:?}/aget&quot;
-python3 -B demo.py &quot;${work:?}/aget&quot; &quot;${work:?}/example&quot;</code></pre>
-<p>The output directory is a new fixture, separate from any operator's
-agents; the reports are written to <code>$work/example/reports/</code>.
-Git prints a detached-HEAD notice and warnings such as
-<code>refs/tags/&lt;tag&gt; … is not a commit!</code> while cloning;
-they are harmless here. The helper checks the public source revision and
-its expected observations. Its commands create captures and triage
-entries with synthetic data, initialize the supervisor's store, write
-the reports and exercise missing evidence. Source files remain available
-for inspecting each CLI invocation.</p>
+test &quot;$(git -C &quot;$work/aget&quot; rev-parse HEAD)&quot; = 9f9400043656bdb69db707cba0bd1afbf0fb366a
+changes=$(git -C &quot;$work/aget&quot; status --porcelain)
+test -z &quot;$changes&quot;
+python3 -B demo.py &quot;$work/aget&quot; &quot;$work/example&quot;
+test -s &quot;$work/example/commands.json&quot;</code></pre>
+<p>Check the script exit status and inspect
+<code>example/commands.json</code> in the printed folder. A PASS line
+alone is insufficient because the helper writes its final log after
+printing it.</p>
+<p>A detached HEAD is normal for a tag checkout. Stop on a clone or
+identity error. The reports belong under <code>example/reports/</code>
+in the printed directory. The helper saves the review JSON beside that
+reports folder.</p>
 <p>The helper's first review is a normal one, without an established
 baseline. The instrument returns <code>UNAVAILABLE</code>. It
 initializes the baseline with the <code>--baseline</code> option, a step
@@ -353,12 +401,14 @@ First follow-up: COMPLETE leader: repeat-setup
 Second follow-up: COMPLETE leader: tool-stall
 Missing member: INCOMPLETE [&#39;beta&#39;]
 PASS: repeat delivery recovered its ID; pending item visible; rank changed; missing ledger named.</code></pre>
-<p>The command exited successfully on December 25, 2026. The <a
+<p>The December 25, 2026 example exited successfully. The <a
 href="example-report.md">complete report</a> and <a
-href="example-incomplete-report.md">incomplete report</a>, generated at
-v3.40.0 on December 22, show the comparative ranking and the evidence
-coverage in context. The exact fields in the sidecars and the source
-script provide further inspection routes.</p>
+href="example-incomplete-report.md">incomplete report</a> are earlier
+illustrations generated at v3.40.0 on December 22. Compare their
+coverage lines. The first reports two of two members read. The second
+reports one of two and names beta as unavailable. The dates on the
+reports are simulated. Neither file records the results of the current
+exercise.</p>
 <span id="what-the-v3400-demonstration-established"></span><h2 id="what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</h2>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -396,15 +446,11 @@ December 25 run.</td>
 </tr>
 </tbody>
 </table></div>
-<p>This is a producer-run functional walkthrough on disposable
-repositories. It establishes behavior for the described fixture and
-release, with an independently runnable script. It measures neither time
-saved by remediation nor the quality of an individual triage decision.
-Each cause in this fixture is observed by one member, so the
-cross-member part of the ranking (reach above 1) is not exercised. Live
-hook integration and recurring operation across an actual fleet require
-their own observed evidence; the run does not show that release v3.40.2
-has been used successfully by a live agent or fleet. The example uses
+<p>The producer’s run used disposable repositories. It measures neither
+time saved by remediation nor the quality of a triage decision. Each
+cause in this fixture is observed by one member, so the ranking never
+exercises reach above one. Live hook integration and recurring operation
+across an actual fleet require separate evidence. The example uses
 publicly released Apache-2.0 source. Report completeness refers to the
 declared population and custody state of the review.</p>
 <p>The distinction is useful when beginning to deploy the capability. A
@@ -415,27 +461,33 @@ subsequent comparable evidence. These are separate observations that can
 support progressively stronger claims.</p>
 <h2 id="apply-the-capability-to-your-agents">Apply the capability to
 your agents</h2>
-<p>Start with an interruption you can describe concretely. Record it
-when it occurs, preserve its triggering context where appropriate, and
-identify a stable cause after reviewing the observation. Decide whether
-you should remove an avoidable step, calibrate a necessary checkpoint or
-assign ownership to an unresolved obligation. Review the classification
-with the person responsible for the underlying control when it changes
-authority.</p>
-<p>Once several member sources exist, establish and retain a declared
-inventory, baseline and review custody. Keep each subsequent report with
-the associated scope and coverage. Ask the operator to choose a cause
-and a bounded next action, with an appropriate verification criterion.
-After applying an approved correction, compare equivalent observation
-windows and keep track of changes in inventory and missing sources.</p>
-<p>If repeated setup dominates the ranking, for example, a useful next
-experiment might be packaging a reproducible initialization procedure in
-an existing <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent
-skill</a>. A test of that change could measure whether the same setup
-capture becomes less frequent for those members while the required
-initialization checks still pass. Persist the resulting experiment
-evidence for the next review rather than asserting success from the mere
-existence of the package.</p>
+<p>Use an existing report that you are authorized to read. Check the
+declared inventory, coverage, pending observations and classification
+before choosing a cause. A high score cannot authorize removal of a
+mandatory approval. If records are missing, refer the gap to the review
+owner and pause the comparison.</p>
+<p>Creating a real baseline, collecting prompts, changing a control or
+restoring custody requires a separate procedure approved by the
+responsible owner. A fresh baseline cannot recreate missing history.
+Preserve the original records and leave them in place while the owner
+checks recovery options.</p>
+<p>For repeated setup, one possible experiment is a reusable <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent skill</a>. A later
+evaluation would need comparable observation windows, member lists and
+capture coverage, as well as evidence that all required initialization
+checks still pass.</p>
+<h2 id="independent-verification">Independent verification</h2>
+<p>AGET Framework arranged this internal check. On December 30, 2026, an
+independent AI operator ran this example with fresh public downloads.
+The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
+separate AI reviewer checked the files the exercise produced. Both
+agents used the same computer.</p>
+<p>The first review was unavailable. The baseline was incomplete even
+with two readable members. The next two reviews were complete, with the
+leading cause changing from <code>repeat-setup</code> to
+<code>tool-stall</code>. Once one ledger was missing, the report named
+beta and counted only one of two members. The helper checked the
+repeated capture ID with assertions enabled. The command log does not
+separately record both ID values.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul>
 <li><a
@@ -452,17 +504,30 @@ healthy friction and friction triage.</li>
 <li><a href="https://w3id.org/aget/vocab">AGET public vocabulary</a> —
 stable published terminology.</li>
 </ul>
+<h2 id="feedback-and-corrections">Feedback and corrections</h2>
+<p>For a new security problem or a risk of losing, overwriting or
+disclosing data, <a
+href="https://github.com/aget-framework/aget/security/advisories/new">report
+privately</a>. Use this route if unsure. It requires a GitHub account.
+Use test values only. Without an account, keep the details private.</p>
+<p>AGET Framework handles corrections through <a
+href="https://github.com/aget-framework/aget/issues">AGET issues</a>.
+This is public. Share only an approved synthetic example, the guide URL
+and version. Keep prompt text and real reports private. If authorization
+is uncertain, do not post.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>The earlier guide reports the following credits and checks.</p>
 <p>Drafted with OpenAI Codex for AGET Framework. The figures depict the
 referenced release architecture and the constructed demonstration.
 Before first publication, an independent AI reviewer ran the example as
 written, and separate AI reviewers checked the text for accuracy, rights
 and readability. For the update of December 26, the AI agent that
 prepared it ran the example again, and separate AI reviewers read the
-changed sentences. The update also keeps the commands from writing into
-your own folder if no temporary folder can be made. The update of
-December 29 corrects the order of the example's steps, two definitions,
-and what is said about custody and the ranking; for it, an AI agent ran
-the example again on December 26, on a local copy of the public release,
-and a separate AI reviewer read the changed sentences.</p>
+changed sentences. The update added a nonempty-path check for the
+temporary directory. The update of December 29 corrects the order of the
+example's steps, two definitions, and what is said about custody and the
+ranking; for it, an AI agent ran the example again on December 26, on a
+local copy of the public release, and a separate AI reviewer read the
+changed sentences.</p>
+<p>This revision was prepared with OpenAI Codex.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

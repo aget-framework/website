@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Fleet Upgrade Verification in AGET: how to tell whether an upgrade worked</title>
-<meta name="description" content="Walk through AGET&#x27;s upgrade verification architecture and reproduce two release-specific changes on a disposable worker template: two of six tests fail before the change and all six pass after it.">
+<meta name="description" content="Compare two changes on a disposable worker and identify the evidence still needed from a real receiver.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/fleet-upgrade-verification/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Fleet Upgrade Verification in AGET: how to tell whether an upgrade worked">
 <meta property="og:url" content="https://www.aget.dev/capabilities/fleet-upgrade-verification/">
-<meta property="og:description" content="Walk through AGET&#x27;s upgrade verification architecture and reproduce two release-specific changes on a disposable worker template: two of six tests fail before the change and all six pass after it.">
+<meta property="og:description" content="Compare two changes on a disposable worker and identify the evidence still needed from a real receiver.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,11 +16,11 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Fleet Upgrade Verification in AGET: how to tell whether an upgrade worked",
-  "description": "Walk through AGET's upgrade verification architecture and reproduce two release-specific changes on a disposable worker template: two of six tests fail before the change and all six pass after it.",
+  "description": "Compare two changes on a disposable worker and identify the evidence still needed from a real receiver.",
   "url": "https://www.aget.dev/capabilities/fleet-upgrade-verification/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/fleet-upgrade-verification/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-29",
+  "dateModified": "2026-12-30",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -92,23 +92,22 @@ with fleet upgrade verification</a></li><li><a href="#architecture-producer-migr
 producer, migration kit and receiver</a></li><li><a href="#end-to-end-demonstration-applying-two-released-changes">End-to-end
 demonstration: applying two released changes</a></li><li><a href="#what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</a></li><li><a href="#apply-the-capability-to-your-agents">Apply the capability to
-your agents</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+your agents</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="fleet-upgrade-verification-in-aget-how-to-tell-whether-an-upgrade-worked">Fleet
 Upgrade Verification in AGET: how to tell whether an upgrade worked</h1>
-<p class="byline">By AGET Framework · December 22, 2026 · updated December 29, 2026</p>
-<p>“I installed an agent upgrade. Which checks tell me it worked?” In
-our own demonstration on a disposable copy of a worker template, two of
-six verification tests failed before we applied two updated release
-files. All six passed afterward. The two failures flag file-fingerprint
-calls that lack the release's explicit non-security mark; the
-fingerprint values do not change. This technical guide is for operators
-and maintainers of persistent AI coding agents. It explains how AGET
-packages release-specific changes, how to repeat the comparison, and
-what evidence a receiver must supply before an operator expands a
-rollout. The example runs on a throwaway copy; the release's own
-deployment specification lists as a known limitation that no real member
-was upgraded with this version of the migration kit before the
-release.</p>
+<p class="byline">By AGET Framework · December 22, 2026 · updated December 30, 2026</p>
+<p>“I installed an agent upgrade. Which checks tell me it worked?” For
+operators of persistent AI coding agents, the first question is whose
+copy passed. Start by comparing the receiver’s own revision and test
+results with the release declaration. Hold the rollout if the receiver’s
+evidence is missing.</p>
+<p>In AGET Framework’s demonstration on a disposable worker template,
+two of six tests failed before two updated files were applied. All six
+passed afterward. The failures flagged file-fingerprint calls missing an
+explicit non-security mark. The sample fleet-scope fingerprint check and
+the sync-checker divergence-report check passed before and after the
+update. The release’s deployment specification says no real member was
+upgraded with this kit before release.</p>
 <h2 id="what-you-can-do-with-fleet-upgrade-verification">What you can do
 with fleet upgrade verification</h2>
 <p>A persistent agent has more state than its framework version number.
@@ -119,16 +118,13 @@ framework-managed artifacts and checking the resulting behavior. If
 several agents have been initialized at different times, the same
 release may meet different starting conditions.</p>
 <p>The <a class="term-link" href="https://w3id.org/aget/vocab#Fleet_Migration_Kit" title="AGET Vocabulary · Fleet Migration Kit">Fleet
-Migration Kit</a> is AGET's supervisor-side mechanism for coordinating
-versioned changes to an <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Fleet" title="AGET Vocabulary · Agent Fleet">agent fleet</a>. It
-connects a release's declared contents to relevant members, generates
-receiver-specific instructions for running the tests declared by the
-release, and carries the evidence necessary to decide whether an
-individual upgrade is accepted. The human can authorize an initial
-group, inspect the resulting evidence and decide whether to expand the
-rollout. In this guide a receiver is an agent being upgraded, a
-supervisor is the agent that coordinates the upgrade, and the principal
-is the human who authorizes it.</p>
+Migration Kit</a> helps a supervisor coordinate versioned changes to an
+<a class="term-link" href="https://w3id.org/aget/vocab#Agent_Fleet" title="AGET Vocabulary · Agent Fleet">agent fleet</a>. A
+supervisor is the coordinating agent. The receiver is the agent being
+upgraded. The principal is the human who authorizes the pilot and
+decides whether to expand it. The kit connects declared changes to
+members and prepares receiver-specific instructions. The receiver
+supplies its own evidence.</p>
 <p>This supports four distinguishable observations. A release can be
 available from the framework producer. Its files can be installed into a
 member checkout. A receiver can attest that its applicable installation
@@ -250,30 +246,62 @@ exposes a new incompatibility.</p>
 <h2
 id="end-to-end-demonstration-applying-two-released-changes">End-to-end
 demonstration: applying two released changes</h2>
-<p>The demonstration below exercises the release-declaration and
-receiver validation path for two mandatory changes that v3.40.2 carries
-from v3.40.0. It starts at the public worker template v3.39.1, obtains
-the corresponding v3.40.2 tests and files, and operates on a separate
-disposable local checkout. It checks the identity of the input
-revisions, compares behavior before and after application, and verifies
-the declared payload hashes. It also exercises a malformed release
-declaration.</p>
+<p>This example covers two mandatory changes that v3.40.2 carries from
+v3.40.0. It compares the same tests on a disposable v3.39.1 worker
+before and after two substitutions. It checks revision identity and
+payload hashes and includes a malformed release declaration. The
+comparison uses local programs directly. Moving the files to another
+coding tool leaves its permissions, approval behavior and ability to run
+these checks untested.</p>
 <figure><a href="workflow.png"><img src="workflow.png"
 alt="Workflow from release specification to declared checks, failed baseline, two hash-verified payload applications, passing identical checks, plus malformed-declaration rejection" /></a><figcaption>Figure 2. The demonstration selects two release rows and tests
 them against the previous template implementation. The same test files
 measure the behavior after applying the exact declared
 payloads.</figcaption></figure>
 <h3 id="reproduce-the-example">Reproduce the example</h3>
-<p>This example was tested at AGET release v3.40.2, on a disposable copy
-of the worker template.</p>
-<p>Use Git, Python 3.12 or later with normal assertions enabled, and
-network access. The commands call <code>python3</code>, so check
-<code>python3 --version</code> first and, if it is older, put a newer
-Python first on your <code>PATH</code>. The producer observation used
-Python 3.14.8, PyYAML 6.0.3 and pytest 9.0.2. Save the companion <a
-href="demo.py">demo.py</a> in your current directory. You can use a new
-Python virtual environment to reproduce the tested dependencies.</p>
-<pre class="bash"><code>work=$(mktemp -d)
+<p><strong>Checked with public downloads.</strong> Compare the same six
+cases before and after replacing two files on a disposable worker. <a
+href="#independent-verification">See the independent
+verification</a>.</p>
+<p>The exercise requires a fresh disposable environment with its own
+home, temporary storage and Git configuration, no mounted projects,
+shared caches, credentials or custom hooks. Use only approved public
+downloads. If you cannot verify those conditions, stop. After a failure,
+abandon the environment and start fresh. After inspecting the results,
+discard it. This keeps downloads, temporary files and caches separate
+from your work.</p>
+<p>The release kit requires Python 3.12 or later. The recorded example
+used Python 3.14.8 with assertions enabled, PyYAML 6.0.3 and pytest
+9.0.2. The December 26 replay used local release copies and already
+installed packages. The December 30 check used fresh downloads from
+GitHub and the Python package index. The script needs Git and that
+Python version as <code>python3</code>. It creates a virtual
+environment, three checkouts and a fourth working copy with test
+reports.</p>
+<p>Save the linked <a href="demo.py">demo.py</a> in an empty directory
+inside that environment. Stop if the name is already taken. The Bash
+script below checks that file before running it. It is intended to run
+as one saved script from that directory. A failed check ends the
+script.</p>
+<p>If <code>example.sh</code> already exists, stop and choose a fresh
+workspace. Save the complete block as <code>example.sh</code> in the
+disposable workspace beside <code>demo.py</code>. Run it with
+<code>bash example.sh</code>.</p>
+<p>Allow extra disk space for downloads and temporary files. The
+December 30 Bash run with Python 3.14.8 used about 61 MB in its exercise
+directory at completion. Peak usage can be higher.</p>
+<pre class="bash"><code>set -eu
+work=$(mktemp -d)
+test -n &quot;$work&quot; &amp;&amp; test -d &quot;$work&quot; || exit 1
+printf &#39;Exercise directory: %s\n&#39; &quot;$work&quot;
+python3 -B - &lt;&lt;&#39;PY&#39;
+import hashlib
+from pathlib import Path
+if not __debug__:
+    raise SystemExit(&quot;Enable Python assertions&quot;)
+if hashlib.sha256(Path(&quot;demo.py&quot;).read_bytes()).hexdigest() != &quot;0a7014039244dfb02f65a5a2bc64bb3a2745352b17904d75e22468d9fd92a557&quot;:
+    raise SystemExit(&quot;Unexpected demo.py&quot;)
+PY
 python3 -m venv &quot;${work:?}/venv&quot;
 &quot;${work:?}/venv/bin/python&quot; -m pip install PyYAML==6.0.3 pytest==9.0.2
 git clone --depth 1 --branch v3.40.2 \
@@ -283,12 +311,16 @@ git clone --depth 1 --branch v3.39.1 \
 git clone --depth 1 --branch v3.40.2 \
   https://github.com/aget-framework/template-worker-aget.git &quot;${work:?}/new-worker&quot;
 &quot;${work:?}/venv/bin/python&quot; -B demo.py &quot;${work:?}/aget&quot; &quot;${work:?}/old-worker&quot; \
-  &quot;${work:?}/new-worker&quot; &quot;${work:?}/example&quot;</code></pre>
-<p>Git prints a detached-HEAD notice and warnings such as
-<code>refs/tags/&lt;tag&gt; … is not a commit!</code> while cloning;
-they are harmless here. The helper checks that all three input checkouts
-have clean working trees and verifies these exact commit identifiers
-before continuing:</p>
+  &quot;${work:?}/new-worker&quot; &quot;${work:?}/example&quot;
+test -s &quot;$work/example/commands.json&quot;</code></pre>
+<p>Check the script exit status and inspect
+<code>example/commands.json</code> in the printed folder. A PASS line
+alone is insufficient because the helper writes its final log after
+printing it.</p>
+<p>A detached HEAD is normal for a tag checkout. Stop on any clone
+error, unexpected tag or revision mismatch. The helper checks the
+commits and Git status of all three inputs before creating the
+receiver.</p>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
 <tr>
@@ -312,12 +344,10 @@ before continuing:</p>
 </tbody>
 </table></div>
 <p>The helper creates a local clone of the old worker, removes that
-clone's origin, and keeps test outputs and declaration results in the
-new example directory (<code>$work/example</code>; run
-<code>echo "$work/example"</code> in the same shell to print it). Your
-initial tagged checkouts remain intact. The code uses the released
-migration-kit declaration readers and released tests. It applies the two
-selected files in the disposable receiver directly for clarity.</p>
+clone’s origin and keeps test outputs and declaration results under
+<code>example/</code> in the printed directory. It applies the two
+selected files directly to that disposable receiver. The next sections
+explain the helper’s actions.</p>
 <h3 id="identify-what-the-release-requires">Identify what the release
 requires</h3>
 <p>Read the public <a
@@ -347,11 +377,9 @@ invocation in the old worker's CI. The observation is recorded in
 the result is the observed declaration.</p>
 <h3 id="establish-the-previous-behavior">Establish the previous
 behavior</h3>
-<p>Copy the v3.40.2 files containing the two tests into the disposable
-old receiver, leaving the earlier implementations under test. Run the
-two test files together. This exposes the change-sensitive baseline: two
-tests fail and four pass. The passing cases provide additional context
-about behavior already supported by the original implementation.</p>
+<p>The helper copies the v3.40.2 test files into the old receiver,
+leaving its implementations in place. In the recorded run, two tests
+failed and four passed.</p>
 <p>The failures are evidence produced by the actual released tests on
 the old template implementation. They establish a before state for this
 example. An unexpected failure caused by an unavailable dependency would
@@ -366,24 +394,18 @@ complete commands, outputs and the JUnit test report. If an unexpected
 dependency, failure or skip appears, it stops.</p>
 <h3 id="apply-the-selected-artifacts-and-repeat-the-observation">Apply
 the selected artifacts and repeat the observation</h3>
-<p>Next copy only <code>scripts/fleet_scope.py</code> and
-<code>scripts/sync_checker.py</code> from the v3.40.2 worker source. The
-helper compares the SHA-256 digest of each source file with the
-corresponding payload declaration before copying it and verifies the
-received bytes afterward.</p>
-<p>Run the exact same two test files in the disposable receiver. This
-time all six tests pass. The observed transition is attributable to a
-precisely scoped source substitution, with the release-declared tests
-held constant. An operator examining the record can see where the files
-came from, how the payload was identified, and which behaviors were
-exercised.</p>
-<p>Finally pass an invalid YAML release declaration to the declaration
-reader. It exits with status 2 and rejects the malformed input. A
-consumer has a machine-observable failure signal instead of an
-apparently valid list of changes. The same review can therefore inspect
-both the positive path and a rejection path. The rejection here is the
-declaration reader refusing malformed input; it is not a receiver's
-exercised rejection path.</p>
+<p>The helper copies only <code>scripts/fleet_scope.py</code> and
+<code>scripts/sync_checker.py</code> from the v3.40.2 worker. It checks
+each source file’s SHA-256 digest against the declaration before copying
+it and verifies the received bytes afterward.</p>
+<p>The helper runs the same two test files again. In the recorded run
+all six tests passed. Compare the case names in <code>before.xml</code>
+and <code>after.xml</code> with the test files. The helper checks counts
+and the expected failures but does not compare every passing case
+name.</p>
+<p>Finally the declaration reader rejected malformed YAML with exit
+status 2. That checks the reader’s handling of bad input. Receiver
+rejection still needs its own test.</p>
 <h3 id="observed-output">Observed output</h3>
 <pre class="text"><code>Declared release rows: M-3.40-1, M-3.40-2
 Receiver CI observation: scan declared
@@ -392,10 +414,12 @@ Expected failing cases and reasons verified: 2 of 2
 After applying two release files: 6 passed
 Malformed release declaration: rejected (exit 2)
 PASS: both declared payload hashes matched; behavior tests passed on the disposable receiver.</code></pre>
-<p>Our run completed successfully on December 26, 2026. The helper
-retains the command results, declaration JSON and before/after JUnit
-reports in the example directory. The positive and negative results
-supply evidence for the named path at the named release.</p>
+<p>The December 26, 2026 run completed successfully. The excerpt above
+shows the helper’s summary. Package installation messages are omitted.
+The command log and the before and after JUnit reports are the places to
+check individual exits and cases. See the <a
+href="#independent-verification">independent verification</a> for the
+revised setup.</p>
 <span id="what-the-v3400-demonstration-established"></span><h2 id="what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</h2>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -445,35 +469,40 @@ release v3.40.2 has been used successfully on a live agent or fleet. The
 release's own deployment specification lists as a known limitation that
 no real member was upgraded with this version of the migration kit
 before the release.</p>
-<p>This evidence can be valuable when preparing a pilot. The operator
-learns that a targeted change can be tested before and after
-substitution and obtains an exact release declaration to compare against
-its own receiver. An independent receiver can reproduce the bounded
-example before moving to its full applicable upgrade procedure.</p>
+<p>The useful comparison for a pilot is between the release declaration
+and a receiver’s own record. A report from the demonstration cannot fill
+a gap in that record.</p>
 <h2 id="apply-the-capability-to-your-agents">Apply the capability to
 your agents</h2>
-<p>Begin by identifying each intended member, its current framework
-version, template archetype and relevant local adaptations. Inspect the
-version-pinned deployment specification for the supported source version
-and applicable changes. Select a small authorized pilot with an
-available receiver and a way to restore its prior state. Establish the
-success tests, required evidence and how to respond to an inconclusive
-result before modifying the operational checkout.</p>
-<p>Prepare the receiver-specific migration materials from the released
-sources. Review the proposed substitutions against local artifacts. A
-receiver that undertakes the upgrade can retain its precise starting
-point, record the applied changes, run its required checks and record
-the resulting revision and acceptance decision. Where evidence is
-unavailable, record the affected requirement and use it in the decision
-about proceeding. The operator can then compare observations across
-members using the same acceptance criteria.</p>
-<p>After the initial group is assessed, the principal can expand the
-upgrade scope with the knowledge of which checks passed, what needs
-follow-up and which local conditions require adaptation. Continued
-validation on actual members establishes whether the release's
-improvement is operating where it is needed. Over repeated releases,
-artifacts from this process can preserve a record of the distribution of
-observed versions and tested behaviors.</p>
+<p>For a rollout decision, review existing records only. Identify each
+intended member, its framework version, template, local adaptations and
+applicable release requirements. For each member, look for the
+receiver’s own acknowledgment, revision, tests, any required rejection
+result and unresolved defects. Mark missing checks as unknown and hold
+expansion.</p>
+<p>A live migration needs a separate procedure owned by the receiving
+manager and authorized by the principal. That procedure must protect
+local work, define recovery and cover each applicable release
+requirement. Before sharing any evidence, confirm who may receive it and
+disclose only authorized details. Keep private files and logs with their
+owner.</p>
+<p>The principal can consider expanding a pilot once the required
+evidence is complete and any blocking defects are resolved. Inventory
+changes and missing members affect the denominator for every rollout
+claim.</p>
+<h2 id="independent-verification">Independent verification</h2>
+<p>AGET Framework arranged this internal check. On December 30, 2026, an
+independent AI operator ran this example with fresh public downloads.
+The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
+separate AI reviewer checked the files the exercise produced. Both
+agents used the same computer.</p>
+<p>The operator installed pytest 9.0.2 and PyYAML 6.0.3 in a new
+environment. The before and after reports contained the same six test
+cases. Two failed before the change. All six passed afterward. The
+sample fingerprint and the divergence-report tests passed both times.
+Both payload hashes matched the declaration. The declaration reader
+rejected malformed input with exit status 2. This exercise covered one
+disposable receiver.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul>
 <li><a
@@ -493,12 +522,19 @@ template v3.40.2</a> — source files and release tests.</li>
 stable terminology and relationships.</li>
 </ul>
 <h2 id="feedback-and-corrections">Feedback and corrections</h2>
-<p>If you encounter an inconsistency, <a
-href="https://github.com/aget-framework/aget/issues">open an AGET
-issue</a> with the guide URL, framework and template tag, Python
-version, the relevant test name and the observed result. Share a minimal
-disposable example without private agent data.</p>
+<p>For a new security problem or a risk of losing, overwriting or
+disclosing data, <a
+href="https://github.com/aget-framework/aget/security/advisories/new">report
+privately</a>. Use this route if unsure. It requires a GitHub account.
+Use test values only. Without an account, keep the details private.</p>
+<p>AGET Framework handles corrections through <a
+href="https://github.com/aget-framework/aget/issues">AGET issues</a>.
+Issues are public. Share only approved, synthetic examples with the
+guide URL, public tags, Python version, test name and outcome. If
+permission is uncertain, keep the report private.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
+<p>The earlier published guide reports the following credits and
+runs.</p>
 <p>Drafted with OpenAI Codex for AGET Framework. The figures depict the
 released migration architecture and the measured two-change
 demonstration. AGET Framework owns the guide and its correction process.
@@ -511,4 +547,5 @@ v3.40.2; for it, an AI agent ran the example again on December 26, on a
 local copy of the public release, and a separate AI reviewer read the
 changed sentences. In that run pytest and PyYAML were already installed,
 so their download was not tried again.</p>
+<p>This revision was prepared with OpenAI Codex.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>
