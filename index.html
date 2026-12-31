@@ -50,12 +50,12 @@
       <section class="first-use" id="start" tabindex="-1" aria-labelledby="start-title">
         <div class="start-heading">
           <div><p class="eyebrow">Your first session</p><h2 id="start-title">Start with one<br>local trial.</h2></div>
-          <p>See how AGET carries context before setting up a fleet. You’ll need Git, Python 3 with pip and venv, and a working coding assistant that can open a local repository.</p>
+          <p>See how AGET carries context before setting up a fleet. You’ll need Git, Python 3 with pip and venv, and a working coding assistant that can open a local repository. A repository is a project folder whose history Git keeps; cloning AGET’s public templates needs no GitHub account.</p>
         </div>
         <ol class="start-steps">
           <li>
             <span class="start-number" aria-hidden="true">01</span>
-            <div><h3>Make a local copy</h3><p>In a macOS or Linux terminal, run the commands below. Use a new folder and keep the default folder name for this trial.</p>
+            <div><h3>Make a local copy</h3><p>In a macOS or Linux terminal, run the commands below. Use a new folder and keep the default folder name for this trial. We ran the step 2 tests on macOS with v3.41.1 and pytest already installed. The template is set to run its tests on Linux on GitHub. We have not tried Windows.</p>
               <pre aria-label="Clone the supervisor template"><code>git clone https://github.com/aget-framework/template-supervisor-aget.git
 cd template-supervisor-aget</code></pre>
             </div>
@@ -73,7 +73,7 @@ python -m pytest tests/ -q</code></pre>
           </li>
           <li>
             <span class="start-number" aria-hidden="true">03</span>
-            <div><h3>Open your first session</h3><p>Open this same folder in your coding assistant. Then send this message:</p>
+            <div><h3>Open your first session</h3><p>Use an isolated copy with no private files or credentials. A request to leave files unchanged cannot prevent writes. Check your assistant’s permissions before opening the folder. Then send this message.</p>
               <pre class="session-prompt" aria-label="First message to your coding assistant"><code>Read AGENTS.md, then wake up.
 Explain what this template remembers between sessions.
 Do not change files.</code></pre>
@@ -92,6 +92,8 @@ Do not change files.</code></pre>
           <a href="https://github.com/aget-framework/aget/releases"><span class="resource-number" aria-hidden="true">03</span><div><h3>Follow the releases</h3><p>See what changed and how the framework evolves.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
           <a href="/articles/"><span class="resource-number" aria-hidden="true">04</span><div><h3>Articles &amp; Posts</h3><p>Writing and perspectives on AGET and related practices.</p></div><span class="arrow" aria-hidden="true">→</span></a>
           <a href="/capabilities/"><span class="resource-number" aria-hidden="true">05</span><div><h3>Explore capabilities</h3><p>Architecture, runnable examples, and what each example shows.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+          <a href="/capabilities/existing-project/"><span class="resource-number" aria-hidden="true">06</span><div><h3>Add AGET to your project</h3><p>Keep your own instructions, and take it out again.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+          <a href="/for-business-owners/"><span class="resource-number" aria-hidden="true">07</span><div><h3>Without writing code</h3><p>For business owners: keeping decisions with AGET, and what it does not do.</p></div><span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </section>
     </main>

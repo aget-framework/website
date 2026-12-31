@@ -1,12 +1,12 @@
 # Tests That Name Requirements in AGET: checking what a test protects
 
-By AGET Framework · December 22, 2026 · updated December 29, 2026
+By AGET Framework · December 22, 2026 · updated December 30, 2026
 
-You can trace a requirement to the tests that name it. You can then check that such a [verification test](https://w3id.org/aget/vocab#Verification_Test) detects a violation: break one thing the requirement asks and watch the test fail. This gives operators and maintainers of AI coding agents a concrete way to inspect that link. Two ratios could be measured: what share of requirements have a test naming them, and what share of tests name a requirement. AGET has no public tool yet that measures either. The example follows a public requirement through its test references and a deliberate break in a script.
+A requirement number helps you find a test. Does the test catch the mistake you care about? If you maintain an AI coding project, follow one public requirement to three tests in a disposable copy of AGET's worker template. In the recorded run, all three passed at first. Only one [verification test](https://w3id.org/aget/vocab#Verification_Test) failed after a single edit. The exercise shows how to read that result. It measures neither the share of requirements named by tests nor the share of tests naming a requirement.
 
 ## What you can do
 
-Give each requirement an identifier in the [software specification](https://w3id.org/aget/vocab#Software_Specification), and have each test name the requirement it protects. Follow the link in both directions: search from the identifier to its tests, or read a test's identifier and return to the requirement.
+Start with a requirement identifier in the [software specification](https://w3id.org/aget/vocab#Software_Specification). Find it in the tests, then read the assertion in each matching test. A file header can mention a requirement even when the individual tests do not.
 
 The [AGET Testing Specification at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_TESTING_SPEC.md) states:
 
@@ -21,41 +21,77 @@ The example below uses other tests. The security specification lists tests match
 
 ## Try it
 
-This example was tested at AGET release v3.40.2 (core `9f940004`, worker template `1394d886`; full commits are in the sources list).
+**Start by reading the recorded output below.** Find the two tests that name `CAP-SEC-009-01` in the [worker test definitions](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_fleet_scope_weak_hash_b324.py#L32-L45). Predict which one checks the actual script. You can do this without installing anything or changing a file.
 
-You need a POSIX shell (macOS or Linux) with Git, curl, grep and cut, Python 3.10 or later (pytest 9.0.2 needs it; tested with 3.14.8), pytest 9.0.2 in a new virtual environment, and network access. These commands create the environment and a disposable copy of the public worker [agent template repository](https://w3id.org/aget/vocab#Agent_Template_Repository).
+**Checked with public downloads.** Identify the one test that should fail after the edit. A different failure does not count. [See the independent verification](#independent-verification).
+
+The earlier example used AGET v3.40.2 (core `9f940004`, worker `1394d886`), Python 3.14.8 and pytest 9.0.2. The December 26 replay used a local release, an existing pytest installation and a local specification.
+
+This replay needs a clean, disposable environment with no personal files, credentials or shared folders. It uses Bash, Git, curl, standard text tools and Python 3.10 or later with venv. It contacts GitHub and the Python package index, installs pytest and dependencies, runs downloaded code and changes one file in the public worker [agent template repository](https://w3id.org/aget/vocab#Agent_Template_Repository) copy. Use only an environment where those requests are allowed. The exercise cannot undo external requests. If a prerequisite fails or any result differs, stop. Discard that environment and start fresh. Never substitute an existing project.
 
 CAP-SEC-009-01 requires content-fingerprint calls to `hashlib.md5` or `hashlib.sha1` to carry `usedforsecurity=False`; CAP-SEC-009-02 requires the digest value to stay unchanged. The `grep` in the commands also finds tests for `scripts/sync_checker.py`, but the commands run only `tests/test_fleet_scope_weak_hash_b324.py`.
 
+The Bash block runs as one unit. It stops before the edit unless the release, both clauses and a clean three-test baseline are present.
+
+If `example.sh` already exists, stop and choose a fresh workspace. Save the complete block as `example.sh` in the disposable workspace. Run it with `bash example.sh`.
+
+Allow extra disk space for downloads and temporary files. The December 30 Bash run with Python 3.14.8 used about 34 MB in its exercise directory at completion. Peak usage can be higher.
+
 ```bash
+(
+set -eu
 work=$(mktemp -d)
 cd "${work:?}"
-python3 -m venv "${work:?}/venv"
-"${work:?}/venv/bin/python" -m pip install --quiet pytest==9.0.2
+export TMPDIR="$work"
+python3 -m venv "$work/venv"
+py="$work/venv/bin/python"
+"$py" -m pip --isolated install --no-cache-dir --quiet pytest==9.0.2
 git clone --quiet --depth 1 --branch v3.40.2 \
-  https://github.com/aget-framework/template-worker-aget.git "${work:?}/worker"
-cd "${work:?}/worker"
-curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/v3.40.2/specs/AGET_SECURITY_SPEC.md | grep -n "CAP-SEC-009-0[12] " | cut -c1-200
+  https://github.com/aget-framework/template-worker-aget.git "$work/worker"
+cd "$work/worker"
+test "$(git rev-parse HEAD)" = 1394d88672d714a200d458c70957bc4407efaa7a
+curl -fsSL https://raw.githubusercontent.com/aget-framework/aget/9f9400043656bdb69db707cba0bd1afbf0fb366a/specs/AGET_SECURITY_SPEC.md \
+  -o "$work/spec.md"
+grep -nF 'CAP-SEC-009-01 |' "$work/spec.md"
+grep -nF 'CAP-SEC-009-02 |' "$work/spec.md"
 grep -n "CAP-SEC-009" tests/*.py
-"${work:?}/venv/bin/python" -m pytest -q --tb=no -p no:cacheprovider \
-  --basetemp="${work:?}/pytest-tmp" tests/test_fleet_scope_weak_hash_b324.py
-python3 - "${work:?}/worker" <<'PY'
+suite=tests/test_fleet_scope_weak_hash_b324.py
+run_tests() {
+  "$py" -B -m pytest -q --color=no --tb=no -p no:cacheprovider \
+    --basetemp="$work/pytest-tmp" "$suite"
+}
+run_tests > "$work/before"
+cat "$work/before"
+grep -Eq '^3 passed in ' "$work/before"
+git diff --exit-code HEAD
+"$py" -B - "$work/worker" <<'PY'
 import sys
 from pathlib import Path
 p = Path(sys.argv[1]) / "scripts/fleet_scope.py"
+if p.is_symlink() or p.resolve() != Path.cwd() / "scripts/fleet_scope.py":
+    raise SystemExit("Unexpected target")
 s = p.read_text()
 old = "hashlib.md5(p.read_bytes(), usedforsecurity=False)"
-assert s.count(old) == 1
+if s.count(old) != 1:
+    raise SystemExit("Expected exactly one marked call")
 p.write_text(s.replace(old, "hashlib.md5(p.read_bytes())"))
 PY
-git --no-pager -C "${work:?}/worker" diff --stat
-"${work:?}/venv/bin/python" -m pytest -q --tb=no -p no:cacheprovider \
-  --basetemp="${work:?}/pytest-tmp" tests/test_fleet_scope_weak_hash_b324.py || echo "pytest exit $?"
+test "$(git diff --name-only HEAD)" = scripts/fleet_scope.py
+git --no-pager diff --stat
+rc=0
+run_tests > "$work/after" || rc=$?
+cat "$work/after"
+echo "pytest exit $rc"
+test "$rc" = 1
+grep -Eq '^FAILED tests/test_fleet_scope_weak_hash_b324[.]py::test_template_fleet_scope_has_no_unmarked_weak_hash( - .*)?$' "$work/after"
+grep -Eq '^1 failed, 2 passed in ' "$work/after"
+echo "The script check detected the change."
+)
 ```
 
 ### Observed output
 
-The output is shortened to the lines that matter: pip, pytest and git print a few more lines, and the timings vary. Git prints a detached-HEAD notice and warnings such as `refs/tags/<tag> … is not a commit!` while cloning; they are harmless here.
+This excerpt belongs to the earlier example. It omits some lines from pip, pytest and Git. Timings vary. The revised block prints an extra confirmation only if the failure matches the named test, the counts and pytest exit 1. A download error or a different failed test is an unsuccessful replay.
 
 ```text
 242:| CAP-SEC-009-01 | prohibited | A framework script SHALL NOT call `hashlib.md5` or `hashlib.sha1` for a content fingerprint without `usedforsecurity=False`. |
@@ -76,7 +112,7 @@ FAILED tests/test_fleet_scope_weak_hash_b324.py::test_template_fleet_scope_has_n
 pytest exit 1
 ```
 
-The commands fetch the requirement text, find tests naming CAP-SEC-009 and run the three tests in the selected file. They then remove `usedforsecurity=False` from the fingerprint call in `scripts/fleet_scope.py` and rerun those tests. The failure is evidence that `test_template_fleet_scope_has_no_unmarked_weak_hash`, which names CAP-SEC-009-01, detects this violation in that script. The other two tests still pass because they check whether the test file's own detector function flags an unmarked call and whether the fingerprint value stays unchanged. (`V340-10` in the docstrings is a label for the v3.40.0 work item the tests belong to.)
+The decisive line is the failure of `test_template_fleet_scope_has_no_unmarked_weak_hash`. It reads the source of `scripts/fleet_scope.py` and checks for unmarked calls. Removing `usedforsecurity=False` from that one call triggered it. The first test still passed because it checks the detector on small examples. The third still passed because it checks the fingerprint value. `V340-10` in the docstrings names the v3.40.0 work item.
 
 ## What this shows and what it does not show
 
@@ -85,15 +121,21 @@ The commands fetch the requirement text, find tests naming CAP-SEC-009 and run t
 | Requirement text | CAP-SEC-009-01 and CAP-SEC-009-02 are written in the public v3.40.2 security specification. |
 | Requirement references | The three tests in the selected file name CAP-SEC-009-01 or CAP-SEC-009-02 in their docstrings. |
 | Initial run | All three tests in the selected file passed. |
-| Deliberate break | Removing the mark made the script-checking test fail; the other two passed. |
+| Deliberate break | Removing the mark made the script-checking test fail. The other two passed. |
 
 **Not shown**
 
 - That every requirement has a test naming it, or every test names a requirement. The example is limited to CAP-SEC-009, one script and three tests.
 - That naming a requirement establishes complete coverage. The name supplies a link; the failing test checks only `scripts/fleet_scope.py`.
 - Any requirement-coverage percentage for any AGET template. No check was run across all templates.
-- Successful operation on a live [Aget agent](https://w3id.org/aget/vocab#Aget_Agent) or fleet. The example uses a disposable public worker-template copy.
+- Successful operation on a live [Aget agent](https://w3id.org/aget/vocab#Aget_Agent) or fleet. This was a terminal test in a disposable worker copy. It says nothing about whether a coding assistant follows the requirement.
 - That every test is bound to a requirement. Some tests carry a `requirement-pending:` line instead, the template's marker for “no registered requirement binding yet”, for example the test functions in `tests/test_friction_capture_event_id.py` (its file header still mentions a `CAP-` identifier). Both states exist in the release, and some tests, such as `tests/test_wake_contract.py`, carry neither.
+
+## Independent verification
+
+AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+
+The operator installed pytest 9.0.2 in a new environment and downloaded the pinned specification. All three tests passed at the start. After the single edit, only `test_template_fleet_scope_has_no_unmarked_weak_hash` failed. The two other cases passed. The reviewer reversed the edit in memory and matched the original file. This evidence covers the selected suite.
 
 ## Sources and further reading
 
@@ -106,8 +148,12 @@ The commands fetch the requirement text, find tests naming CAP-SEC-009 and run t
 
 ## Feedback and corrections
 
-If you find an error or cannot reproduce the result, [open an issue](https://github.com/aget-framework/aget/issues) with the page URL, tag, Python version, test name and observed result.
+For a new security problem or a risk of losing, overwriting or disclosing data, [report privately](https://github.com/aget-framework/aget/security/advisories/new). Use this route if unsure. It requires a GitHub account. Use test values only. Without an account, keep the details private.
+
+If you are authorized to share a public report, [open an issue](https://github.com/aget-framework/aget/issues) with the guide URL, tag, Python version, test name and a short description of the result. Leave out local paths, private code and logs. If unsure, keep the report private.
 
 ## Additional acknowledgements
 
-Drafted with OpenAI Codex for AGET Framework. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source and tests. Before first publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. The update also keeps the commands from writing into your own folder if no temporary folder can be made. The update of December 29 keeps the files of the test run in the temporary folder; for it, an AI agent ran the example again on December 26, on a local copy of the public release, and a separate AI reviewer read the changed sentences.
+AGET Framework owns this guide and corrections. The original guide was drafted with OpenAI Codex using public Apache-2.0 source and tests. Before first publication, an independent AI reviewer reportedly ran that version as written. Separate AI reviewers checked accuracy, rights and readability. For the December 26 update, the preparing AI agent repeated the example and reviewers read the changes concerning temporary folder creation. The December 29 update changed where test files were written. Its review included a local December 26 replay and a separate reading of the changes. Those checks concern earlier instructions.
+
+This revision was prepared with OpenAI Codex.
