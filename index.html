@@ -12,92 +12,159 @@
   <meta property="og:title" content="AGET — Persistent knowledge. Governed collaboration.">
   <meta property="og:description" content="A repository-based framework for agents that remember their work and operate under human supervision.">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
-<style>@media(max-width:520px){.masthead-nav{flex-wrap:wrap;justify-content:flex-end;gap:0 12px}.masthead-nav .header-link{padding:6px 0}}</style>
+<style>
+/* Homepage-only overrides. Keep the site's shared stylesheet intact. */
+.masthead{min-height:88px}
+.hero{padding:58px 0;gap:5%;grid-template-columns:1.15fr 1fr}
+h1{font-size:clamp(44px,5.5vw,76px);letter-spacing:-.055em}
+.intro .eyebrow{color:var(--green);letter-spacing:1px}
+.dot{flex:none}
+.lead{font-size:clamp(19px,1.65vw,23px);line-height:1.42;letter-spacing:-.025em;max-width:480px;margin:25px 0 14px}
+.description{margin:0 0 26px;line-height:1.65}
+.button,.text-link{font-size:15px}
+.continuity{transform:none;max-width:none}
+.panel-heading{padding:14px 26px}
+.panel-heading h2,.note{font:500 12px/1.5 "SFMono-Regular",Consolas,monospace}
+.panel-heading h2{letter-spacing:1.2px;text-transform:uppercase;margin:0}
+.story{padding:0 30px;list-style:none;margin:24px 0}
+.story li{position:relative;padding:0 0 22px 27px}
+.story li:first-child:after{content:"";position:absolute;left:4px;top:12px;bottom:-6px;border-left:1px solid #90afa1}
+.story li:before{content:"";position:absolute;left:0;top:4px;width:7px;height:7px;background:var(--green);border-radius:50%;border:1px solid var(--green)}
+.story li:last-child{padding-bottom:0}
+.story li:last-child:before{background:var(--panel)}
+.story .eyebrow{color:var(--green);margin-bottom:6px}
+.story h3{font-size:22px;line-height:1.25;letter-spacing:-.5px;font-weight:500;margin:0 0 6px}
+.story p:not(.eyebrow),.choices p,.start-heading p:not(.eyebrow),.start-next{font-size:15px;line-height:1.55;color:var(--muted);margin:0}
+.note{display:inline-block;border:1px solid #cedbd2;border-radius:5px;background:var(--paper);padding:10px 14px;margin-top:12px;font-size:13px}
+.note span{color:var(--green)}
+.proof{padding:16px 26px;border-top:1px solid #cedbd2;font-size:13px;line-height:1.6;color:#3f554b}
+.proof a{text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+.choices{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:30px 0}
+.choices a{padding-right:9%}
+.choices a+a{padding:0 0 0 9%;border-left:1px solid var(--line)}
+.choices h2,.more h2{font-size:23px;font-weight:500;line-height:1.3;letter-spacing:-.6px;margin:0 0 9px}
+.choices span,.more span{color:var(--green);margin-left:5px}
+.choices a:hover h2,.more a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.first-use .start-heading p+p{margin-top:14px}
+.start-heading h2{max-width:13ch}
+.start-steps{max-width:100%}
+.start-steps>li>div{display:grid;grid-template-columns:1fr 1.4fr;column-gap:5%;align-items:start}
+.start-steps pre{grid-column:2;grid-row:1/4;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;max-width:100%}
+.start-steps h3,.start-steps p{grid-column:1}
+.start-steps p,.start-steps .check-note{font-size:15px;line-height:1.55}
+pre:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.first-use .start-next{margin-top:0;padding-top:24px}
+.more{display:grid;grid-template-columns:1fr 2fr;gap:30px;border-top:1px solid var(--line);padding:40px 0}
+.more div{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.more a{padding:10px 0;font-size:15px;line-height:1.4}
+footer{font-size:13px}
+@media(max-width:1000px){
+ .hero{gap:28px}
+ .story{padding:0 20px}
+ .panel-heading,.proof{padding-left:20px;padding-right:20px}
+ .start-steps>li>div{display:block}
+ .more{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;gap:32px;padding:40px 0}
+ .description,.lead{max-width:60ch}
+ h1{font-size:clamp(40px,10.8vw,65px)}
+ .choices{grid-template-columns:1fr;padding:0}
+ .choices a,.choices a+a{padding:24px 0;border-left:0}
+ .choices a+a{border-top:1px solid var(--line)}
+ .start-heading{grid-template-columns:1fr;gap:18px}
+ .start-heading h2{max-width:none}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:560px){
+ .masthead-nav{gap:0 12px}
+ .masthead-nav .header-link{padding:7px 0;font-size:13px}
+ .actions{gap:10px 18px}
+ .button,.text-link{font-size:14px;gap:10px}
+ .button{padding:16px}
+ .intro .eyebrow{letter-spacing:.65px}
+ .more div{grid-template-columns:1fr}
+ .story h3,.choices h2{font-size:20px}
+ .page{padding:0 20px}
+ .start-steps>li{display:block}
+ .start-number{display:block;margin-bottom:8px}
+}
+.story .advice{color:var(--ink)!important;font-weight:600;margin-top:8px!important}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:auto}}
+.proof a,footer a{display:inline-block;min-height:24px;line-height:24px}
+footer a{white-space:normal}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <header class="masthead">
-      <a class="wordmark" href="/" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a>
-      <nav class="masthead-nav" aria-label="Main navigation"><a class="header-link" href="/capabilities/">Capabilities</a><a class="header-link" href="/articles/">Articles &amp; Posts</a><a class="header-link" href="https://github.com/aget-framework/aget">GitHub <span aria-hidden="true">↗</span></a></nav>
+      <a class="wordmark" href="https://www.aget.dev/" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a>
+      <nav class="masthead-nav" aria-label="Main navigation"><a class="header-link" href="https://www.aget.dev/capabilities/">Capabilities</a><a class="header-link" href="https://www.aget.dev/articles/">Articles &amp; Posts</a><a class="header-link" href="https://github.com/aget-framework/aget">GitHub <span aria-hidden="true">↗</span></a></nav>
     </header>
 
-    <main id="main">
-      <section class="hero" aria-labelledby="headline">
-        <div class="intro">
-          <p class="eyebrow"><span aria-hidden="true" class="dot"></span>Knowledge that carries forward</p>
-          <h1 id="headline">Agents that<br>remember.<br><span>Work you can<br>govern.</span></h1>
-          <p class="description">AGET brings persistent knowledge, shared memory, and human supervision to repository-based AI agents. Keep context across sessions, coordinate a fleet, and build on the coding assistants you already use.</p>
-          <div class="actions">
-            <a class="button primary" href="#start">Try a first session <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/aget-framework/aget">Explore the framework <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
 
-        <aside class="continuity" aria-labelledby="continuity-title">
-          <div class="panel-heading"><p id="continuity-title">From one session to the next</p><span aria-hidden="true">↻</span></div>
-          <ol class="session-cycle">
-            <li><span class="step" aria-hidden="true">01</span><div><h2>Wake up</h2><p>Recover identity, knowledge,<br class="desktop-break"> and the work in progress.</p></div></li>
-            <li><span class="step" aria-hidden="true">02</span><div><h2>Work with context</h2><p>Plan, act, and verify,<br class="desktop-break"> with people in the loop.</p></div></li>
-            <li><span class="step" aria-hidden="true">03</span><div><h2>Carry it forward</h2><p>Record lessons and hand off<br class="desktop-break"> what comes next.</p></div></li>
-          </ol>
-          <div class="panel-footer"><span aria-hidden="true">↳</span> Your repository is the shared memory.</div>
-        </aside>
-      </section>
-
-      <section class="first-use" id="start" tabindex="-1" aria-labelledby="start-title">
-        <div class="start-heading">
-          <div><p class="eyebrow">Your first session</p><h2 id="start-title">Start with one<br>local trial.</h2></div>
-          <p>See how AGET carries context before setting up a fleet. You’ll need Git, Python 3 with pip and venv, and a working coding assistant that can open a local repository. A repository is a project folder whose history Git keeps; cloning AGET’s public templates needs no GitHub account.</p>
-        </div>
-        <ol class="start-steps">
-          <li>
-            <span class="start-number" aria-hidden="true">01</span>
-            <div><h3>Make a local copy</h3><p>In a macOS or Linux terminal, run the commands below. Use a new folder and keep the default folder name for this trial. We ran the step 2 tests on macOS with v3.41.1 and pytest already installed. The template is set to run its tests on Linux on GitHub. We have not tried Windows.</p>
-              <pre aria-label="Clone the supervisor template"><code>git clone https://github.com/aget-framework/template-supervisor-aget.git
-cd template-supervisor-aget</code></pre>
-            </div>
-          </li>
-          <li>
-            <span class="start-number" aria-hidden="true">02</span>
-            <div><h3>Check the template</h3><p>From that folder, create an isolated Python environment, install the declared test dependency, and run the checks. If nothing runs, step 1 did not finish: repeat it first.</p>
-              <pre aria-label="Prepare the Python environment and run template checks"><code>test "${PWD##*/}" = template-supervisor-aget &amp;&amp;
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="headline">
+<div class="intro">
+<p class="eyebrow"><span class="dot"></span>AI agents with shared project memory</p>
+<h1 id="headline">Pick up where<br><span>you left off.</span></h1>
+<p class="lead">Yesterday your AI assistant added late fees to a library app. Today, can it finish the reminder letter?</p>
+<p class="description">AGET is a framework that helps your AI assistant save a handoff note in your project. If the next session can’t read that file, it misses the handoff. You choose which task to authorize.</p>
+<div class="actions"><a class="button primary" href="https://www.aget.dev/capabilities/resume-work/#optional-ai-exercise-in-the-sample">See the handoff <span aria-hidden="true">↗</span></a><a class="text-link" href="#start">Try a local wake-up <span aria-hidden="true">↓</span></a></div>
+</div>
+<aside class="continuity" aria-labelledby="example-title">
+<div class="panel-heading"><h2 id="example-title">Library example</h2><span aria-hidden="true">↻</span></div>
+<ol class="story">
+<li><p class="eyebrow">Session 1</p><h3>Leave a project note</h3><p>The assistant recorded what remained. Here’s a summary.</p>
+<div class="note"><span aria-hidden="true">↳</span> Draft the letter. Review the fee changes.</div>
+</li>
+<li><p class="eyebrow">Session 2</p><h3>Which task did you mean?</h3><p>The new session listed both tasks. Asked to “do the open step,” it chose the letter. The choice was ambiguous. Here’s a clearer instruction.</p>
+<p class="advice">“Draft the letter only. Leave the fees alone.”</p>
+</li>
+</ol><div class="proof">In four completed pairs of sessions on December 29, 2026, Codex CLI 0.180.0 on macOS resumed the task with the AGET v3.41.1 worker. The installer’s wake command skips handoffs. <a href="https://www.aget.dev/capabilities/resume-work/">Read the full example</a></div>
+</aside></section>
+<nav class="choices" aria-label="Other ways to begin">
+<a href="https://www.aget.dev/capabilities/existing-project/"><h2>Try AGET in an existing project <span aria-hidden="true">→</span></h2><p>Add and remove AGET in a disposable copy. Keep shared work and staged changes out of the exercise.</p></a>
+<a href="https://www.aget.dev/for-business-owners/"><h2>Explore without writing code <span aria-hidden="true">→</span></h2><p>See how a business owner records a pricing decision. To run it, you’ll need a Mac, an assistant with local file access, an account and help with setup.</p></a>
+</nav><section id="start" class="first-use" tabindex="-1" aria-labelledby="start-title">
+<div class="start-heading"><div><p class="eyebrow">Your first session</p><h2 id="start-title">Try a local wake-up</h2></div>
+<div><p>Run the supervisor template’s wake-up script to see which project you opened. This checks startup. The library handoff above used a worker and two assistant sessions.</p><p>Use a Mac with Git and Python 3 including pip and venv. No assistant account is needed for the script. If a tool is missing, stop and have it installed before starting over. We checked the v3.41.1 supervisor on macOS with Python 3.14.8 and pytest 9.2.0. Other environments may differ.</p><p>If you later connect an assistant, review its file access and write permissions first. A note can guide it but cannot enforce permissions. If access is unclear, stop before opening the folder. Revoke any unexpected permissions before proceeding.</p></div></div>
+<ol class="start-steps">
+<li><span class="start-number" aria-hidden="true">01</span>
+<div><h3 id="step-1">Make a disposable copy</h3><p>Open a terminal in an empty folder outside any project. Use a location with no credentials or private files. The commands create aget-trial and download the public supervisor template. Keep its folder name. Git may report a detached HEAD because this trial selects a specific version.</p>
+<pre role="group" tabindex="0" aria-labelledby="step-1"><code>mkdir aget-trial &amp;&amp;
+cd aget-trial &amp;&amp;
+git clone --branch v3.41.1 --single-branch https://github.com/aget-framework/template-supervisor-aget.git &amp;&amp;
+cd template-supervisor-aget &amp;&amp;
+test "$(git rev-parse HEAD)" = "89c9767479e297306dbee9608cf8578e1bb74b0f" &amp;&amp;
+echo "Revision verified"</code></pre>
+<p class="check-note">Continue only if you see “Revision verified”. An existing folder, failed download or different revision means stop. Leave existing files alone and start again in a fresh location.</p></div></li>
+<li><span class="start-number" aria-hidden="true">02</span>
+<div><h3 id="step-2">Check the template</h3><p>Stay in the same terminal and folder. These commands check the revision again, create a local Python environment, download the declared test dependency and run the template checks. Dependency versions can vary.</p>
+<pre role="group" tabindex="0" aria-labelledby="step-2"><code>test "${PWD##*/}" = template-supervisor-aget &amp;&amp;
+test "$(git rev-parse HEAD)" = "89c9767479e297306dbee9608cf8578e1bb74b0f" &amp;&amp;
 python3 -m venv .venv &amp;&amp;
-. .venv/bin/activate &amp;&amp;
-python -m pip install -r requirements.txt &amp;&amp;
-python -m pytest tests/ -q</code></pre>
-              <p class="check-note"><strong>Ready to continue:</strong> the test summary shows no failures. Some checks may be skipped. If a check fails or a tool is missing, pause and ask your coding assistant to explain the error before continuing.</p>
-            </div>
-          </li>
-          <li>
-            <span class="start-number" aria-hidden="true">03</span>
-            <div><h3>Open your first session</h3><p>Use an isolated copy with no private files or credentials. A request to leave files unchanged cannot prevent writes. Check your assistant’s permissions before opening the folder. Then send this message.</p>
-              <pre class="session-prompt" aria-label="First message to your coding assistant"><code>Read AGENTS.md, then wake up.
-Explain what this template remembers between sessions.
-Do not change files.</code></pre>
-              <p class="check-note"><strong>What to look for:</strong> the wake-up report names <code>template-supervisor-aget</code> and shows its version. This trial keeps the template’s identity; it is not yet your personalized supervisor.</p>
-            </div>
-          </li>
-        </ol>
-        <p class="start-next">Your assistant’s installation and account access are separate. <a href="https://github.com/aget-framework/template-supervisor-aget#quick-start">Read the template setup guide <span aria-hidden="true">↗</span></a></p>
-      </section>
-
-      <section class="resources" aria-labelledby="resources-title">
-        <div class="resources-intro"><p class="eyebrow">Explore AGET</p><h2 id="resources-title">Start small.<br>Build on what lasts.</h2></div>
-        <div class="resource-list">
-          <a href="https://github.com/aget-framework/template-supervisor-aget#quick-start"><span class="resource-number" aria-hidden="true">01</span><div><h3>Start with a supervisor</h3><p>Set up your first Aget and a foundation for your fleet.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-          <a href="https://w3id.org/aget/vocab"><span class="resource-number" aria-hidden="true">02</span><div><h3>Explore the vocabulary</h3><p>Shared concepts for describing agents and their work.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-          <a href="https://github.com/aget-framework/aget/releases"><span class="resource-number" aria-hidden="true">03</span><div><h3>Follow the releases</h3><p>See what changed and how the framework evolves.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-          <a href="/articles/"><span class="resource-number" aria-hidden="true">04</span><div><h3>Articles &amp; Posts</h3><p>Writing and perspectives on AGET and related practices.</p></div><span class="arrow" aria-hidden="true">→</span></a>
-          <a href="/capabilities/"><span class="resource-number" aria-hidden="true">05</span><div><h3>Explore capabilities</h3><p>Architecture, runnable examples, and what each example shows.</p></div><span class="arrow" aria-hidden="true">→</span></a>
-          <a href="/capabilities/existing-project/"><span class="resource-number" aria-hidden="true">06</span><div><h3>Add AGET to your project</h3><p>Keep your own instructions, and take it out again.</p></div><span class="arrow" aria-hidden="true">→</span></a>
-          <a href="/for-business-owners/"><span class="resource-number" aria-hidden="true">07</span><div><h3>Without writing code</h3><p>For business owners: keeping decisions with AGET, and what it does not do.</p></div><span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-      </section>
-    </main>
-
+.venv/bin/python -m pip install --no-cache-dir -r requirements.txt &amp;&amp;
+.venv/bin/python -m pytest tests/ -q</code></pre>
+<p class="check-note">Look for at least one passed test and no failures or errors. Some checks may be skipped. If the run is empty or fails, stop. Review the error, resolve the missing tool or dependency and restart in a fresh folder.</p></div></li>
+<li><span class="start-number" aria-hidden="true">03</span>
+<div><h3 id="step-3">Read the wake-up report</h3><p>Stay in the same disposable copy. The script reads project files and Git state. Python and Git may update local caches. If the GitHub CLI is installed, it may contact GitHub to check for a newer release. Keep the report private because it can include your local path and project details.</p>
+<pre role="group" tabindex="0" aria-labelledby="step-3"><code>test "${PWD##*/}" = template-supervisor-aget &amp;&amp;
+test "$(git rev-parse HEAD)" = "89c9767479e297306dbee9608cf8578e1bb74b0f" &amp;&amp;
+.venv/bin/python scripts/wake_up.py</code></pre>
+<p class="check-note">Look for template-supervisor-aget and version 3.41.1. Stop if either is missing or different. A match identifies the template. It does not demonstrate recall across sessions or create a personalized supervisor.</p></div></li>
+</ol><p class="start-next"><strong>After the trial.</strong> Close the terminal when done. You can leave the trial folder unused. To restart, use another empty location. Before discarding a folder, confirm that you created it and need none of its contents. If an assistant gained unexpected access, stop, revoke the extra permissions and review its activity with the account owner.</p></section>
+<section class="more" aria-labelledby="more-title"><h2 id="more-title">Explore AGET</h2><div>
+<a class="" href="https://www.aget.dev/capabilities/">Explore capabilities <span aria-hidden="true">↗</span></a>
+<a class="" href="https://www.aget.dev/articles/">Read articles and posts <span aria-hidden="true">↗</span></a>
+<a class="" href="https://github.com/aget-framework/aget">Browse the framework source <span aria-hidden="true">↗</span></a>
+<a class="" href="https://github.com/aget-framework/template-supervisor-aget#quick-start">Read the supervisor setup guide <span aria-hidden="true">↗</span></a>
+<a class="" href="https://w3id.org/aget/vocab">Explore the vocabulary <span aria-hidden="true">↗</span></a>
+<a class="" href="https://github.com/aget-framework/aget/releases">Follow releases <span aria-hidden="true">↗</span></a>
+</div></section></main>
     <footer><p>AGET <span aria-hidden="true">/</span> Persistent knowledge. Governed collaboration.</p><p>Created and maintained by <a href="https://www.gabormelli.com/" rel="author">Gabor Melli</a></p><a href="https://github.com/aget-framework/aget/blob/main/LICENSE">Open source · Apache 2.0 <span aria-hidden="true">↗</span></a></footer>
   </div>
   <script type="application/ld+json">

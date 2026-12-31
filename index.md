@@ -1,77 +1,97 @@
-# AGET — Persistent knowledge. Governed collaboration.
+# AGET — Pick up where you left off.
 
-Canonical address: https://www.aget.dev/ . This file is a markdown rendition of the home page text; the HTML page is the canonical version.
+[Canonical HTML homepage](https://www.aget.dev/)
 
-> AGET is a repository-based framework for AI agents with persistent knowledge, shared memory, fleet coordination, and human supervision.
+Yesterday your AI assistant added late fees to a library app. Today, can it finish the reminder letter?
 
-Created and maintained by [Gabor Melli](https://www.gabormelli.com/).
+AGET is a framework that helps your AI assistant save a handoff note in your project. If the next session can’t read that file, it misses the handoff. You choose which task to authorize.
 
-## Agents that remember. Work you can govern.
+[See the handoff](https://www.aget.dev/capabilities/resume-work/#optional-ai-exercise-in-the-sample) · [Try a local wake-up](https://www.aget.dev/#start)
 
-Knowledge that carries forward.
+## Library example
 
-AGET brings persistent knowledge, shared memory, and human supervision to repository-based AI agents. Keep context across sessions, coordinate a fleet, and build on the coding assistants you already use.
+### Session 1 · Leave a project note
 
-- [Try a first session](https://www.aget.dev/#start)
-- [Explore the framework](https://github.com/aget-framework/aget)
+The assistant recorded what remained. Here’s a summary.
 
-## From one session to the next
+> Draft the letter. Review the fee changes.
 
-1. Wake up: Recover identity, knowledge, and the work in progress.
-2. Work with context: Plan, act, and verify, with people in the loop.
-3. Carry it forward: Record lessons and hand off what comes next.
+### Session 2 · Which task did you mean?
 
-## Start with one local trial.
+The new session listed both tasks. Asked to “do the open step,” it chose the letter. The choice was ambiguous. Here’s a clearer instruction.
 
-Your first session. See how AGET carries context before setting up a fleet. You’ll need Git, Python 3 with pip and venv, and a working coding assistant that can open a local repository. A repository is a project folder whose history Git keeps; cloning AGET’s public templates needs no GitHub account.
+“Draft the letter only. Leave the fees alone.”
 
-### 1. Make a local copy
+In four completed pairs of sessions on December 29, 2026, Codex CLI 0.180.0 on macOS resumed the task with the AGET v3.41.1 worker. The installer’s wake command skips handoffs. [Read the full example](https://www.aget.dev/capabilities/resume-work/)
 
-In a macOS or Linux terminal, run the commands below. Use a new folder and keep the default folder name for this trial. We ran the step 2 tests on macOS with v3.41.1 and pytest already installed. The template is set to run its tests on Linux on GitHub. We have not tried Windows.
+## [Try AGET in an existing project](https://www.aget.dev/capabilities/existing-project/)
+
+Add and remove AGET in a disposable copy. Keep shared work and staged changes out of the exercise.
+
+## [Explore without writing code](https://www.aget.dev/for-business-owners/)
+
+See how a business owner records a pricing decision. To run it, you’ll need a Mac, an assistant with local file access, an account and help with setup.
+
+<a id="start"></a>
+
+## Try a local wake-up
+
+Run the supervisor template’s wake-up script to see which project you opened. This checks startup. The library handoff above used a worker and two assistant sessions.
+
+Use a Mac with Git and Python 3 including pip and venv. No assistant account is needed for the script. If a tool is missing, stop and have it installed before starting over. We checked the v3.41.1 supervisor on macOS with Python 3.14.8 and pytest 9.2.0. Other environments may differ.
+
+If you later connect an assistant, review its file access and write permissions first. A note can guide it but cannot enforce permissions. If access is unclear, stop before opening the folder. Revoke any unexpected permissions before proceeding.
+
+### 1. Make a disposable copy
+
+Open a terminal in an empty folder outside any project. Use a location with no credentials or private files. The commands create aget-trial and download the public supervisor template. Keep its folder name. Git may report a detached HEAD because this trial selects a specific version.
 
 ```
-git clone https://github.com/aget-framework/template-supervisor-aget.git
-cd template-supervisor-aget
+mkdir aget-trial &&
+cd aget-trial &&
+git clone --branch v3.41.1 --single-branch https://github.com/aget-framework/template-supervisor-aget.git &&
+cd template-supervisor-aget &&
+test "$(git rev-parse HEAD)" = "89c9767479e297306dbee9608cf8578e1bb74b0f" &&
+echo "Revision verified"
 ```
+
+Continue only if you see “Revision verified”. An existing folder, failed download or different revision means stop. Leave existing files alone and start again in a fresh location.
 
 ### 2. Check the template
 
-From that folder, create an isolated Python environment, install the declared test dependency, and run the checks. If nothing runs, step 1 did not finish: repeat it first.
+Stay in the same terminal and folder. These commands check the revision again, create a local Python environment, download the declared test dependency and run the template checks. Dependency versions can vary.
 
 ```
 test "${PWD##*/}" = template-supervisor-aget &&
+test "$(git rev-parse HEAD)" = "89c9767479e297306dbee9608cf8578e1bb74b0f" &&
 python3 -m venv .venv &&
-. .venv/bin/activate &&
-python -m pip install -r requirements.txt &&
-python -m pytest tests/ -q
+.venv/bin/python -m pip install --no-cache-dir -r requirements.txt &&
+.venv/bin/python -m pytest tests/ -q
 ```
 
-Ready to continue: the test summary shows no failures. Some checks may be skipped. If a check fails or a tool is missing, pause and ask your coding assistant to explain the error before continuing.
+Look for at least one passed test and no failures or errors. Some checks may be skipped. If the run is empty or fails, stop. Review the error, resolve the missing tool or dependency and restart in a fresh folder.
 
-### 3. Open your first session
+### 3. Read the wake-up report
 
-Use an isolated copy with no private files or credentials. A request to leave files unchanged cannot prevent writes. Check your assistant’s permissions before opening the folder. Then send this message.
+Stay in the same disposable copy. The script reads project files and Git state. Python and Git may update local caches. If the GitHub CLI is installed, it may contact GitHub to check for a newer release. Keep the report private because it can include your local path and project details.
 
 ```
-Read AGENTS.md, then wake up.
-Explain what this template remembers between sessions.
-Do not change files.
+test "${PWD##*/}" = template-supervisor-aget &&
+test "$(git rev-parse HEAD)" = "89c9767479e297306dbee9608cf8578e1bb74b0f" &&
+.venv/bin/python scripts/wake_up.py
 ```
 
-What to look for: the wake-up report names template-supervisor-aget and shows its version. This trial keeps the template’s identity; it is not yet your personalized supervisor.
+Look for template-supervisor-aget and version 3.41.1. Stop if either is missing or different. A match identifies the template. It does not demonstrate recall across sessions or create a personalized supervisor.
 
-Your assistant’s installation and account access are separate. [Read the template setup guide](https://github.com/aget-framework/template-supervisor-aget#quick-start)
+**After the trial.** Close the terminal when done. You can leave the trial folder unused. To restart, use another empty location. Before discarding a folder, confirm that you created it and need none of its contents. If an assistant gained unexpected access, stop, revoke the extra permissions and review its activity with the account owner.
 
-Explore AGET
+## Explore AGET
 
-## Start small. Build on what lasts.
+- [Explore capabilities](https://www.aget.dev/capabilities/)
+- [Read articles and posts](https://www.aget.dev/articles/)
+- [Browse the framework source](https://github.com/aget-framework/aget)
+- [Read the supervisor setup guide](https://github.com/aget-framework/template-supervisor-aget#quick-start)
+- [Explore the vocabulary](https://w3id.org/aget/vocab)
+- [Follow releases](https://github.com/aget-framework/aget/releases)
 
-- [Start with a supervisor](https://github.com/aget-framework/template-supervisor-aget#quick-start): Set up your first Aget and a foundation for your fleet.
-- [Explore the vocabulary](https://w3id.org/aget/vocab): Shared concepts for describing agents and their work.
-- [Follow the releases](https://github.com/aget-framework/aget/releases): See what changed and how the framework evolves.
-- [Articles & Posts](https://www.aget.dev/articles/): Writing and perspectives on AGET and related practices.
-- [Capabilities](https://www.aget.dev/capabilities/): Practical guides with architecture, reproducible examples, and what each example shows.
-- [Add AGET to your project](https://www.aget.dev/capabilities/existing-project/): Keep your own instructions, and take it out again.
-- [Without writing code](https://www.aget.dev/for-business-owners/): For business owners: keeping decisions with AGET, and what it does not do.
-
-[Open source · Apache 2.0](https://github.com/aget-framework/aget/blob/main/LICENSE)
+Created and maintained by [Gabor Melli](https://www.gabormelli.com/) · [Apache 2.0](https://github.com/aget-framework/aget/blob/main/LICENSE)

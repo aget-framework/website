@@ -12,4 +12,4 @@ Licensed under Apache 2.0; see [LICENSE](LICENSE).
 
 ## First-session trial
 
-The home includes an explicit macOS/Linux local-template trial: clone with the default folder name, create a Python environment, install requirements, run template checks, then open the same folder in a coding assistant for a read-only wake-up/explanation. This is not a personalized supervisor setup or a claim of measured newcomer independence.
+The homepage walks through a macOS trial of the supervisor template at v3.41.1. It checks the Git revision before installation and runs the wake-up script in a disposable copy. The script reports template identity. The separate two-session example documents a worker running with Codex CLI.
