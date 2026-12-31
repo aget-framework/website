@@ -8,6 +8,8 @@ Already keep `AGENTS.md` and notes in Git? With files in the expected format, AG
 
 **Switching AI tools?** [Compare tool checks](portability/index.md) · [Check a handoff](session-management/index.md) · [Check a fresh session’s answer](resume-work/index.md)
 
+**Video walkthroughs** [Save and reopen a handoff](https://www.aget.dev/capabilities/session-management/#end-to-end-demonstration-leave-work-and-recover-it) · [Resume work in Codex](https://www.aget.dev/capabilities/resume-work/#two-sessions-with-codex)
+
 **Setting up a project?** [Try setup and removal](existing-project/index.md) · [Separate working copies](several-agents/index.md) · [Inspect a skill](skills-and-tools/index.md)
 
 **Looking for prior work?** [Find a past decision](memory/index.md) · [Find a saved lesson](learning/index.md) · [Check a term](vocabulary/index.md)
