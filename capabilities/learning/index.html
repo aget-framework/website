@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Learning in AGET: saving a lesson so that you can find it again</title>
-<meta name="description" content="Find a saved lesson and see why a renamed file can pass the index check.">
+<meta name="description" content="Find a saved lesson by topic. Renaming the file can hide it from search while the index check still passes. Check skill discovery separately.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/learning/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Learning in AGET: saving a lesson so that you can find it again">
 <meta property="og:url" content="https://www.aget.dev/capabilities/learning/">
-<meta property="og:description" content="Find a saved lesson and see why a renamed file can pass the index check.">
+<meta property="og:description" content="Find a saved lesson by topic. Renaming the file can hide it from search while the index check still passes. Check skill discovery separately.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Learning in AGET: saving a lesson so that you can find it again",
-  "description": "Find a saved lesson and see why a renamed file can pass the index check.",
+  "description": "Find a saved lesson by topic. Renaming the file can hide it from search while the index check still passes. Check skill discovery separately.",
   "url": "https://www.aget.dev/capabilities/learning/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/learning/",
   "datePublished": "2026-12-29",
@@ -59,21 +59,33 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#record-your-own-lesson">Record your own lesson</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="learning-in-aget-saving-a-lesson-so-that-you-can-find-it-again">Learning
 in AGET: saving a lesson so that you can find it again</h1>
-<p class="byline">By AGET Framework · December 29, 2026 · updated December 30, 2026</p>
-<p>A lesson can be on a list and still be impossible to find by topic.
-In this example, renaming one file makes the search miss it while the
-list check still passes. AGET provides starter projects and scripts for
-AI coding agents. You can use the scripts yourself to find a lesson by
-its words and check its number against the project’s index. The check
-compares IDs, so it cannot tell whether each file has a unique entry or
-whether anyone applies the lesson.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-29">2026-Dec-29</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>You’re looking for a teammate’s lesson, “Check a backup by restoring
+one file.” The backup job can report success even when it copies an
+empty folder. The lesson is still in the index. Why can’t you find it by
+topic?</p>
+<p>In AGET, you can save the lesson as a text file and search for it by
+topic. A separate check compares lesson numbers with the index. In this
+example, removing the entire <code>L001_</code> prefix from the filename
+puts the file outside both checks. Search misses it and the index check
+still passes.</p>
+<p><strong>What was tested.</strong> The exercise uses a fresh AGET
+v3.40.2 worker for search and the v3.40.2 core checker for the index. It
+tests retrieval. Whether an agent will use the lesson is a separate
+question.</p>
+<p><strong>Changing AI tools?</strong> Look for the lesson file and its
+original name first. Before recording another lesson, <a
+href="https://www.aget.dev/capabilities/skills-and-tools/#switching-ai-tools">check whether the
+assistant lists the skill</a> <code>/aget-record-lesson</code>. It can
+lead to a GitHub issue. Confirm where the text can be sent and who may
+read it first. This exercise tests the search and index scripts
+only.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>When a backup job reports success but copies an empty folder, the
-next person needs to know what went wrong and how to check the
-backup.</p>
+<p>Follow a lesson from the first time you write it to the day someone
+looks for it again.</p>
 <ul>
 <li><strong>Save it.</strong> One lesson is one text file, which you or
 your agent can write, read and correct.</li>
@@ -99,9 +111,9 @@ the day your invoices close. The worker uses
 kind "Domain".</li>
 </ul>
 <p>This page follows the first kind. For the second, the guide on <a
-href="https://www.aget.dev/capabilities/memory/">memory</a> explains
-file search. Before recording real information, ask your maintainer who
-can read it and whether the project shares files or issues.</p>
+href="https://www.aget.dev/capabilities/memory/">memory</a> explains file search. Before
+recording real information, ask your maintainer who can read it and
+whether the project shares files or issues.</p>
 <h2 id="how-it-works">How it works</h2>
 <p><strong>The file.</strong> AGET calls a lesson file a <a class="term-link" href="https://w3id.org/aget/vocab#Learning_Document" title="AGET Vocabulary · Learning Document">learning
 document</a>, or L-doc. Its name is <code>L</code>, a number of three or
@@ -159,10 +171,12 @@ number for someone editing a shared project.</p>
 <p><strong>The search.</strong> <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py"><code>study_topic.py</code></a>
 is included in the worker <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Template_Repository" title="AGET Vocabulary · Agent Template Repository">template</a>.
-It reads the lesson files themselves, not the list. Directly in
-<code>.aget/evolution/</code> it returns only Markdown files whose names
-start with <code>L</code>. It matches words, not meaning, so use the
-words that you would search for.</p>
+It reads the lesson files themselves, not the list. At the top level of
+<code>.aget/evolution/</code> it searches only Markdown files whose
+names start with <code>L</code>. In subfolders it also searches Markdown
+files without that initial letter. The index check below skips
+subfolders. It matches words, not meaning, so use the words that you
+would search for.</p>
 <p><strong>The list check.</strong> <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_ldoc_index.py"><code>validate_ldoc_index.py</code></a>
 looks directly in <code>.aget/evolution/</code> for Markdown filenames
@@ -468,6 +482,17 @@ the rename, the file remained on disk and the index check passed, yet
 the search returned no lesson. A successful index check alone cannot
 prove that the lesson is discoverable.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>Why did the lesson disappear from search?</strong></p>
+<p>The sample drops the filename prefix. The index entry survives, but
+the topic search skips the renamed file. Git has no committed history
+for this example.</p>
+<p>If both names were committed in your project, <a
+href="https://git-scm.com/docs/git-log">Git’s history options</a>
+explain how to follow the rename. GM-RKB, an affiliated glossary,
+describes the <a
+href="https://www.gabormelli.com/RKB/Learning_Document">learning
+document</a> the index points to.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-record-lesson/SKILL.md">Record-lesson
@@ -509,11 +534,18 @@ Python version, failing step and a short result from the synthetic
 example. Omit local paths, private text, credentials and raw logs. If in
 doubt, keep the report private.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>The original guide was drafted with Claude Code for AGET Framework.
-This revision used OpenAI Codex. AGET Framework owns this guide and its
-corrections; the example uses publicly released Apache-2.0 source.
-Before the original publication, the AI agent that prepared this guide
-ran the earlier example in bash and zsh, with a local copy of the public
-release in place of the download. Separate AI reviewers compared the
-text with the released files and read it as newcomers.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p>The example uses publicly released Apache-2.0 source. Before the
+original publication, the AI agent that prepared this guide ran the
+earlier example in bash and zsh, with a local copy of the public release
+in place of the download. Separate AI reviewers compared the text with
+the released files and read it as newcomers.</p>
+<span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2026-Dec-30</strong> · Added a check that the renamed lesson
+still exists. The example now confines index replacement to a disposable
+copy and directs real projects to their maintainer for a unique
+number.</li>
+</ul></details>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

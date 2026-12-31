@@ -1,12 +1,18 @@
 # Tests That Name Requirements in AGET: checking what a test protects
 
-By AGET Framework · December 22, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-22 · Updated 2026-Dec-30
 
-A requirement number helps you find a test. Does the test catch the mistake you care about? If you maintain an AI coding project, follow one public requirement to three tests in a disposable copy of AGET's worker template. In the recorded run, all three passed at first. Only one [verification test](https://w3id.org/aget/vocab#Verification_Test) failed after a single edit. The exercise shows how to read that result. It measures neither the share of requirements named by tests nor the share of tests naming a requirement.
+Three tests passed. Then the exercise changed one line of the worker script. Only one test turned red. What did that test protect that the other two missed?
+
+A requirement number gives you a place to start looking. Follow two clauses of one AGET requirement into the tests, read what each one checks and predict which [verification test](https://w3id.org/aget/vocab#Verification_Test) will catch the edit. You can check your prediction against the recorded output before running any code.
+
+**What was tested.** The exercise pairs AGET’s v3.40.2 core security specification with three tests for the v3.40.2 worker’s `fleet_scope.py` script in a disposable copy.
+
+**Changing AI tools?** Ask which file and which test actually ran. You can check the prediction below by reading the output alone. To compare two runs, match the worker revision, the edited line and the failing test name. A different failure tells you little about this requirement.
 
 ## What you can do
 
-Start with a requirement identifier in the [software specification](https://w3id.org/aget/vocab#Software_Specification). Find it in the tests, then read the assertion in each matching test. A file header can mention a requirement even when the individual tests do not.
+Start with a requirement identifier in the [software specification](https://w3id.org/aget/vocab#Software_Specification). Find it in the tests, then read the assertion in each matching test. A file header can mention a requirement even when the individual tests do not. This exercise checks one example. It does not measure how many requirements the test suite covers.
 
 The [AGET Testing Specification at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_TESTING_SPEC.md) states:
 
@@ -21,7 +27,7 @@ The example below uses other tests. The security specification lists tests match
 
 ## Try it
 
-**Start by reading the recorded output below.** Find the two tests that name `CAP-SEC-009-01` in the [worker test definitions](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_fleet_scope_weak_hash_b324.py#L32-L45). Predict which one checks the actual script. You can do this without installing anything or changing a file.
+**Make your prediction first.** Suppose the script drops `usedforsecurity=False` from one fingerprint call. Read the three [worker test definitions](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_fleet_scope_weak_hash_b324.py#L32-L54). Which one will fail? Compare your prediction with the [recorded output](#observed-output) without installing anything or changing a file.
 
 **Checked with public downloads.** Identify the one test that should fail after the edit. A different failure does not count. [See the independent verification](#independent-verification).
 
@@ -139,12 +145,17 @@ The operator installed pytest 9.0.2 in a new environment and downloaded the pinn
 
 ## Sources and further reading
 
+**Did the test run?** The sample hides the traceback. Match the failing test name in the output to its assertion in the [worker test definitions](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_fleet_scope_weak_hash_b324.py#L32-L54). [pytest exit codes](https://docs.pytest.org/en/stable/reference/exit-codes.html) distinguish a failed test (1) from no tests collected (5).
+
+**AGET sources for this example**
+
 - [AGET Testing Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_TESTING_SPEC.md) — traceability rules and enforcement status.
 - [AGET Security Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SECURITY_SPEC.md) — the two content-fingerprint requirements.
 - [Worker template at v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2), commit `1394d88672d714a200d458c70957bc4407efaa7a`.
 - Tests naming CAP-SEC-009: [`test_fleet_scope_weak_hash_b324.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_fleet_scope_weak_hash_b324.py) (detector, script scan and unchanged-digest checks) and [`test_sync_checker_weak_hash_b324.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_sync_checker_weak_hash_b324.py).
 - [AGET v3.40.2 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md), core commit `9f9400043656bdb69db707cba0bd1afbf0fb366a`.
-- [Fleet upgrade verification companion guide](https://www.aget.dev/capabilities/fleet-upgrade-verification/) — related use of the same test file.
+- [Gated plans](../gated-plans/index.md) — see how a plan check flags a missing test section and what the owner still needs to verify.
+- [Fleet upgrade verification companion guide](../fleet-upgrade-verification/index.md) — related use of the same test file.
 
 ## Feedback and corrections
 
@@ -154,6 +165,13 @@ If you are authorized to share a public report, [open an issue](https://github.c
 
 ## Additional acknowledgements
 
-AGET Framework owns this guide and corrections. The original guide was drafted with OpenAI Codex using public Apache-2.0 source and tests. Before first publication, an independent AI reviewer reportedly ran that version as written. Separate AI reviewers checked accuracy, rights and readability. For the December 26 update, the preparing AI agent repeated the example and reviewers read the changes concerning temporary folder creation. The December 29 update changed where test files were written. Its review included a local December 26 replay and a separate reading of the changes. Those checks concern earlier instructions.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
 
-This revision was prepared with OpenAI Codex.
+**Earlier checks.** The original example used public Apache-2.0 source and tests. The original edition reports an independent AI run and separate reviews. The authoring agent repeated it for December 26. A local December 26 replay informed the December 29 edition. Reviewers read both changes.
+
+## Selected changes
+
+- **2026-Dec-30** · Added a reading exercise and made the replay check the exact failing test, counts and exit code.
+- **2026-Dec-29** · Directed pytest’s temporary files into the exercise directory.
+- **2026-Dec-26** · Moved the exercise to v3.40.2 and guarded against an empty temporary folder path.
+- **2026-Dec-24** · Moved into the temporary folder before downloading. A failed download could previously leave later commands running in your starting folder.

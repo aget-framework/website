@@ -10,21 +10,21 @@
 - [Vocabulary](https://w3id.org/aget/vocab): shared concepts for describing agents and their work.
 - [Releases](https://github.com/aget-framework/aget/releases): what changed and how the framework evolves.
 - [Articles & Posts](https://www.aget.dev/articles/): Writing and perspectives on AGET and related practices.
-- [Capabilities](https://www.aget.dev/capabilities/): Practical guides with architecture, reproducible examples, and what each example shows.
+- [Capabilities](https://www.aget.dev/capabilities/): Switching AI tools or picking up unfinished work? Choose a task and see which examples tested a script, a particular assistant or a change of setup.
 - [Without writing code](https://www.aget.dev/for-business-owners/index.md): For business owners: keeping decisions with AGET, and what it does not do.
-- [Fleet Upgrade Verification in AGET](https://www.aget.dev/capabilities/fleet-upgrade-verification/index.md): Compare two changes on a disposable worker and identify the evidence still needed from a real receiver.
-- [Session Management in AGET](https://www.aget.dev/capabilities/session-management/index.md): Check that a handoff was saved and that the next session opened the right note.
-- [Friction Management in AGET](https://www.aget.dev/capabilities/friction-management/index.md): Compare two complete synthetic reviews, then spot the missing member in a third.
-- [Tests That Name Requirements in AGET](https://www.aget.dev/capabilities/tests-name-requirements/index.md): Follow one requirement into a worker test file and see which test caught a one-line change.
-- [Gated Plans in AGET](https://www.aget.dev/capabilities/gated-plans/index.md): Compare a missing test section and a pending gate in three sample plans. A passing check still needs the owner’s decision.
-- [Portability in AGET](https://www.aget.dev/capabilities/portability/index.md): See why a file check passed when Codex CLI listed no shared skills and how three terminal tools answered a question about one rule.
-- [Memory in AGET](https://www.aget.dev/capabilities/memory/index.md): Find a dated decision by a word in the note and check what a search can miss.
-- [Learning in AGET](https://www.aget.dev/capabilities/learning/index.md): Find a saved lesson and see why a renamed file can pass the index check.
-- [Vocabulary in AGET](https://www.aget.dev/capabilities/vocabulary/index.md): Read a core term’s definition and see which misspelled identifiers the checker can catch.
-- [Skills and Tools in AGET](https://www.aget.dev/capabilities/skills-and-tools/index.md): Compare three checks after a harmless edit and two broken references in one sample skill.
-- [Existing Projects in AGET](https://www.aget.dev/capabilities/existing-project/index.md): Add AGET's session commands to a project you already have, keep your own instructions file, and take the addition out again with a Git revert and by deleting the notes it wrote.
-- [Resuming Work in AGET](https://www.aget.dev/capabilities/resume-work/index.md): Leave a note when a session ends and ask a new session of your AI tool to take up the open step, with a record of such sessions with Codex and what can go wrong.
-- [Several Agents in AGET](https://www.aget.dev/capabilities/several-agents/index.md): Give each of two agents its own branch, working copy and hand-off note, and bring their work together through Git.
+- [Fleet Upgrade Verification in AGET](https://www.aget.dev/capabilities/fleet-upgrade-verification/index.md): Six tests passed on a disposable worker. Check each receiver’s revision and results. The batch procedure was rehearsed only with Claude Code on both sides.
+- [Session Management in AGET](https://www.aget.dev/capabilities/session-management/index.md): Verify the next session found your handoff. A successful close can skip saving, and a fresh Git clone can lack the note when you switch tools.
+- [Friction Management in AGET](https://www.aget.dev/capabilities/friction-management/index.md): Check whose records the report could read. The exercise uses simulated input. Verify capture separately when switching tools.
+- [Tests That Name Requirements in AGET](https://www.aget.dev/capabilities/tests-name-requirements/index.md): Predict which test catches a one-line change. Compare the file, revision and failing test name when another tool reports a result.
+- [Gated Plans in AGET](https://www.aget.dev/capabilities/gated-plans/index.md): Find a missing test section or an open stage. When changing tools, check who can authorize the next step and whether the tool will pause.
+- [Portability in AGET](https://www.aget.dev/capabilities/portability/index.md): Switching tools? Check which rules and skills the new tool can find. Compare a three-tool rule trial with a separate Codex CLI 0.180.0 skill check.
+- [Memory in AGET](https://www.aget.dev/capabilities/memory/index.md): Find the dated billing decision among a proposal and meeting notes. Check whether the new working copy even contains the file you need.
+- [Learning in AGET](https://www.aget.dev/capabilities/learning/index.md): Find a saved lesson by topic. Renaming the file can hide it from search while the index check still passes. Check skill discovery separately.
+- [Vocabulary in AGET](https://www.aget.dev/capabilities/vocabulary/index.md): A misspelled identifier can count toward coverage. Check which vocabulary a tool consulted and whether the definition fits.
+- [Skills and Tools in AGET](https://www.aget.dev/capabilities/skills-and-tools/index.md): Compare three checks after an edit in a disposable copy. None tells you whether your AI assistant lists the skill.
+- [Existing Projects in AGET](https://www.aget.dev/capabilities/existing-project/index.md): Try setup and removal in a disposable project. Stop if session records exist. Check which command can commit a teammate’s staged files.
+- [Resuming Work in AGET](https://www.aget.dev/capabilities/resume-work/index.md): See how four pairs of Codex CLI sessions handled a reminder letter. Check which note another tool can read before asking it to act.
+- [Several Agents in AGET](https://www.aget.dev/capabilities/several-agents/index.md): Two windows can share a staging area. Check which working copy each tool uses, keep handoffs separate and inspect a merge conflict.
 
 ## Optional
 

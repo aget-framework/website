@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Vocabulary in AGET: finding the agreed term and catching a link to one that does not exist</title>
-<meta name="description" content="Read a core term’s definition and see which misspelled identifiers the checker can catch.">
+<meta name="description" content="A misspelled identifier can count toward coverage. Check which vocabulary a tool consulted and whether the definition fits.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/vocabulary/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Vocabulary in AGET: finding the agreed term and catching a link to one that does not exist">
 <meta property="og:url" content="https://www.aget.dev/capabilities/vocabulary/">
-<meta property="og:description" content="Read a core term’s definition and see which misspelled identifiers the checker can catch.">
+<meta property="og:description" content="A misspelled identifier can count toward coverage. Check which vocabulary a tool consulted and whether the definition fits.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Vocabulary in AGET: finding the agreed term and catching a link to one that does not exist",
-  "description": "Read a core term’s definition and see which misspelled identifiers the checker can catch.",
+  "description": "A misspelled identifier can count toward coverage. Check which vocabulary a tool consulted and whether the definition fits.",
   "url": "https://www.aget.dev/capabilities/vocabulary/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/vocabulary/",
   "datePublished": "2026-12-29",
@@ -59,23 +59,34 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="vocabulary-in-aget-finding-the-agreed-term-and-catching-a-link-to-one-that-does-not-exist">Vocabulary
 in AGET: finding the agreed term and catching a link to one that does
 not exist</h1>
-<p class="byline">By AGET Framework · December 29, 2026 · updated December 30, 2026</p>
-<p>Does “vocabulary steward” already have a definition? AGET, a set of
-templates and scripts for AI coding agents, includes a list of 36 core
-terms at release v3.40.2. One script suggests matching names. Another
-flags recognized identifiers missing from that list. A successful check
-can overlook malformed identifiers and cannot decide whether the meaning
-fits your sentence. Read the definition first. A local term can be found
-by a separate file search without joining the core list.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-29">2026-Dec-29</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>A report says it found a reference in every file it checked. One of
+those references points to a term that doesn’t exist. Both statements
+can be true.</p>
+<p>AGET can suggest a name for an idea and check whether a recognized
+identifier appears in its core vocabulary. In this exercise, a missing
+letter breaks a link. You’ll see why the coverage number stays at 1/1
+and where the checker reports the error. You still need to read the
+definition to decide whether the term fits.</p>
+<p><strong>Which vocabulary?</strong> The AGET v3.40.2 core scripts use
+a list of 36 terms. They can overlook malformed identifiers. A separate
+text search in a fresh worker copy finds a local term without adding it
+to the core list.</p>
+<p><strong>Changing AI tools?</strong> Start with a public example.
+Check which files and connections the tool may use, what requires
+approval and which list it can read. Keep sensitive text in its approved
+location. Ask which entry supports the answer. A project term can exist
+locally while the core checker reports an unknown identifier. Compare
+the actual definition before adopting the suggestion.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>Two people, or two AI agents, can use different words for the same
-thing, or one word for different things. A list of agreed terms helps.
-Each entry has one preferred name and a definition, and often other
-names that people use for the same thing. With it you can:</p>
+<p>Suppose two teammates use different names for the same
+responsibility. Does “vocabulary steward” already have a definition? An
+entry gives you a preferred name, its definition and often other names
+for the same idea. You can:</p>
 <ul>
 <li><p><strong>Look up a text.</strong> A script suggests matching names
 and shows the line where it found each one.</p></li>
@@ -293,10 +304,14 @@ another name for the term Vocabulary Governance Body: in short, whoever
 answers for a term list. An "ontology" is such a list.</li>
 <li>Line 3 is a control. "Glossary warden" is not in the list, so the
 script suggests nothing for it.</li>
-<li><code>1/1</code> means that the script saw a link in
-<code>GOOD.md</code>. A "phantom ref" is a link to a term that is not in
-the list. <code>BAD.md</code> has one, because its identifier lacks the
-letter o.</li>
+<li><code>1/1</code> means that the script saw a link in the one file it
+checked. The visible <code>1/1</code> is for <code>GOOD.md</code>. Open
+<code>bad.txt</code> in the printed temporary folder to see the second
+<code>1/1</code>. Even the misspelled link counts toward coverage. Only
+the last two lines of each report appear above. Read the unresolved
+names and compare the full identifier with the definition. A "phantom
+ref" is a link to a term that is not in the list. <code>BAD.md</code>
+has one, because its identifier lacks the letter o.</li>
 <li>The line that begins with <code>- ontology/</code> names the file
 that holds your new term, found by its other name. Open that file to
 read the definition.</li>
@@ -331,11 +346,11 @@ owns before proposing a real term.</p>
 <p>The <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start">worker
 quick start</a> describes the template. The <a
-href="https://www.aget.dev/capabilities/memory/">memory guide</a>
-explains why a file may be outside the five displayed matches. Here, the
-search can return Markdown and <code>.yaml</code> files in
-<code>ontology/</code>. A <code>.yml</code> file can influence word
-frequency without appearing in those results.</p>
+href="https://www.aget.dev/capabilities/memory/">memory guide</a> explains why a file may be
+outside the five displayed matches. Here, the search can return Markdown
+and <code>.yaml</code> files in <code>ontology/</code>. A
+<code>.yml</code> file can influence word frequency without appearing in
+those results.</p>
 <h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</h2>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -414,12 +429,16 @@ returned 1. The search then found the added local vocabulary file once.
 Recognizing a name does not establish that it expresses the intended
 meaning.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>Are these two names for the same idea?</strong></p>
+<p>The <a href="https://www.w3.org/TR/skos-reference/#labels">W3C guide
+to lexical labels</a> distinguishes preferred and alternative names.
+Check the concept’s identifier as well as its label. A counted mention
+can still point to the wrong place.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a href="https://w3id.org/aget/vocab">Published AGET vocabulary</a>:
 the public terms, each with its own address. It can change between
-releases. It is written in <a
-href="https://www.w3.org/TR/skos-reference/">SKOS</a>, a W3C standard
-for lists of this kind. One of its terms, <a class="term-link" href="https://w3id.org/aget/vocab#Ontology_CI_Gate" title="AGET Vocabulary · Ontology CI Gate">ontology CI
+releases. It uses the W3C standard SKOS. One of its terms, <a class="term-link" href="https://w3id.org/aget/vocab#Ontology_CI_Gate" title="AGET Vocabulary · Ontology CI Gate">ontology CI
 gate</a>, is about running such checks on every change.</li>
 <li><a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_VOCABULARY_SPEC.md">AGET
@@ -451,11 +470,17 @@ Python version, failing step and a short result from the synthetic
 example. Omit local paths, private text, credentials and raw logs. If in
 doubt, keep the report private.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>The original guide was drafted with Claude Code for AGET Framework.
-This revision used OpenAI Codex. AGET Framework owns this guide and its
-corrections; the example uses publicly released Apache-2.0 source.
-Before the original publication, the AI agent that prepared this guide
-ran the earlier example in bash and zsh, with a local copy of the public
-release in place of the download. Separate AI reviewers checked the text
-for accuracy and readability.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p>The example uses publicly released Apache-2.0 source. Before the
+original publication, the AI agent that prepared this guide ran the
+earlier example in bash and zsh, with a local copy of the public release
+in place of the download. Separate AI reviewers checked the text for
+accuracy and readability.</p>
+<span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2026-Dec-30</strong> · Added checks for the two suggested
+identifiers, the exact misspelling and the local filename. Clarified
+which malformed references can pass unnoticed.</li>
+</ul></details>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

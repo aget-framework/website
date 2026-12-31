@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Friction Management in AGET: finding and addressing recurring interruptions</title>
-<meta name="description" content="Compare two complete synthetic reviews, then spot the missing member in a third.">
+<meta name="description" content="Check whose records the report could read. The exercise uses simulated input. Verify capture separately when switching tools.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/friction-management/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Friction Management in AGET: finding and addressing recurring interruptions">
 <meta property="og:url" content="https://www.aget.dev/capabilities/friction-management/">
-<meta property="og:description" content="Compare two complete synthetic reviews, then spot the missing member in a third.">
+<meta property="og:description" content="Check whose records the report could read. The exercise uses simulated input. Verify capture separately when switching tools.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Friction Management in AGET: finding and addressing recurring interruptions",
-  "description": "Compare two complete synthetic reviews, then spot the missing member in a third.",
+  "description": "Check whose records the report could read. The exercise uses simulated input. Verify capture separately when switching tools.",
   "url": "https://www.aget.dev/capabilities/friction-management/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/friction-management/",
   "datePublished": "2026-12-22",
@@ -77,26 +77,34 @@ friction management</a></li><li><a href="#architecture-from-the-member-to-the-de
 from the member to the decision maker</a></li><li><a href="#end-to-end-demonstration-two-members-successive-reviews">End-to-end
 demonstration: two members, successive reviews</a></li><li><a href="#what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</a></li><li><a href="#apply-the-capability-to-your-agents">Apply the capability to
-your agents</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+your agents</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="friction-management-in-aget-finding-and-addressing-recurring-interruptions">Friction
 Management in AGET: finding and addressing recurring interruptions</h1>
-<p class="byline">By AGET Framework · December 22, 2026 · updated December 30, 2026</p>
-<p>Which interruptions deserve engineering work, and which protect an
-important decision? If you operate several AI coding agents, start with
-the coverage line in a friction report. In AGET’s v3.40.2 example, the
-leading cause changes between two complete reviews of synthetic records.
-A third review shows what happens when one member’s records disappear.
-Its ranking is provisional because it covers only one of two members. It
-leaves real prompt delivery and the value of any change untested.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>A weekly report puts one interruption at the top of the list. Then
+you notice it could read the records of only one of your two agents.
+Would you still act on the ranking?</p>
+<p>AGET’s friction report tells you whose records it could read. In this
+exercise the leading cause changes between two complete reviews. When
+one member’s records become unavailable, the report names that member
+and marks the comparison as provisional. You’ll see how to spot the gap
+before spending time on the wrong fix.</p>
+<p><strong>What was tested.</strong> The capture, review and reporting
+scripts use AGET v3.40.2 and two simulated members. The linked sample
+reports illustrate v3.40.0.</p>
+<p><strong>Changing AI tools?</strong> A quiet report can mean the new
+tool never captured the interruptions. The worker’s prompt hook is
+configured for Claude Code. The example feeds sample input straight to
+the script. Before comparing reports, ask the owner for <a
+href="#capture-near-the-interruption">evidence of capture</a> in the
+relevant tool and mode.</p>
 <h2 id="what-you-can-do-with-friction-management">What you can do with
 friction management</h2>
-<p>Imagine operating two persistent agents that share some tools but
-have different responsibilities. One regularly repeats a setup sequence.
-The other encounters occasional tool stalls and asks for human approval
-at sensitive steps. A few anecdotes from each make the repeated setup,
-the stalls and the approvals all sound like inconveniences. A decision
-based on that impression risks spending engineering time on the wrong
-problem or weakening an important control.</p>
+<p>Imagine two agents sharing tools. One repeats the same setup every
+morning. The other waits for approval before a sensitive change. Both
+lose time, but removing the approval could cost you control over the
+change. The exercise measures neither real prompt delivery nor the value
+of removing a step.</p>
 <p>The <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L813-L836">friction
 reduction strategy</a> treats recurring interruptions as observations
@@ -150,11 +158,12 @@ agents and can compare patterns. The human can then decide how to
 allocate work or preserve controls.</p>
 <h3 id="capture-near-the-interruption">Capture near the
 interruption</h3>
-<p>Before recording an interruption, confirm permission to store the
-text and who may read it. Use only the minimum approved detail. Leave
-out private prompts, identities, project paths and secrets. When the
-audience or permission is uncertain, stop. Use synthetic examples for
-practice.</p>
+<p>In a live project, use the owner’s approved procedure. A linked Git
+worktree can write to the main checkout. Before recording an
+interruption, confirm permission to store the text and who may read it.
+Use only the minimum approved detail. Leave out private prompts,
+identities, project paths and secrets. When the audience or permission
+is uncertain, stop. Use synthetic examples for practice.</p>
 <p>The public <code>capture_friction.py</code> utility records a
 submitted observation in <code>sessions/friction_captures.md</code>.
 Each completed capture receives a <a
@@ -178,10 +187,9 @@ model or vendor runtime.</p>
 <p>The marker can match inside a longer message, and the text after it
 can include subsequent lines. A capture failure can leave the prompt
 running with exit code zero. Check the capture ID against the entry
-before relying on it. A linked Git worktree can write to the main
-checkout. When changing tools, the saved files can travel. The new
-tool’s hook, permission settings and event IDs need a separate check in
-each interaction mode.</p>
+before relying on it. When changing tools, the saved files can travel.
+The new tool’s hook, permission settings and event IDs need a separate
+check in each interaction mode.</p>
 <p>An event can be delivered twice. The released capture path recognizes
 repeat delivery for the same event identity, session and body and
 recovers the original capture identifier. Independent events may have
@@ -471,10 +479,12 @@ restoring custody requires a separate procedure approved by the
 responsible owner. A fresh baseline cannot recreate missing history.
 Preserve the original records and leave them in place while the owner
 checks recovery options.</p>
-<p>For repeated setup, one possible experiment is a reusable <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent skill</a>. A later
-evaluation would need comparable observation windows, member lists and
-capture coverage, as well as evidence that all required initialization
-checks still pass.</p>
+<p>For repeated setup, one possible experiment is a reusable <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent skill</a>. <a
+href="https://www.aget.dev/capabilities/skills-and-tools/">Skills and Tools</a> shows how to
+check an edited skill for a missing script or a reference to a missing
+skill. A later evaluation would need comparable observation windows,
+member lists and capture coverage, as well as evidence that all required
+initialization checks still pass.</p>
 <h2 id="independent-verification">Independent verification</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
 independent AI operator ran this example with fresh public downloads.
@@ -489,6 +499,13 @@ beta and counted only one of two members. The helper checked the
 repeated capture ID with assertions enabled. The command log does not
 separately record both ID values.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>What could the report have missed?</strong></p>
+<p><a
+href="https://code.claude.com/docs/en/hooks#userpromptsubmit">Claude
+Code’s hook reference</a> describes when UserPromptSubmit fires. Check
+the event and the active configuration before interpreting a quiet
+report. The sample supplied its own input.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md">AGET
@@ -516,18 +533,22 @@ This is public. Share only an approved synthetic example, the guide URL
 and version. Keep prompt text and real reports private. If authorization
 is uncertain, do not post.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>The earlier guide reports the following credits and checks.</p>
-<p>Drafted with OpenAI Codex for AGET Framework. The figures depict the
-referenced release architecture and the constructed demonstration.
-Before first publication, an independent AI reviewer ran the example as
-written, and separate AI reviewers checked the text for accuracy, rights
-and readability. For the update of December 26, the AI agent that
-prepared it ran the example again, and separate AI reviewers read the
-changed sentences. The update added a nonempty-path check for the
-temporary directory. The update of December 29 corrects the order of the
-example's steps, two definitions, and what is said about custody and the
-ranking; for it, an AI agent ran the example again on December 26, on a
-local copy of the public release, and a separate AI reviewer read the
-changed sentences.</p>
-<p>This revision was prepared with OpenAI Codex.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p><strong>Earlier checks.</strong> The figures illustrate the
+architecture and simulated review. AI reviewers ran the original example
+and checked the text separately. The authoring agent repeated it for the
+December 26 update. A local December 26 replay informed the December 29
+revision. Separate readers checked both revisions.</p>
+<span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2026-Dec-30</strong> · Added checks for the downloaded
+helper and explained when missing records should pause a
+comparison.</li>
+<li><strong>2026-Dec-29</strong> · Corrected the order of the reviews
+and explained how the score counts interruptions within the operator’s
+reach.</li>
+<li><strong>2026-Dec-26</strong> · Moved the exercise to v3.40.2 and
+added a check for an empty temporary folder path.</li>
+</ul></details>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

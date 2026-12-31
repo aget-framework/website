@@ -1,18 +1,28 @@
 # Gated Plans in AGET: checking a plan before it starts and before it closes
 
-By AGET Framework · December 26, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-26 · Updated 2026-Dec-30
 
-Before asking to close a project, compare each planned step with its test, result and recorded decision. AGET provides templates and scripts for work with AI coding agents. One script can flag a missing test section. The other can flag an open step. Both look for particular text. A passing result leaves you responsible for checking the actual work and the owner’s approval.
+An agent says the project is finished. The plan still shows one step waiting for a decision. Who gets to call the work complete?
+
+An AGET plan puts a test and a decision point beside each stage of work. In this exercise one check spots a missing test section. Another reports `BLOCK` for a sample plan with an open stage. Both scripts read the plan’s text. You still need to see the work, the test results and the owner’s decision.
+
+**What was tested.** Two AGET v3.40.2 core scripts check three sample plans. The v3.40.2 worker template supplies the scope and closure instructions.
 
 ## What you can do
 
-An AI coding agent can do a lot of work between two messages from you. Two questions then matter: what was it allowed to do, and where should it have stopped? AGET keeps the answers in project files:
+An agent can do a lot between two messages from you. Agree in advance where it should stop and who can authorize the next step. Record three things in the project:
 
 - **Scope.** State what the agent may decide alone and what needs approval.
 - **Gates.** Split larger work into gates. Each gate has an objective, deliverables, tests and a decision point, where a person is meant to say GO or NOGO.
-- **Checks.** Run a script on the plan before work starts, and another before the plan is marked complete.
+- **Checks.** Use the owner’s approved checks before starting work and again before marking the plan complete.
 
 The scope part is written guidance. The plan part has scripts behind it. The example runs the plan check and the closing check.
+
+## Switching AI tools
+
+Will the next assistant stop at the same gate? A written plan gives it the decision point. The two scripts below only report what they find in the plan. Neither can stop a tool from making a change.
+
+Before a desktop or headless run, confirm who can approve the next step and how the tool pauses for that approval. If you cannot verify the stop, leave the step pending. [Reading a project rule](../portability/index.md#what-three-tools-did-with-one-added-rule) is a separate test.
 
 ## How it works
 
@@ -178,7 +188,7 @@ Read all four output files before interpreting the result. The plan check shorte
 
 The two refusals are the point of the example. The plan check returned 1 because the publishing gate had no test. The closing check returned 2 because publishing was still pending. The same closing check returned 0 once both gates said `Complete`.
 
-For your own plan, compare the written gate labels, tests, deliverables and approvals with the example. Keep private project files out of the exercise. Ask the project owner for the approved local checking and closure procedure. When switching AI tools, the plan text travels. Check skill discovery, permissions and actual stops again in the intended mode before relying on them.
+For your own plan, compare the written gate labels, tests, deliverables and approvals with the example. Keep private project files out of the exercise. Ask the project owner for the approved local checking and closure procedure. When switching AI tools, the plan text travels. [Portability](../portability/index.md) shows how a file check passed while Codex CLI 0.180.0 listed none of the three skills checked. Check skill discovery, permissions and actual stops again in the intended mode before relying on them.
 
 ## What this shows and what it does not show
 
@@ -206,9 +216,15 @@ For your own plan, compare the written gate labels, tests, deliverables and appr
 
 AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
-The four checks returned 0, 1, 2 and 0 in order. The second identified the missing test in Gate 2. The third stopped closure while publishing was still pending. Both strict reports also warned that the plan was marked complete even though it was in progress. Read the specific diagnostic before deciding what needs to change.
+The four checks returned 0, 1, 2 and 0 in order. The second identified the missing test in Gate 2. The third reported `BLOCK` and returned 2 because publishing was still pending. That check did not lock the plan or change its status. Both strict reports also warned that the plan was marked complete even though it was in progress. Read the specific diagnostic before deciding what needs to change.
 
 ## Sources and further reading
+
+**Who can stop the next step?**
+
+[GitHub’s required reviewers](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#required-reviewers) can hold a deployment job that uses a protected environment until a reviewer approves it. Availability depends on the plan and repository. The AGET example reads a plan without controlling a deployment.
+
+**AGET sources for this example**
 
 - [Project plan specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_PROJECT_PLAN_SPEC.md). Its own enforcement table still lists the plan check as "Planned" for the format and gate rules, although the script is in the release.
 - [Plan check](https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_project_plan.py), [closing check](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/close_gate_check.py) and [gate log script](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/run_gate.py).
@@ -224,8 +240,11 @@ AGET Framework handles corrections through [AGET issues](https://github.com/aget
 
 ## Additional acknowledgements
 
-The earlier guide reports the following credits and checks, including those for its former instructions on checking a reader’s own plan.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
 
-Drafted with Claude Code for AGET Framework. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source. Before publication, the AI agent that prepared this guide ran the example as written in bash and zsh. An AI reviewer that did not write this page ran its commands on December 25, 2026, on macOS in bash and zsh, and got the printed output. Separate AI reviewers checked the text for accuracy, rights and readability. The update of December 29 adds a step to copy and the commands for your own plan, and makes several sentences plainer; for it, an AI agent ran the example again on December 26, on a local copy of the public release, and a separate AI reviewer read the changed sentences.
+**Earlier checks.** The example uses public Apache-2.0 source. The authoring agent ran it in Bash and zsh. A separate AI reviewer obtained the original output on macOS in both shells on December 25. Other reviewers checked accuracy, rights and readability. A local December 26 replay and a separate reading informed the December 29 version.
 
-This revision was prepared with OpenAI Codex.
+## Selected changes
+
+- **2026-Dec-30** · Added checks for the reasons behind both refusals and replaced the commands for private plans with advice to follow the owner’s procedure.
+- **2026-Dec-29** · Added a sample gate showing the headings and labels the scripts recognize.
