@@ -89,6 +89,8 @@ The lifecycle has four practical stages.
 
 This exercise runs the v3.40.2 worker scripts in a simulated project. It checks whether the open plan appears, the completed plan stays off the list and the text you supplied survives. Recovering a chat or asking an assistant to carry out the work are separate questions. [Resuming Work](../resume-work/index.md) describes an assistant trial.
 
+[Watch the v3.40.2 worker scripts save and reopen a note](https://www.youtube.com/watch?v=1LHiadiU1aw). Pause at 0:59. Do both file paths match?
+
 **Checked with public downloads.** Check both the close receipt and the saved note before relying on a handoff. [See the independent verification](#independent-verification).
 
 ### What the example changes

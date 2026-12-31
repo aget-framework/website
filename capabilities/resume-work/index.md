@@ -154,6 +154,8 @@ In an existing project the installer’s wake command skips handoffs. [Existing 
 
 AGET Framework completed four scripted pairs of Codex sessions on a fictional library project. The first attempt stopped because of a runner error. Its replacement and three other pairs completed. The table covers those four completed pairs.
 
+[Watch Codex resume the library project in AGET v3.41.1](https://www.youtube.com/watch?v=a0-Brfa84gU). Which of the two open tasks did it choose? How would you limit permission to drafting the letter?
+
 The record shows the first completed pair. “You” marks prompts from the test runner. No human participant performed this exercise. The prompts and the last answer of each turn appear as recorded. “[…]” marks a cut. Codex answers appear as rendered Markdown, with one project file link shown as text.
 
 <!-- record:start -->
