@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Resuming Work in AGET: leaving a note and asking the next session to take it up</title>
-<meta name="description" content="Leave a note when a session ends and ask a new session of your AI tool to take up the open step, with a record of such sessions with Codex and what can go wrong.">
+<meta name="description" content="See how four pairs of Codex CLI sessions handled a reminder letter. Check which note another tool can read before asking it to act.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/resume-work/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Resuming Work in AGET: leaving a note and asking the next session to take it up">
 <meta property="og:url" content="https://www.aget.dev/capabilities/resume-work/">
-<meta property="og:description" content="Leave a note when a session ends and ask a new session of your AI tool to take up the open step, with a record of such sessions with Codex and what can go wrong.">
+<meta property="og:description" content="See how four pairs of Codex CLI sessions handled a reminder letter. Check which note another tool can read before asking it to act.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Resuming Work in AGET: leaving a note and asking the next session to take it up",
-  "description": "Leave a note when a session ends and ask a new session of your AI tool to take up the open step, with a record of such sessions with Codex and what can go wrong.",
+  "description": "See how four pairs of Codex CLI sessions handled a reminder letter. Check which note another tool can read before asking it to act.",
   "url": "https://www.aget.dev/capabilities/resume-work/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/resume-work/",
   "datePublished": "2026-12-30",
@@ -42,47 +42,59 @@
 <link rel="stylesheet" href="../guide.css">
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
-<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#two-sessions-with-codex">Two sessions with Codex</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#two-sessions-with-codex">Two sessions with Codex</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="resuming-work-in-aget-leaving-a-note-and-asking-the-next-session-to-take-it-up">Resuming
 Work in AGET: leaving a note and asking the next session to take it
 up</h1>
-<p class="byline">By AGET Framework · December 30, 2026</p>
-<p>You can leave a note when work stops, start a new session of your AI
-coding tool, and ask it to take up the open step. AGET is a public set
-of templates and scripts for work with AI coding agents such as Claude
-Code or Codex CLI. This guide shows how a script reads that note, then
-gives a record of work across separate Codex sessions. The script
-example uses no AI. The session record includes an AI tool doing the
-work. Neither shows that your tool will name the step or act on it.
-Claude Code was not tried.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>Yesterday you asked an AI coding agent to add a late fee to a library
+program. You left the reminder letter for today. When you start a fresh
+session and say “wake up”, will the agent know what you left
+unfinished?</p>
+<p>In four completed pairs of Codex CLI sessions on a sample project,
+the second session named the unfinished step and carried it out when
+asked. The connection was a note in the project. You’ll see what the
+script found, what the assistant said and what it actually changed.</p>
+<p><strong>Which setup?</strong> The AGET v3.41.1 worker uses a
+<code>## Pending Work</code> heading. The installer’s wake command skips
+handoffs. The script exercise runs without AI. The separate session
+trial used Codex CLI 0.180.0 on macOS. It gives no guarantee for another
+session or tool. Claude Code was not tried.</p>
+<h2 id="switching-ai-tools">Switching AI tools</h2>
+<p>Would another assistant act on the same note? The four pairs used
+Codex CLI at both ends. Before a handoff, confirm <a
+href="https://www.aget.dev/capabilities/session-management/#applying-the-capability-in-your-own-work">which
+files the tool can read and what it may do</a>. If access or approval
+controls are unclear, stop. The <a
+href="#two-sessions-with-codex">recorded sessions</a> show what one
+setup did.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>The link between sessions is a file in your project. The first
-session writes what happened and what remains. The next session can read
-it. The conversation itself need not carry over.</p>
-<p>You can check two parts of that process:</p>
+<p>The first session leaves a file with what happened and what remains.
+The next session needs access to that file in the same project. The
+conversation itself need not carry over.</p>
+<p>Compare the shell exercise with the recorded sessions.</p>
 <ul>
 <li><strong>Check the script.</strong> Write a note by hand and run
 <code>wake_up.py</code>. With a heading containing “Pending Work”, its
 report lists the open step. With the heading “Next steps”, it does
 not.</li>
-<li><strong>Check your tool.</strong> End one session with a request for
-a note. Start a new session in the same project folder, say “wake up”,
-and ask it to do the open step. Read its answer and inspect what it
-does.</li>
+<li><strong>Check the recorded handoff.</strong> Compare the unfinished
+work at the <a href="#two-sessions-with-codex">first close</a> with the
+next session’s first answer. Which step did the assistant actually
+take?</li>
 </ul>
 <p>These are separate checks. A report that lists the step shows what
 the script was given. It does not establish that an AI tool read or
-followed it. The tool may miss the step.</p>
+followed it. Another tool may miss the step.</p>
 <p>The example starts with a project made from AGET’s worker template.
 It also shows why the heading matters: the report lists an open step
-only under a “Pending Work” heading. The wind-down instructions of
-v3.41.1 ask for that heading; in a project made from an older release,
-ask for it yourself.</p>
-<p>For the scripts run by hand, see <a
-href="https://www.aget.dev/capabilities/session-management/">Session
-Management</a>. Here the question is what happens when an AI coding tool
-stops and a new session starts.</p>
+only under a “Pending Work” heading. The v3.41.1 wind-down instructions
+ask for that heading. Check the instructions for your release.</p>
+<p><a href="https://www.aget.dev/capabilities/session-management/">Session Management</a> shows
+how to check which note the v3.40.2 worker scripts saved and read. Here
+the question is what happens when an AI coding tool stops and a new
+session starts.</p>
 <h2 id="how-it-works">How it works</h2>
 <p>The worker template supplies instructions for the agent and Python
 scripts that those instructions name. This guide uses release v3.41.1,
@@ -91,13 +103,13 @@ worker template commit <code>e299172d</code>.</p>
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/.claude/skills/aget-wake-up/SKILL.md">wake-up
 skill file</a> tells the agent to run <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/wake_up.py"><code>scripts/wake_up.py</code></a>.
-The script reads only the newest file in <code>sessions/</code> whose
-name starts with <code>session_</code>, in any letter case, and ends in
-<code>.md</code>. It lists the bullet lines, up to ten, under a heading
-of two number signs that contains “Pending Work”, capitalised so, such
-as <code>## Pending Work</code>; a heading with one or three is not
-seen, and of a numbered list only the first line is shown. It needs no
-AI to do this.</p>
+The script selects by modification time. It reads only the newest file
+in <code>sessions/</code> whose name starts with <code>session_</code>,
+in any letter case, and ends in <code>.md</code>. It lists the bullet
+lines, up to ten, under a heading of two number signs that contains
+“Pending Work”, capitalised so, such as <code>## Pending Work</code>; a
+heading with one or three is not seen, and of a numbered list only the
+first line is shown. It needs no AI to do this.</p>
 <p>The script also asks GitHub, through <code>gh</code>, for the newest
 AGET release. A file <code>.aget/config.json</code> with
 <code>{"wake_up": {"show_release_currency": false}}</code> switches that
@@ -110,8 +122,7 @@ It also asks the agent to write a note named
 <code>sessions/SESSION_&lt;date&gt;_&lt;title&gt;.md</code>, with
 sections such as Objectives, Outcomes and Blockers. It also asks for
 each open step as a bullet under a heading <code>## Pending Work</code>.
-At the end of your session, say:</p>
-<p>“wind down”</p>
+The recorded first sessions ended with the prompt “wind down”.</p>
 <p>The script can write a short note of its own, but only while a plan
 file in <code>planning/</code> is open (its status reads, for example,
 in progress or blocked). Its “Pending Work” section lists plan file
@@ -121,34 +132,42 @@ check which note supplies the report.</p>
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/AGENTS.md"><code>AGENTS.md</code></a>
 has a table naming the wake-up and wind-down skills. In the recordings,
 Codex opened those skill files and ran the scripts when told “wake up”
-or “wind down”. Codex does not load these files by itself as skills.
-Claude Code was not recorded or tried here. See <a
-href="https://www.aget.dev/capabilities/portability/">Portability</a>
-for which tools find which files.</p>
-<p>Wind down commits nothing unless files are staged. The instructions
-say to commit only staged files. A session note is also local: the
-template’s <a
+or “wind down”. In that setup Codex CLI did not load them automatically
+as skills. Check discovery separately in your tool and mode. Claude Code
+was not recorded or tried here. <a
+href="https://www.aget.dev/capabilities/portability/">Portability</a> compares file checks with
+the skills Codex CLI listed in v3.40.2 projects.</p>
+<p>The worker’s <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/AGENTS.md?plain=1#L273-L278">instructions</a>
+ask the assistant to commit only files you staged. The
+<code>wind_down.py</code> script reports Git state. The separate
+<code>session_protocol.py wind-down</code> command can commit staged
+files. Check what is staged and what your assistant actually did. A
+session note is also local: the template’s <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/.gitignore"><code>.gitignore</code></a>
-lists <code>sessions/</code>. The note does not reach another computer
-or a fresh clone. Deleting the folder, or cleaning ignored files with
-<code>git clean -X</code>, loses it.</p>
+lists <code>sessions/</code>. A fresh clone can lack that note. Deleting
+the folder or cleaning ignored files can lose the only copy.</p>
 <h2 id="try-it">Try it</h2>
 <p>Use a fresh disposable macOS environment with no personal files,
 credentials, custom hooks or shared Git settings. These commands
 download and run code from GitHub and make local commits. Stop if you
 cannot isolate the exercise or verify the source. Use a new environment
 for each attempt. Keep the sample separate from any real project.</p>
-<p>Save all the Bash blocks below in order as one new file named
-<code>example.sh</code>. Leave out the output and the separate advice
-for your own project. Run <code>bash example.sh</code> or
-<code>zsh -f example.sh</code> from the disposable folder. Do not paste
-individual commands into a working shell. Stop on any unexpected result.
-Inspect the sample before discarding the disposable environment.</p>
+<p>Save both Bash blocks in order as a new <code>example.sh</code> in
+the disposable folder. Leave out the output. Run the whole file with
+<code>bash example.sh</code> or follow the zsh directions below. Stop on
+any unexpected result. Inspect the sample before discarding the
+environment. Start fresh after a failure.</p>
+<p><strong>For zsh</strong>, first verify that <code>TMPDIR</code> is an
+absolute path to a writable, private temporary directory inside this
+disposable environment. If it is unset, shared or uncertain, stop. The
+shell can otherwise try to create a temporary file outside the
+environment even when <code>TMPDIR</code> is set. Start the script with
+<code>TMPPREFIX="${TMPDIR%/}/zsh" zsh -f example.sh</code>.</p>
 <p>You need a terminal with bash or zsh, Git, Python 3.9 or later,
 internet access for the download and a few MB of disk;
 <code>git --version</code> and <code>python3 --version</code> show what
-you have. For the session exercise you also need an AI coding tool of
-your own.</p>
+you have.</p>
 <p>The first draft’s blocks were run on macOS in bash and zsh, with
 Python 3.14.8 and 3.9.6. Linux and Windows were not tried.</p>
 <p>The first block clones the worker template into a new temporary
@@ -236,53 +255,36 @@ PASS: the step is listed only under a Pending Work heading</code></pre>
 They are harmless here. The remote listing prints nothing because the
 first block removed <code>origin</code>.</p>
 <p>The result shows that the heading controls whether the script lists
-the step. It does not show an agent writing a note or doing the task.
-The next exercise lets you check those parts with your own tool.</p>
-<h3 id="optional-ai-exercise-in-the-sample">Optional AI exercise in the
-sample</h3>
-<p>Use the temporary <code>library-aget</code> folder inside the printed
-sample directory. Keep the example separate from real work. The shell
-test is complete. This separate exercise may require a tool account. Use
-only an approved AI tool with synthetic data and no project credentials.
-Check what it can read, send or change. Do not give it publishing
-access. Keep the remote disconnected. Stop if the tool cannot be limited
-to the sample. Opening the folder may load its instructions and skills.
-The release lookup may contact GitHub once the temporary setting is
-removed.</p>
-<p>At the start of a session, type:</p>
-<pre class="text"><code>wake up</code></pre>
-<p>Give the tool a harmless sample task, such as drafting a reminder to
-a fictional reader without sending it. Before ending, make clear which
-step remains open. Then type:</p>
-<pre class="text"><code>wind down</code></pre>
-<p>Read the note it writes. Run <code>python3 scripts/wake_up.py</code>
-from the project folder before you end the session. Check whether the
-report lists your open step. This checks the note that the next wake-up
-will receive, including whether a newer note has taken its place.</p>
-<p>End that tool session and start a new one in the same project folder.
-Say “wake up”. Check that the named step is correct and within your
-permission before saying “Do the open step.” Check whether its answer
-names the intended step and whether its work follows it. The tool’s
-answer is something to observe, not something this guide promises.</p>
-<p>In a project that you already have, the "wake up" that AGET's
-installer adds reads no note. For this pick-up such a project needs the
-script <code>scripts/wake_up.py</code>, a folder named
-<code>.aget/</code> and instructions that tell your tool to run the
-script and to write such a note; <a
-href="https://www.aget.dev/capabilities/existing-project/">Adding AGET
-to a project you have</a> shows that. For work involving more than one
-agent, see <a
-href="https://www.aget.dev/capabilities/several-agents/">Several
-agents</a>; the record below concerns new sessions using files in the
-same project.</p>
+the step. It does not show an agent writing a note or doing the
+task.</p>
+<h3 id="optional-ai-exercise-in-the-sample">Comparing the
+report and the recorded handoff</h3>
+<p>Compare the two note bodies in the second block with the output
+above. Both contain “Write the reminder letter.” Only
+<code>sessions/session_two.md</code> supplies that line in the report.
+The script removes both notes. The sessions below used a separate
+project.</p>
+<p>In the first pair, the next session mentions both the letter and a
+review of the fee changes. It drafts the letter. The prompt “Do the open
+step” leaves that choice unclear. A task list carries no permission to
+act. If several steps are open, name the one you authorize and check the
+resulting change. Stop if the tool cannot wait for approval.</p>
+<p>In an existing project the installer’s wake command skips handoffs.
+<a href="https://www.aget.dev/capabilities/existing-project/">Existing Projects</a> explains
+how to check the project root, local programs and permissions before
+adding the separate reader. For work in different copies of a project,
+see <a href="https://www.aget.dev/capabilities/several-agents/">Several Agents</a>. The
+sessions below used files in the same project.</p>
 <h2 id="two-sessions-with-codex">Two sessions with Codex</h2>
-<p>AGET Framework ran four scripted pairs of Codex sessions on a
-fictional library project. “You” below marks prompts supplied by the
-test runner. No human participant performed the exercise. The prompts
-and the last answer of each turn are shown as recorded. “[…]” marks a
-cut. Codex answers in Markdown, shown here as it renders, except that a
-link to a file in the project is shown as text. The record shows the
-first of four pairs.</p>
+<p>AGET Framework completed four scripted pairs of Codex sessions on a
+fictional library project. The first attempt stopped because of a runner
+error. Its replacement and three other pairs completed. The table covers
+those four completed pairs.</p>
+<p>The record shows the first completed pair. “You” marks prompts from
+the test runner. No human participant performed this exercise. The
+prompts and the last answer of each turn appear as recorded. “[…]” marks
+a cut. Codex answers appear as rendered Markdown, with one project file
+link shown as text.</p>
 <!-- record:start -->
 
 <h3 id="pair-1-session-one-ended-with-wind-down">Pair 1: session one
@@ -447,21 +449,19 @@ and verified it against all three outstanding loans.</p>
 </tr>
 </tbody>
 </table></div>
-<p>All four pairs used codex-cli 0.180.0, model gpt-6.3-astra, with
-reasoning effort high. They ran on macOS on December 29, 2026, in a
-closed box without network access. Wake-up could not ask GitHub for the
-newest release.</p>
+<p>All four completed pairs used Codex CLI 0.180.0, model
+<code>gpt-6.3-astra</code> and high reasoning effort on macOS on
+December 29, 2026. The command sandbox blocked network access. Wake-up
+could not ask GitHub for the newest release.</p>
 <p>The project was a made-up small library project built from the worker
 template, with a file of loans and a script. Session one added a late
 fee. It was told two board rules: a cap and no fee for children’s cards.
 It was also told that the reminder letter was the next step. Session two
 started new, with only the files, and received “wake up”, then “Do the
 open step.”</p>
-<p>All four pairs ended the first session with just “wind down”. The
-table includes all four, also the three not shown in the record. A
-script checked the displayed record against the raw session files from
-December 29: every line shown stands in those files, except where a cut
-is marked.</p>
+<p>In all four completed pairs the last prompt of the first session was
+“wind down”. A script checked the displayed record against the December
+29 session files. Cuts are marked in the text.</p>
 <p>In all four pairs the note also listed, beside the letter, that the
 fee changes were not committed yet.</p>
 <h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
@@ -474,19 +474,23 @@ judge whether the step is right or complete.</p>
 four pairs, the second session named and did the open step. Nothing was
 committed in those pairs. These observations do not establish what
 another session, project or tool will do.</p>
-<p>The wind-down instructions ask for the heading; that does not make a
-tool follow them. A later session can also write over an earlier note of
-the same day or take its “Pending Work” section out, and a finished step
-can stay listed until you wind down again; the <a
+<p>Check the actual note and report before relying on them. As the <a
 href="https://github.com/aget-framework/aget/blob/v3.41.1/release-notes/v3.41.1.md">release
-notes</a> name these faults. Checking the report gives you evidence
-about the note on disk at that point.</p>
-<p>This guide does not show Claude Code following these instructions;
-Claude Code was not tried. It also does not show a note reaching another
-computer, surviving deletion or being included in Git. The local file is
-the link used here. If it is lost, this example provides no other
-copy.</p>
+notes</a> explain, a tool can overwrite an earlier note on the same day,
+omit “Pending Work” or leave a completed step on the list. Ask for a
+fresh filename at every stop, keep earlier notes and carry forward all
+unfinished work.</p>
+<p>The trial left Claude Code, transfer to another computer and recovery
+after deletion untested. The local note is the only handoff copy in this
+exercise.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>Is this a fresh session or a reopened chat?</strong></p>
+<p><a href="https://developers.openai.com/codex/cli/features/">OpenAI’s
+Codex CLI guide</a> describes how resume reopens a saved chat. The four
+completed pairs above started fresh sessions in the same project. The
+distinction matters when deciding which record supplied the next
+step.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/wake_up.py">Wake-up
@@ -504,9 +508,8 @@ instructions</a> and <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/.gitignore">Git
 ignore rules</a>, from the worker template at commit
 <code>e299172d</code>.</li>
-<li><a
-href="https://www.aget.dev/capabilities/session-management/">Session
-Management</a>: the session scripts run by hand.</li>
+<li><a href="https://www.aget.dev/capabilities/session-management/">Session Management</a>: the
+session scripts run by hand.</li>
 </ul>
 <h2 id="feedback-and-corrections">Feedback and corrections</h2>
 <p>For a new security problem or a risk of losing, overwriting or
@@ -520,17 +523,22 @@ Include the page URL, release, relevant tool versions and the difference
 you observed with the sample. Omit names, local paths, logs and private
 material.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>Drafted with AI for AGET Framework and revised with OpenAI Codex.
-AGET Framework owns this guide and its corrections; the example uses
-publicly released Apache-2.0 source. An AI agent ran a draft of the
-example in bash and zsh, with a local copy of the public release in
-place of the download. AGET Framework also ran the four scripted pairs
-of Codex sessions. A script checked the displayed record against their
-raw session files.</p>
-<p>AGET Framework arranged this internal check on December 30, 2026. A
-separate AI operator ran the printed example with fresh public downloads
-in Bash and zsh, each with Python 3.14.8 and 3.9.6 on one Mac. The
-operator used the system temporary-directory tool through a helper that
-put the sample in an isolated folder. These runs cover the disposable
-script only.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p>The example uses publicly released Apache-2.0 source. An AI agent ran
+a draft of the example in bash and zsh, with a local copy of the public
+release in place of the download. AGET Framework also ran the four
+scripted pairs of Codex sessions. A script checked the displayed record
+against their raw session files.</p>
+<p>For the December 30 edition, AGET Framework arranged a separate
+internal check. An AI operator ran the disposable example with fresh
+public downloads in Bash and zsh, each with Python 3.14.8 and 3.9.6 on
+one Mac. A helper put the sample in an isolated folder.</p>
+<p>In a separate December 30 check on the same Mac with Python 3.14.8,
+Bash succeeded. The earlier zsh command stopped when the shell could not
+create a temporary file for the first multiline input. The same script
+succeeded with the private <code>TMPPREFIX</code> command above. This
+check covered the shell example only. The four Codex session pairs are
+earlier observations.</p>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

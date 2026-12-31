@@ -1,12 +1,18 @@
 # Vocabulary in AGET: finding the agreed term and catching a link to one that does not exist
 
-By AGET Framework · December 29, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-29 · Updated 2026-Dec-30
 
-Does “vocabulary steward” already have a definition? AGET, a set of templates and scripts for AI coding agents, includes a list of 36 core terms at release v3.40.2. One script suggests matching names. Another flags recognized identifiers missing from that list. A successful check can overlook malformed identifiers and cannot decide whether the meaning fits your sentence. Read the definition first. A local term can be found by a separate file search without joining the core list.
+A report says it found a reference in every file it checked. One of those references points to a term that doesn’t exist. Both statements can be true.
+
+AGET can suggest a name for an idea and check whether a recognized identifier appears in its core vocabulary. In this exercise, a missing letter breaks a link. You’ll see why the coverage number stays at 1/1 and where the checker reports the error. You still need to read the definition to decide whether the term fits.
+
+**Which vocabulary?** The AGET v3.40.2 core scripts use a list of 36 terms. They can overlook malformed identifiers. A separate text search in a fresh worker copy finds a local term without adding it to the core list.
+
+**Changing AI tools?** Start with a public example. Check which files and connections the tool may use, what requires approval and which list it can read. Keep sensitive text in its approved location. Ask which entry supports the answer. A project term can exist locally while the core checker reports an unknown identifier. Compare the actual definition before adopting the suggestion.
 
 ## What you can do
 
-Two people, or two AI agents, can use different words for the same thing, or one word for different things. A list of agreed terms helps. Each entry has one preferred name and a definition, and often other names that people use for the same thing. With it you can:
+Suppose two teammates use different names for the same responsibility. Does “vocabulary steward” already have a definition? An entry gives you a preferred name, its definition and often other names for the same idea. You can:
 
 - **Look up a text.** A script suggests matching names and shows the line where it found each one.
 - **Read the meaning.** The list is an ordinary text file.
@@ -143,7 +149,7 @@ PASS: terms found, wrong link reported, own term kept and found.
 
 - `L   1` is line 1 of the note. "Vocabulary steward" is another name for the term Vocabulary Governance Body: in short, whoever answers for a term list. An "ontology" is such a list.
 - Line 3 is a control. "Glossary warden" is not in the list, so the script suggests nothing for it.
-- `1/1` means that the script saw a link in `GOOD.md`. A "phantom ref" is a link to a term that is not in the list. `BAD.md` has one, because its identifier lacks the letter o.
+- `1/1` means that the script saw a link in the one file it checked. The visible `1/1` is for `GOOD.md`. Open `bad.txt` in the printed temporary folder to see the second `1/1`. Even the misspelled link counts toward coverage. Only the last two lines of each report appear above. Read the unresolved names and compare the full identifier with the definition. A "phantom ref" is a link to a term that is not in the list. `BAD.md` has one, because its identifier lacks the letter o.
 - The line that begins with `- ontology/` names the file that holds your new term, found by its other name. Open that file to read the definition.
 
 Git may also print a tag warning and a note about a "detached HEAD" while cloning. They are harmless here. The commands save the full reports in the temporary folder.
@@ -158,7 +164,7 @@ Start by comparing your sentence with the definition in the core term file. Read
 
 The worker’s sample uses `prefLabel`, `altLabel` and `definition` to store a preferred name, another name and an explanation. The [vocabulary specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_VOCABULARY_SPEC.md) requires a preferred name and definition for each term (CAP-VOC-001). The example illustrates a file search, without validating that schema. The code `C9001` and the sample URI are fictional. Ask your project’s vocabulary maintainer which identifiers it owns before proposing a real term.
 
-The [worker quick start](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start) describes the template. The [memory guide](https://www.aget.dev/capabilities/memory/) explains why a file may be outside the five displayed matches. Here, the search can return Markdown and `.yaml` files in `ontology/`. A `.yml` file can influence word frequency without appearing in those results.
+The [worker quick start](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start) describes the template. The [memory guide](../memory/index.md) explains why a file may be outside the five displayed matches. Here, the search can return Markdown and `.yaml` files in `ontology/`. A `.yml` file can influence word frequency without appearing in those results.
 
 ## What this shows and what it does not show
 
@@ -187,7 +193,13 @@ The tool suggested two core concepts, C656 and C1066. The valid example passed. 
 
 ## Sources and further reading
 
-- [Published AGET vocabulary](https://w3id.org/aget/vocab): the public terms, each with its own address. It can change between releases. It is written in [SKOS](https://www.w3.org/TR/skos-reference/), a W3C standard for lists of this kind. One of its terms, [ontology CI gate](https://w3id.org/aget/vocab#Ontology_CI_Gate), is about running such checks on every change.
+**Are these two names for the same idea?**
+
+The [W3C guide to lexical labels](https://www.w3.org/TR/skos-reference/#labels) distinguishes preferred and alternative names. Check the concept’s identifier as well as its label. A counted mention can still point to the wrong place.
+
+**AGET sources for this example**
+
+- [Published AGET vocabulary](https://w3id.org/aget/vocab): the public terms, each with its own address. It can change between releases. It uses the W3C standard SKOS. One of its terms, [ontology CI gate](https://w3id.org/aget/vocab#Ontology_CI_Gate), is about running such checks on every change.
 - [AGET Vocabulary Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_VOCABULARY_SPEC.md): the rules for entries, and many terms of its own.
 - [AGET Friction Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md): a released text that uses such links.
 - [AGET core at v3.40.2](https://github.com/aget-framework/aget/tree/v3.40.2), commit `9f9400043656bdb69db707cba0bd1afbf0fb366a`, and [worker template at v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2), commit `1394d88672d714a200d458c70957bc4407efaa7a`.
@@ -201,4 +213,10 @@ For a reproducible error, [open an issue](https://github.com/aget-framework/aget
 
 ## Additional acknowledgements
 
-The original guide was drafted with Claude Code for AGET Framework. This revision used OpenAI Codex. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source. Before the original publication, the AI agent that prepared this guide ran the earlier example in bash and zsh, with a local copy of the public release in place of the download. Separate AI reviewers checked the text for accuracy and readability.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
+
+The example uses publicly released Apache-2.0 source. Before the original publication, the AI agent that prepared this guide ran the earlier example in bash and zsh, with a local copy of the public release in place of the download. Separate AI reviewers checked the text for accuracy and readability.
+
+## Selected changes
+
+- **2026-Dec-30** · Added checks for the two suggested identifiers, the exact misspelling and the local filename. Clarified which malformed references can pass unnoticed.

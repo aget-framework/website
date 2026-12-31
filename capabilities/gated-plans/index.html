@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Gated Plans in AGET: checking a plan before it starts and before it closes</title>
-<meta name="description" content="Compare a missing test section and a pending gate in three sample plans. A passing check still needs the owner’s decision.">
+<meta name="description" content="Find a missing test section or an open stage. When changing tools, check who can authorize the next step and whether the tool will pause.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/gated-plans/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Gated Plans in AGET: checking a plan before it starts and before it closes">
 <meta property="og:url" content="https://www.aget.dev/capabilities/gated-plans/">
-<meta property="og:description" content="Compare a missing test section and a pending gate in three sample plans. A passing check still needs the owner’s decision.">
+<meta property="og:description" content="Find a missing test section or an open stage. When changing tools, check who can authorize the next step and whether the tool will pause.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Gated Plans in AGET: checking a plan before it starts and before it closes",
-  "description": "Compare a missing test section and a pending gate in three sample plans. A passing check still needs the owner’s decision.",
+  "description": "Find a missing test section or an open stage. When changing tools, check who can authorize the next step and whether the tool will pause.",
   "url": "https://www.aget.dev/capabilities/gated-plans/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/gated-plans/",
   "datePublished": "2026-12-26",
@@ -53,33 +53,46 @@
 <link rel="stylesheet" href="../guide.css">
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
-<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="gated-plans-in-aget-checking-a-plan-before-it-starts-and-before-it-closes">Gated
 Plans in AGET: checking a plan before it starts and before it
 closes</h1>
-<p class="byline">By AGET Framework · December 26, 2026 · updated December 30, 2026</p>
-<p>Before asking to close a project, compare each planned step with its
-test, result and recorded decision. AGET provides templates and scripts
-for work with AI coding agents. One script can flag a missing test
-section. The other can flag an open step. Both look for particular text.
-A passing result leaves you responsible for checking the actual work and
-the owner’s approval.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-26">2026-Dec-26</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>An agent says the project is finished. The plan still shows one step
+waiting for a decision. Who gets to call the work complete?</p>
+<p>An AGET plan puts a test and a decision point beside each stage of
+work. In this exercise one check spots a missing test section. Another
+reports <code>BLOCK</code> for a sample plan with an open stage. Both
+scripts read the plan’s text. You still need to see the work, the test
+results and the owner’s decision.</p>
+<p><strong>What was tested.</strong> Two AGET v3.40.2 core scripts check
+three sample plans. The v3.40.2 worker template supplies the scope and
+closure instructions.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>An AI coding agent can do a lot of work between two messages from
-you. Two questions then matter: what was it allowed to do, and where
-should it have stopped? AGET keeps the answers in project files:</p>
+<p>An agent can do a lot between two messages from you. Agree in advance
+where it should stop and who can authorize the next step. Record three
+things in the project:</p>
 <ul>
 <li><strong>Scope.</strong> State what the agent may decide alone and
 what needs approval.</li>
 <li><strong>Gates.</strong> Split larger work into gates. Each gate has
 an objective, deliverables, tests and a decision point, where a person
 is meant to say GO or NOGO.</li>
-<li><strong>Checks.</strong> Run a script on the plan before work
-starts, and another before the plan is marked complete.</li>
+<li><strong>Checks.</strong> Use the owner’s approved checks before
+starting work and again before marking the plan complete.</li>
 </ul>
 <p>The scope part is written guidance. The plan part has scripts behind
 it. The example runs the plan check and the closing check.</p>
+<h2 id="switching-ai-tools">Switching AI tools</h2>
+<p>Will the next assistant stop at the same gate? A written plan gives
+it the decision point. The two scripts below only report what they find
+in the plan. Neither can stop a tool from making a change.</p>
+<p>Before a desktop or headless run, confirm who can approve the next
+step and how the tool pauses for that approval. If you cannot verify the
+stop, leave the step pending. <a
+href="https://www.aget.dev/capabilities/portability/#what-three-tools-did-with-one-added-rule">Reading
+a project rule</a> is a separate test.</p>
 <h2 id="how-it-works">How it works</h2>
 <p><strong>Scope files.</strong> The worker template, a starter project
 that you copy, has a <a
@@ -312,8 +325,10 @@ returned 0 once both gates said <code>Complete</code>.</p>
 deliverables and approvals with the example. Keep private project files
 out of the exercise. Ask the project owner for the approved local
 checking and closure procedure. When switching AI tools, the plan text
-travels. Check skill discovery, permissions and actual stops again in
-the intended mode before relying on them.</p>
+travels. <a href="https://www.aget.dev/capabilities/portability/">Portability</a> shows how a
+file check passed while Codex CLI 0.180.0 listed none of the three
+skills checked. Check skill discovery, permissions and actual stops
+again in the intended mode before relying on them.</p>
 <h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</h2>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -396,11 +411,21 @@ The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer.</p>
 <p>The four checks returned 0, 1, 2 and 0 in order. The second
-identified the missing test in Gate 2. The third stopped closure while
-publishing was still pending. Both strict reports also warned that the
-plan was marked complete even though it was in progress. Read the
-specific diagnostic before deciding what needs to change.</p>
+identified the missing test in Gate 2. The third reported
+<code>BLOCK</code> and returned 2 because publishing was still pending.
+That check did not lock the plan or change its status. Both strict
+reports also warned that the plan was marked complete even though it was
+in progress. Read the specific diagnostic before deciding what needs to
+change.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>Who can stop the next step?</strong></p>
+<p><a
+href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#required-reviewers">GitHub’s
+required reviewers</a> can hold a deployment job that uses a protected
+environment until a reviewer approves it. Availability depends on the
+plan and repository. The AGET example reads a plan without controlling a
+deployment.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_PROJECT_PLAN_SPEC.md">Project
@@ -440,18 +465,20 @@ Issues are public. Share only approved synthetic results, the guide URL,
 tag and Python version. Keep plans, logs and private paths out of the
 report. If permission is unclear, do not post.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>The earlier guide reports the following credits and checks, including
-those for its former instructions on checking a reader’s own plan.</p>
-<p>Drafted with Claude Code for AGET Framework. AGET Framework owns this
-guide and its corrections; the example uses publicly released Apache-2.0
-source. Before publication, the AI agent that prepared this guide ran
-the example as written in bash and zsh. An AI reviewer that did not
-write this page ran its commands on December 25, 2026, on macOS in bash
-and zsh, and got the printed output. Separate AI reviewers checked the
-text for accuracy, rights and readability. The update of December 29
-adds a step to copy and the commands for your own plan, and makes
-several sentences plainer; for it, an AI agent ran the example again on
-December 26, on a local copy of the public release, and a separate AI
-reviewer read the changed sentences.</p>
-<p>This revision was prepared with OpenAI Codex.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p><strong>Earlier checks.</strong> The example uses public Apache-2.0
+source. The authoring agent ran it in Bash and zsh. A separate AI
+reviewer obtained the original output on macOS in both shells on
+December 25. Other reviewers checked accuracy, rights and readability. A
+local December 26 replay and a separate reading informed the December 29
+version.</p>
+<span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2026-Dec-30</strong> · Added checks for the reasons behind
+both refusals and replaced the commands for private plans with advice to
+follow the owner’s procedure.</li>
+<li><strong>2026-Dec-29</strong> · Added a sample gate showing the
+headings and labels the scripts recognize.</li>
+</ul></details>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

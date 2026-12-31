@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Memory in AGET: finding a decision after its conversation has ended</title>
-<meta name="description" content="Find a dated decision by a word in the note and check what a search can miss.">
+<meta name="description" content="Find the dated billing decision among a proposal and meeting notes. Check whether the new working copy even contains the file you need.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/memory/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Memory in AGET: finding a decision after its conversation has ended">
 <meta property="og:url" content="https://www.aget.dev/capabilities/memory/">
-<meta property="og:description" content="Find a dated decision by a word in the note and check what a search can miss.">
+<meta property="og:description" content="Find the dated billing decision among a proposal and meeting notes. Check whether the new working copy even contains the file you need.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Memory in AGET: finding a decision after its conversation has ended",
-  "description": "Find a dated decision by a word in the note and check what a search can miss.",
+  "description": "Find the dated billing decision among a proposal and meeting notes. Check whether the new working copy even contains the file you need.",
   "url": "https://www.aget.dev/capabilities/memory/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/memory/",
   "datePublished": "2026-12-29",
@@ -54,27 +54,37 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="memory-in-aget-finding-a-decision-after-its-conversation-has-ended">Memory
 in AGET: finding a decision after its conversation has ended</h1>
-<p class="byline">By AGET Framework · December 29, 2026 · updated December 30, 2026</p>
-<p>What time do orders roll into next month’s bill? If the conversation
-is gone, a dated decision in your project can still answer that
-question. AGET provides templates and scripts for work with AI coding
-agents. Its topic search can find a note by a word in its name or text.
-The report describes where it looks, but it cannot prove that it read
-every file or that the decision is current. You can follow this example
-without an AI agent.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-29">2026-Dec-29</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>An order arrived at 17:05 on the last working day of the month. Which
+bill should it go on? A proposal, a meeting note and a dated decision
+all mention the cutoff.</p>
+<p>In this fictional billing example, only the decision settles the
+question. AGET’s topic search can help you find the file after the
+conversation is gone. You’ll see why the meeting appears only when you
+ask for session notes and how to tell where the search actually
+looked.</p>
+<p><strong>What was tested.</strong> The AGET v3.40.2 worker searches
+sample notes in a fresh copy. No AI agent is involved. The report cannot
+establish that every file was read or that a decision is current.</p>
+<p><strong>Changing AI tools?</strong> First check that the new tool is
+allowed to read the decision file and can see the same project folder.
+Session notes are normally absent from a fresh Git clone. Asking for a
+wider search cannot find a file that is missing from the copy.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>Start with the decision itself. Read the date, rule and reason in the
-example below. A plan to change the cutoff and a meeting about it use
-the same words. Only the decision tells you which rule was agreed.</p>
+<p>Words in a filename or a note can bring it into the results. Open the
+decision to check its date, rule and reason. Check for a later decision
+before applying a rule to real work.</p>
 <ul>
 <li><strong>Save a decision.</strong> A Markdown note in
 <code>knowledge/</code> can hold the date, rule and reason. The exercise
 uses a fictional billing example.</li>
-<li><strong>Find it by topic.</strong> The report shows up to five
-matches in each displayed category. Open the named file to confirm its
+<li><strong>Find it by topic.</strong> The text report shows up to five
+matches per category. Files in <code>knowledge/</code> and
+<code>ontology/</code> share those five places, so a matching decision
+can fall below the visible list. Open the named file to confirm its
 content.</li>
 <li><strong>Judge an empty result.</strong> A listed folder may be
 missing or unreadable. A folder such as <code>decisions/</code> may be
@@ -136,12 +146,12 @@ guide</a> asks whether it would still be useful in another company or
 field. The template puts reusable lessons in
 <code>.aget/evolution/</code> and project specifics in
 <code>knowledge/</code>.</p>
-<p>Two other guides are close to this one. <a
-href="https://www.aget.dev/capabilities/session-management/">Session
-Management</a> is about taking up unfinished work where it stopped. <a
-href="https://www.aget.dev/capabilities/learning/">Learning</a> is about
-recording a lesson that others can use. This guide is about finding what
-was decided.</p>
+<p><a href="https://www.aget.dev/capabilities/session-management/">Session Management</a> is
+about taking up unfinished work where it stopped. <a
+href="https://www.aget.dev/capabilities/learning/">Learning</a> is about recording a lesson
+that others can use. If two notes use the same word differently, <a
+href="https://www.aget.dev/capabilities/vocabulary/">Vocabulary</a> shows how to look up the
+agreed meaning.</p>
 <h2 id="how-it-works">How it works</h2>
 <p><strong>The search.</strong> <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py"><code>scripts/study_topic.py</code></a>
@@ -315,7 +325,9 @@ later correction. Leave out private details. This example covers the
 isolated worker only. It does not install code or authorize a commit in
 an existing project.</p>
 <p>Before anyone shares a note, check which files are staged and which
-commits could be sent. The <a
+commits could be sent. In the v3.40.2 worker’s
+<code>session_protocol.py</code>, wind-down and sign-off can commit
+staged files. Sign-off can also push commits to the remote. The <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md">release
 notes</a> describe changes to wind-down and sign-off, including older
 installations that could commit unintended files.</p>
@@ -454,6 +466,13 @@ then those two plus the meeting. The saved decision puts orders received
 after 17:00 on the last working day into the next billing month. The
 meeting required an explicit request to include sessions.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>What if a later decision replaces this one?</strong></p>
+<p><a
+href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Michael
+Nygard’s decision records</a> keep the earlier decision and mark it as
+superseded. When search finds two answers, trace which one replaced the
+other.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py">Topic
@@ -485,11 +504,17 @@ Python version, failing step and a short result from the synthetic
 example. Omit local paths, private text, credentials and raw logs. If in
 doubt, keep the report private.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>The original guide was drafted with Claude Code for AGET Framework.
-This revision used OpenAI Codex. AGET Framework owns this guide and its
-corrections; the example uses publicly released Apache-2.0 source.
-Before the original publication, the AI agent that prepared this guide
-ran the earlier example in bash and zsh, with a local copy of the public
-release in place of the download. Separate AI reviewers compared the
-statements with the released files and read the page as newcomers.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p>The example uses publicly released Apache-2.0 source. Before the
+original publication, the AI agent that prepared this guide ran the
+earlier example in bash and zsh, with a local copy of the public release
+in place of the download. Separate AI reviewers compared the statements
+with the released files and read the page as newcomers.</p>
+<span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2026-Dec-30</strong> · The example now checks file names as
+well as counts. In a real project, open an approved decision directly or
+ask the maintainer where it is.</li>
+</ul></details>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

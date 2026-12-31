@@ -1,12 +1,22 @@
 # Fleet Upgrade Verification in AGET: how to tell whether an upgrade worked
 
-By AGET Framework · December 22, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-22 · Updated 2026-Dec-30
 
-“I installed an agent upgrade. Which checks tell me it worked?” For operators of persistent AI coding agents, the first question is whose copy passed. Start by comparing the receiver’s own revision and test results with the release declaration. Hold the rollout if the receiver’s evidence is missing.
+Two tests failed before the update. All six passed afterward. How many members of the fleet did that verify? **None.** The tests ran on a disposable copy.
 
-In AGET Framework’s demonstration on a disposable worker template, two of six tests failed before two updated files were applied. All six passed afterward. The failures flagged file-fingerprint calls missing an explicit non-security mark. The sample fleet-scope fingerprint check and the sync-checker divergence-report check passed before and after the update. The release’s deployment specification says no real member was upgraded with this kit before release.
+For each agent receiving an upgrade, look for two records. AGET’s release declaration lists the changes and the checks they require. The receiving agent’s own record should identify its revision and show how those checks turned out on its copy. If evidence is missing or a required check fails, pause expansion.
+
+**What was tested.** The example applies two AGET v3.40.2 changes to a disposable v3.39.1 worker. No fleet migration took place.
+
+## Switching AI tools
+
+Can you run the same upgrade with a different assistant? The example below runs local tests in a shell. The kit’s authors rehearsed the [batch procedure](https://github.com/aget-framework/aget/blob/v3.40.2/sops/SOP_fleet_migration.md?plain=1#L555-L558) only with Claude Code for both the supervisor and the receiving agent. The released tools include later fixes. Its authorization check, launcher and receiver watcher depend on Claude Code transcripts and settings.
+
+If the supervisor or the receiving agent changes tools, pause the rollout. Verify how that setup records approval, starts the receiver and reports its result. Passing the shell tests cannot answer those questions.
 
 ## What you can do with fleet upgrade verification
+
+In the example, two failures exposed file-fingerprint calls missing an explicit non-security mark. The sample fleet-scope fingerprint and sync-checker divergence report passed both times. Their passing results alone would have missed the difference. The release’s deployment specification reports no real fleet member upgraded with this kit before release.
 
 A persistent agent has more state than its framework version number. Its configuration, local instructions, knowledge, sessions and working artifacts can differ from those of other agents. During an upgrade, an operator may need to preserve those differences while replacing framework-managed artifacts and checking the resulting behavior. If several agents have been initialized at different times, the same release may meet different starting conditions.
 
@@ -133,7 +143,7 @@ The failures are evidence produced by the actual released tests on the old templ
 
 The helper copies only `scripts/fleet_scope.py` and `scripts/sync_checker.py` from the v3.40.2 worker. It checks each source file’s SHA-256 digest against the declaration before copying it and verifies the received bytes afterward.
 
-The helper runs the same two test files again. In the recorded run all six tests passed. Compare the case names in `before.xml` and `after.xml` with the test files. The helper checks counts and the expected failures but does not compare every passing case name.
+The helper runs the same two test files again. Compare the class and case names in `before.xml` and `after.xml` with the two test files. All six matched in the recorded comparison and all six passed after the substitutions. The helper checks counts and expected failures. You still need to check every passing case name. See [Tests That Name Requirements](../tests-name-requirements/index.md) to identify which fingerprint test catches a one-line change.
 
 Finally the declaration reader rejected malformed YAML with exit status 2. That checks the reader’s handling of bad input. Receiver rejection still needs its own test.
 
@@ -161,7 +171,7 @@ The December 26, 2026 run completed successfully. The excerpt above shows the he
 | Invalid declaration | A malformed declaration was rejected with status 2. |
 | Scan information | The old worker's CI scan declaration was identified. |
 
-The execution illustrates a bounded release-declared change path in our own run on a disposable copy of the worker template. The complete migration procedure has additional mandatory rows and receiver obligations. The full receiver test suite, actual security scanner outcome, local instruction reconciliation, a live authorized launch packet and receiver-authored acknowledgment remain separate evidence requirements. Therefore the measured result concerns these two implementation changes and their six verification cases. It supplies no live fleet acceptance or adoption statistic, and it does not show that release v3.40.2 has been used successfully on a live agent or fleet. The release's own deployment specification lists as a known limitation that no real member was upgraded with this version of the migration kit before the release.
+The execution illustrates a bounded release-declared change path in our own run on a disposable copy of the worker template. The complete migration procedure has additional mandatory rows and receiver obligations. A full migration also has receiver tests, local instruction checks, an authorized launch packet and a receiver-authored acknowledgement. The [migration instructions](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/migration_kit/prepare_launch.py#L838-L852) ask the receiver to record the declared scan and the fact that it was not run. A scan result would require separate CI evidence. Therefore the measured result concerns these two implementation changes and their six verification cases. It supplies no live fleet acceptance or adoption statistic, and it does not show that release v3.40.2 has been used successfully on a live agent or fleet. The release's own deployment specification lists as a known limitation that no real member was upgraded with this version of the migration kit before the release.
 
 The useful comparison for a pilot is between the release declaration and a receiver’s own record. A report from the demonstration cannot fill a gap in that record.
 
@@ -181,11 +191,17 @@ The operator installed pytest 9.0.2 and PyYAML 6.0.3 in a new environment. The b
 
 ## Sources and further reading
 
-- [AGET v3.40.2 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md).
+**Can the next receiver proceed?**
+
+Match the release requirements to that receiver’s revision and test results. Pause if a required result is missing or a check fails.
+
 - [v3.40.2 Deployment Specification](https://github.com/aget-framework/aget/blob/v3.40.2/DEPLOYMENT_SPEC_v3.40.2.yaml) — applicable changes and receiver acceptance contract.
 - [Migration Kit scripts](https://github.com/aget-framework/aget/tree/v3.40.2/scripts/migration_kit) — released declaration readers and packet tooling.
 - [Worker template v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2) — source files and release tests.
+- [AGET v3.40.2 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md).
 - [AGET public vocabulary](https://w3id.org/aget/vocab) — stable terminology and relationships.
+
+**For comparison.** [Google’s canary rollout](https://sre.google/workbook/canarying-releases/#requirements-of-a-canary-process) compares a pilot with a control. This exercise used one disposable worker and no control group.
 
 ## Feedback and corrections
 
@@ -195,8 +211,11 @@ AGET Framework handles corrections through [AGET issues](https://github.com/aget
 
 ## Additional acknowledgements
 
-The earlier published guide reports the following credits and runs.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
 
-Drafted with OpenAI Codex for AGET Framework. The figures depict the released migration architecture and the measured two-change demonstration. AGET Framework owns the guide and its correction process. The example uses the publicly released Apache-2.0 source and tests; see the linked release repositories for their license and notices. Before publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. The update of December 29 moves the example from v3.40.0 to v3.40.2; for it, an AI agent ran the example again on December 26, on a local copy of the public release, and a separate AI reviewer read the changed sentences. In that run pytest and PyYAML were already installed, so their download was not tried again.
+**Earlier checks.** The figures illustrate the migration architecture and two changes. See the linked releases for Apache-2.0 source, tests and notices. Separate AI reviewers ran the first example and checked its text. The December 29 revision drew on a December 26 local run with pytest and PyYAML already installed and a separate reading of the changes.
 
-This revision was prepared with OpenAI Codex.
+## Selected changes
+
+- **2026-Dec-30** · Added an isolated download and verification procedure and separated a disposable comparison from a rollout decision.
+- **2026-Dec-29** · Moved the worked comparison from v3.40.0 to v3.40.2.

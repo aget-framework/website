@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Existing Projects in AGET: adding it to a project you have, and taking it out again</title>
-<meta name="description" content="Add AGET&#x27;s session commands to a project you already have, keep your own instructions file, and take the addition out again with a Git revert and by deleting the notes it wrote.">
+<meta name="description" content="Try setup and removal in a disposable project. Stop if session records exist. Check which command can commit a teammate’s staged files.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/existing-project/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Existing Projects in AGET: adding it to a project you have, and taking it out again">
 <meta property="og:url" content="https://www.aget.dev/capabilities/existing-project/">
-<meta property="og:description" content="Add AGET&#x27;s session commands to a project you already have, keep your own instructions file, and take the addition out again with a Git revert and by deleting the notes it wrote.">
+<meta property="og:description" content="Try setup and removal in a disposable project. Stop if session records exist. Check which command can commit a teammate’s staged files.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Existing Projects in AGET: adding it to a project you have, and taking it out again",
-  "description": "Add AGET's session commands to a project you already have, keep your own instructions file, and take the addition out again with a Git revert and by deleting the notes it wrote.",
+  "description": "Try setup and removal in a disposable project. Stop if session records exist. Check which command can commit a teammate’s staged files.",
   "url": "https://www.aget.dev/capabilities/existing-project/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/existing-project/",
   "datePublished": "2026-12-30",
@@ -42,26 +42,35 @@
 <link rel="stylesheet" href="../guide.css">
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
-<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="existing-projects-in-aget-adding-it-to-a-project-you-have-and-taking-it-out-again">Existing
 Projects in AGET: adding it to a project you have, and taking it out
 again</h1>
-<p class="byline">By AGET Framework · December 30, 2026</p>
-<p>You can add AGET’s session commands to a project you already have,
-keep its existing instructions, and later remove the additions. AGET is
-a public set of templates and scripts for work with AI coding agents
-such as Claude Code or Codex CLI. This guide tries the install and
-removal on a small project with Git history and its own instructions
-file. It also shows one script used on its own to display open work from
-a note. It uses no AI model, so it does not show an agent following the
-instructions.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>You want to try AGET’s session commands in a Git project. If you
+change your mind next week, can you take them out without losing the
+work you did in the meantime?</p>
+<p>In a disposable project, we added the commands, made a shipping
+change and took the setup out again. The original instructions matched
+the first commit. Git still listed <code>shipping.py</code> as tracked
+and <code>idea.txt</code> as untracked. Here’s how to check what stayed
+behind.</p>
+<p>Keep the exercise separate from shared work. The installed “save
+work” command can commit files a teammate staged. If session notes,
+state or configuration already exist, stop before setup, leave them in
+place and consult the owner.</p>
+<p><strong>Which commands?</strong> The AGET v3.41.1 worker installer’s
+wake command skips earlier handoffs. The example also shows a separate
+<code>wake_up.py</code> script reading one. It runs shell commands and
+makes no claim about what an AI assistant will do.</p>
 <h2 id="what-you-can-do">What you can do</h2>
 <p>The <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/installer/install.py">installer</a>
-runs from a copy of AGET’s worker template. You give it your project
-folder. Its default, standard install adds these files only where the
-project has no file of that name:</p>
+comes with AGET’s worker template. Its default <code>standard</code>
+setup adds the following files where those names are free. Before
+working on your own copy, follow the <a
+href="#in-your-own-project">owner and inventory checks</a>.</p>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
 <tr>
@@ -76,11 +85,12 @@ project has no file of that name:</p>
 </tr>
 <tr>
 <td><code>CLAUDE.md</code></td>
-<td>A symbolic link to <code>AGENTS.md</code></td>
+<td>Usually a link to <code>AGENTS.md</code>. A failed link can leave a
+separate copy.</td>
 </tr>
 <tr>
 <td><code>scripts/session_protocol.py</code></td>
-<td>Session commands</td>
+<td>A regular copy of the session program</td>
 </tr>
 <tr>
 <td><code>scripts/health_check.py</code></td>
@@ -92,29 +102,43 @@ project has no file of that name:</p>
 </tr>
 </tbody>
 </table></div>
-<p>For a file you already have, it reports “Kept yours, not replaced”.
-Keeping your instructions also means that the installer has not put the
-session commands into them. The example copies the wake-up and wind-down
-instructions into the existing <code>AGENTS.md</code>.</p>
-<p>You can first ask the installer to list its changes with
-<code>--dry-run</code>. After installing, you can inspect the added
-files, commit the additions together, and use that commit to remove them
-later.</p>
+<p>The installer reports “Kept yours, not replaced” for existing files.
+If you already have instructions, check which commands they include. The
+example adds wake-up and wind-down to its original
+<code>AGENTS.md</code>.</p>
+<p>In an approved test copy, the installer can preview changes with
+<code>--dry-run</code>. Review what was added and check the staging area
+before committing setup files together. That commit helps you identify
+what to undo later. The cleanup commands below apply only to the
+disposable exercise.</p>
 <p>You can also take just <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/wake_up.py"><code>scripts/wake_up.py</code></a>.
 That script displays open items from a saved note. It is separate from
-the installer’s wake command.</p>
+the installer’s wake command. Before using that reader, follow the <a
+href="#in-your-own-project">owner and code checks</a> for the project
+and its local extensions.</p>
+<h2 id="switching-ai-tools">Switching AI tools</h2>
+<p>Which instructions will the new tool read? The standard installer
+usually links <code>CLAUDE.md</code> to <code>AGENTS.md</code>. If it
+leaves a separate copy, later edits can diverge. Check <a
+href="#in-your-own-project">which files already exist</a> with the owner
+and confirm what the tool loads before letting it change anything.</p>
+<p>Even if the words “wake up” are familiar, check the command they
+select. To <a
+href="https://www.aget.dev/capabilities/session-management/#switching-ai-tools">recover a saved
+note</a>, you need a reader that looks for it. The installer’s wake
+command skips that step.</p>
 <h2 id="how-it-works">How it works</h2>
 <p>The <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/templates/standard/AGENTS.md">standard
-instructions</a> contain a “Session Management Commands” section. It
-tells the agent what to do when you say “wake up” or “hey”, “wind down”
-or “save work”, and “sign off”, “all done” or “sync up”. The commands
-run <code>scripts/session_protocol.py</code>, a link to <a
-href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/aget_session_protocol.py"><code>aget_session_protocol.py</code></a>.</p>
-<p><strong>Wake up</strong> counts uncommitted changes and writes
-<code>.session_state.json</code>. It reads no note about earlier work.
-It does not take up unfinished work from a previous session.</p>
+instructions</a> map phrases to session commands. In the worker
+template, <code>scripts/session_protocol.py</code> links to <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/aget_session_protocol.py"><code>aget_session_protocol.py</code></a>.
+The installer follows that link and puts a regular copy in your
+project.</p>
+<p><strong>Wake up</strong>, also triggered by “hey”, counts uncommitted
+changes and writes <code>.session_state.json</code>. It skips earlier
+handoff notes.</p>
 <p><strong>Wind down</strong>, also started by “save work”, commits
 whatever is already staged with <code>git add</code>. That includes
 files staged by anyone before the command runs. It does not save every
@@ -125,8 +149,8 @@ folder with pytest, if that folder exists. Failing tests do not stop it.
 If pytest is not installed, no test runs, and the script prints the same
 warning as for failed tests. It then writes a note under
 <code>SESSION_NOTES/&lt;date&gt;/</code>. The note lists metadata, among
-it the folder's full path, and the changes seen when you woke up. It
-says nothing about what you did or what you plan to do.</p>
+it the folder’s full path, and up to ten lines of Git status from
+wake-up. It says nothing about what you did or what you plan to do.</p>
 <p><strong>Sign off</strong>, also triggered by “all done” or “sync up”,
 tries to commit staged files and push the branch to <code>origin</code>.
 This can send earlier unsent commits too. When the script detects a name
@@ -136,39 +160,36 @@ Detection can miss files and does not check contents. Inspect every
 outgoing commit yourself. The added <code>Makefile</code> also offers
 <code>make sign-off</code> and <code>make so</code>. The example does
 not run sign-off.</p>
-<p>Wake up and wind down also tidy <code>SESSION_NOTES/</code>: a file
-named like <code>session_20261227_0930.md</code> at its top moves into a
-folder for its date, and date folders older than 30 days move into
-<code>SESSION_NOTES/archive/</code>. Files you keep there under such
-names move too, and so do date folders older than 30 days, with
-everything in them. If Git tracks such files and you ignore
-<code>SESSION_NOTES/</code>, Git then sees only that they are gone, and
-your next <code>git commit -a</code> takes them out of the project: move
-the whole folder first, or leave that rule out.</p>
-<p>The installer changes no <code>.gitignore</code>. Until you add
-ignore rules, <code>.session_state.json</code> and
-<code>SESSION_NOTES/</code> show as new files, and
-<code>.session_config.json</code> after a sign off that pushed. The
-example adds those rules.</p>
-<p>There are two other details to inspect before using an install:</p>
+<p><strong>If <code>SESSION_NOTES/</code> predates setup, stop before
+running either wake-up or wind-down.</strong> Leave existing records in
+place and consult the owner. Both commands can move a file such as
+<code>session_20261227_0930.md</code> into a dated folder and move an
+entire date folder older than 30 days into
+<code>SESSION_NOTES/archive/</code>. That includes unrelated files
+inside it. If a tracked file moves into an ignored location,
+<code>git commit -a</code> can record the loss of the original path.</p>
+<p>The installer leaves <code>.gitignore</code> unchanged. The example
+excludes <code>.session_state.json</code>, <code>SESSION_NOTES/</code>
+and <code>.session_config.json</code>, which can appear after a
+successful push at sign-off. Ignore rules leave already tracked files in
+Git.</p>
+<p><strong>Check both instruction files before staging.</strong></p>
 <ul>
-<li>If the installer writes <code>AGENTS.md</code>, that file contains
-the project’s name and full path. Under your home folder, that path
-includes your computer account name. Read it before committing it to a
-public repository.</li>
-<li>The generated instructions have a “Housekeeping Commands” section
-with four commands using <code>scripts/health_check.py</code>. Those
-commands fail in v3.41.1; the first stops with “unrecognized arguments”.
-Delete that section and the later lines naming those commands if the
-installer wrote your <code>AGENTS.md</code>. Running the health script
-without an argument in a project without <code>.aget/</code> stops with
-“Could not find .aget/ directory”.</li>
+<li>The installer keeps an existing <code>CLAUDE.md</code>. If it cannot
+create a link, it can copy the minimal <code>AGENTS.md</code> before
+replacing that file with the standard version. The two files can then
+give different instructions. Check both for the generated project name,
+full local path and sign-off commands.</li>
+<li>The standard “Housekeeping Commands” section names four
+<code>scripts/health_check.py</code> commands that fail in v3.41.1. The
+first reports “unrecognized arguments”. Running the script without
+arguments in a project missing <code>.aget/</code> reports “Could not
+find .aget/ directory”.</li>
 </ul>
-<p>With PyYAML installed, the installer also writes
-<code>.cli-agent.yaml</code>, a record of the files it copied (the link
-<code>CLAUDE.md</code> is not in it). Without PyYAML, it says it skipped
-that file. The example uses a Python environment without PyYAML, so the
-file does not appear.</p>
+<p>With PyYAML installed and the name free, the installer also writes
+<code>.cli-agent.yaml</code>. This lists copied files and can omit
+<code>CLAUDE.md</code> even when it exists. The example uses an
+environment without PyYAML, so the installer skips the file.</p>
 <h2 id="try-it">Try it</h2>
 <p>Use a fresh disposable macOS environment with no personal files,
 credentials, custom hooks or shared Git settings. These commands
@@ -212,28 +233,31 @@ printf &#39;Sample directory: %s\n&#39; &quot;$work&quot;
   git commit -qm &quot;Order totals&quot;
   git log --format=%s
 )</code></pre>
-<p>List the proposed changes. The dry run only lists; the status check
-should print nothing.</p>
+<p>List the proposed changes. The dry run should leave the status report
+empty.</p>
 <pre class="bash"><code>(
   cd &quot;${work:?}/shop&quot; || exit
   ../venv/bin/python -B ../aget/installer/install.py . --dry-run |
     grep -E &#39;^  (Would|Kept)&#39;
   git status --short
 )</code></pre>
-<p>Install, check that no tracked file changed, and list every added
-file.</p>
+<p>Install, compare the tracked files with HEAD and list the untracked
+files Git reports.</p>
 <pre class="bash"><code>(
   cd &quot;${work:?}/shop&quot; || exit
   ../venv/bin/python -B ../aget/installer/install.py . |
     grep -E &#39;^  (Copying|Creating|Merging|Kept)&#39;
   git diff --quiet HEAD
-  echo &quot;No file you had was changed.&quot;
+  echo &quot;Tracked files match HEAD.&quot;
   git status --short --untracked-files=all
 )</code></pre>
-<p>Keep only the session commands needed here. This removes the health
-script, appends the wake-up and wind-down instructions, adds ignore
-rules, and commits the additions together. <code>CLAUDE.md</code> links
-to the same instructions.</p>
+<p>This block removes the sample health script, adds wake-up and
+wind-down instructions to <code>AGENTS.md</code>, sets ignore rules and
+commits the changes. It assumes <code>CLAUDE.md</code> links to
+<code>AGENTS.md</code>. The filtered log can hide a failed link. If the
+two commands are missing from the <code>CLAUDE.md</code> output, stop
+before adapting the example. Check the actual files in your own project
+before staging anything.</p>
 <pre class="bash"><code>(
   cd &quot;${work:?}/shop&quot; || exit
   rm scripts/health_check.py
@@ -246,7 +270,7 @@ to the same instructions.</p>
 )</code></pre>
 <p>Now stage <code>shipping.py</code> and leave <code>idea.txt</code>
 unstaged. Wake up, then wind down. The resulting commit should contain
-only <code>shipping.py</code>; the idea stays uncommitted.</p>
+only <code>shipping.py</code>. The idea stays uncommitted.</p>
 <pre class="bash"><code>(
   cd &quot;${work:?}/shop&quot; || exit
   plain() { sed &quot;s/$(printf &#39;\033&#39;)\[[0-9;]*m//g&quot;; }
@@ -258,9 +282,13 @@ only <code>shipping.py</code>; the idea stays uncommitted.</p>
   git show --name-only --format=%s HEAD | grep -E &#39;\S&#39; | sed &#39;s/ at [0-9-]* [0-9:]*$//&#39;
   git status --short
 )</code></pre>
-<p>Revert the install commit and delete its session note and state. The
-checks compare the original project files, the tracked file list and the
-remaining unstaged file. The wind-down commit stays in history.</p>
+<p>In the disposable <code>shop</code> only, reverse the setup commit
+and remove the sample state and note. Keep notes and state in any real
+project.</p>
+<p><strong>Check the later work separately.</strong> Read the log and
+inspect <code>shipping.py</code> and <code>idea.txt</code>. The final
+check compares the three original files between commits, the tracked
+paths and Git status. Ignored files can escape this check.</p>
 <pre class="bash"><code>(
   cd &quot;${work:?}/shop&quot; || exit
   added=$(git log --format=%h --grep=&#39;^Add AGET session commands$&#39;)
@@ -273,9 +301,9 @@ remaining unstaged file. The wind-down commit stays in history.</p>
   if git diff --quiet &quot;$first&quot; HEAD -- AGENTS.md orders.py README.md &amp;&amp;
      [ &quot;$(git ls-files | tr &#39;\n&#39; &#39; &#39;)&quot; = &quot;AGENTS.md README.md orders.py shipping.py &quot; ] &amp;&amp;
      [ &quot;$(git status --porcelain)&quot; = &quot;?? idea.txt&quot; ]; then
-    echo &quot;PASS: AGET is out, your files are as they were, your own commit stays&quot;
+    echo &quot;PASS: original files match between commits. Tracked paths and Git status match the sample.&quot;
   else
-    echo &quot;FAIL: something of the project differs from before&quot;
+    echo &quot;FAIL: check the original files, tracked paths and Git status&quot;
     false
   fi
 )</code></pre>
@@ -315,7 +343,7 @@ harmless here.</p>
   Copying: health_check.py -&gt; shop/scripts/health_check.py
   Merging: Makefile -&gt; shop/Makefile
   Kept yours, not replaced: shop/AGENTS.md
-No file you had was changed.
+Tracked files match HEAD.
 ?? CLAUDE.md
 ?? Makefile
 ?? scripts/health_check.py
@@ -337,31 +365,31 @@ session: Wind down
 Add AGET session commands
 Order totals
 ?? idea.txt
-PASS: AGET is out, your files are as they were, your own commit stays
+PASS: original files match between commits. Tracked paths and Git status match the sample.
 Pending Work (from sessions/session_2026-12-27.md):
   - Write the reminder letter.</code></pre>
-<p>The first check establishes that installation left the project’s
-tracked files alone. The final check establishes that removal restored
-those files and left no added AGET file in that project.
-<code>shipping.py</code> and its commit remain, as does the uncommitted
-<code>idea.txt</code>.</p>
+<p>After the revert, the check compares <code>AGENTS.md</code>,
+<code>README.md</code> and <code>orders.py</code> with the first commit.
+It expects those three paths plus <code>shipping.py</code> in the
+tracked list and only <code>?? idea.txt</code> in Git status. The log
+shows a wind-down commit by subject. The check leaves its identity and
+the contents of the two later files for you to verify.</p>
 <p>Use the path printed after <code>Sample directory</code> to inspect
 the result. Keep the sample while following any of the optional
 instructions below. Discarding the environment also removes any notes
 left there.</p>
 <h3 id="in-your-own-project">In your own project</h3>
-<p>Stop here unless the project owner approves the changes. Work in a
-clean, backed-up test copy on a separate branch. Inspect tracked and
-ignored files, instructions, hooks, remotes and the paths you would
-change. Stop on symbolic links at any destination or parent inside the
-project, including <code>scripts/</code>. Stop if
-<code>.session_state.json</code>, <code>.session_config.json</code> or
-<code>SESSION_NOTES/</code> already exists. Session commands can rewrite
-state, move notes or archive whole folders. Ask the owner to resolve any
-collision before continuing. Inventory existing files and record the
-changes you intend to keep. Resolve any conflicts or uncertainty before
-writing. Review each change before staging or committing. Never copy the
-demonstration’s cleanup commands into your project.</p>
+<p>Stop here unless the project owner approves the changes. Work on a
+separate branch in a clean, backed-up test copy. Inventory tracked,
+untracked and ignored files. Review the instructions, hooks, remotes and
+paths you intend to change. Stop on a symbolic link at any destination
+or parent inside the project, including <code>scripts/</code>.</p>
+<p><strong>Stop before setup if <code>SESSION_NOTES/</code>,
+<code>.session_state.json</code> or <code>.session_config.json</code>
+already exists.</strong> Leave records in place and ask the owner to
+resolve the collision. Session commands can rewrite state, move notes or
+archive entire folders. Review each change before staging it. The
+cleanup commands in the disposable example apply only there.</p>
 <p>In your terminal set <code>work</code> to the absolute path printed
 after <code>Sample directory</code>. Check that
 <code>git -C "$work/aget" rev-parse HEAD</code> prints
@@ -371,65 +399,77 @@ outside the project. Stop if any command fails or the expected files
 differ.</p>
 <p>Keep existing session records separate. Never rename or move another
 user’s records to make this setup fit.</p>
-<p>Go to the top folder of your project and list what the installer
-would add:</p>
+<p><strong>Before the preview</strong>, confirm the owner approves
+reading the files in this isolated copy. Even a dry run scans Python
+files and can follow a file link outside the project. Stop if a linked
+file or any other scan path could lead outside the approved scope, or if
+you cannot verify the boundary. Keep the output private because it can
+include full paths. From your project root, preview the changes with the
+verified installer.</p>
 <pre class="text"><code>&quot;${work:?}/venv/bin/python&quot; &quot;${work:?}/aget/installer/install.py&quot; . --dry-run</code></pre>
-<p>Check the complete proposed file list and resolve every warning
-first. Only then run the same command without <code>--dry-run</code> to
-add the files, and keep what it prints: compare it with your inventory
-and the actual changes. The v3.41.1 standard installer kept an existing
-<code>Makefile</code> in our check. In an empty project it reported
-“Merging” for a Makefile it had just created. A log label alone cannot
-tell you what is safe to delete. Read any line that says a file of yours
-differs from the release, and any warning that a script still uses
-<code>git add</code> for every file. The installer finds that by its
-text alone, so look at the script: if it is an older AGET session
-script, it commits and sends every file, private ones too, so replace it
-first, as the <a
+<p>Review the complete list before installing. Resolve every warning.
+Inspect any script flagged for staging all files. Older versions can
+commit private files and send them at sign-off. Follow the <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md#if-you-set-up-a-project-with-v3401-or-earlier">v3.40.2
-release notes say for projects set up earlier</a>. If your
-<code>scripts</code> folder is a link to another folder, the files are
-written there. <code>--template minimal</code> or
-<code>--template advanced</code> add less or more; we tried only the
-default, <code>standard</code>.</p>
-<p>If your project has an <code>AGENTS.md</code>, the installer keeps
-it, and the commands are not in it yet. This appends the wake-up and
-wind-down instructions, and not sign off; the first line keeps them
-apart from your last line:</p>
+guidance for earlier projects</a> with the owner before continuing.</p>
+<p>For this standard setup, run the same command without
+<code>--dry-run</code> only after that review. Save its output. Compare
+the files with your inventory. The sample environment lacks PyYAML, so
+the installer skips <code>.cli-agent.yaml</code> even though the preview
+lists it. If your environment creates it, inspect it separately. Keep it
+out of the commit below. In one check, the installer kept a pre-existing
+<code>Makefile</code>. In an empty project, “Merging” referred to a
+Makefile just created by the same run. The log alone cannot identify a
+file safe to remove.</p>
+<p><strong>Check whether <code>AGENTS.md</code> and
+<code>CLAUDE.md</code> resolve to the same file.</strong> Verify any new
+link points to the intended project file. Stop on an unexpected target.
+If the files are separate, inspect and reconcile both with the owner.
+Editing one leaves the other unchanged. Preserve existing instructions.
+The commands below append only wake-up and wind-down to a pre-existing
+<code>AGENTS.md</code>. Use them once, only if both commands are missing
+and the owner approves.</p>
 <pre class="text"><code>printf &#39;\n&#39; &gt;&gt; AGENTS.md
 awk &#39;/^## /{keep = ($0 == &quot;## Session Management Commands&quot;)} /^### End Session/{keep = 0} keep&#39; \
   &quot;${work:?}/aget/templates/standard/AGENTS.md&quot; &gt;&gt; AGENTS.md</code></pre>
-<p>If you keep your instructions in <code>CLAUDE.md</code> instead,
-append the same lines to it. If the installer wrote
-<code>AGENTS.md</code> for you, open it before you commit: it holds your
-project's full path, and you should delete its "Housekeeping Commands"
-section, the later lines that name those commands, and, unless you want
-pushes, its sign-off section. Inspect any <code>Makefile</code> for
-<code>sign-off</code> and <code>so</code> targets. Unless pushes are
-intended, remove newly added push targets. Stop and consult the owner
-about any pre-existing ones. The appended lines tell your tool to read
-<code>AGENTS.md</code> too, so what stands there counts also when you
-use <code>CLAUDE.md</code>: delete its sign-off section unless "all
-done" may push.</p>
-<p>Add the session files to your <code>.gitignore</code> (the empty
-first item starts a new line). Then commit the additions on their own,
-naming each file that the run added and each one you changed; in a
-project that had none of these files, that is the second line below.
-Leave out any that does not exist:</p>
-<pre class="text"><code>printf &#39;%s\n&#39; &#39;&#39; &#39;.session_state.json&#39; &#39;.session_config.json&#39; &#39;SESSION_NOTES/&#39; &gt;&gt; .gitignore
-git add .gitignore AGENTS.md CLAUDE.md Makefile scripts/health_check.py scripts/session_protocol.py
-git commit -m &quot;Add AGET session commands&quot;</code></pre>
-<p>Before you use wind down, look at what is staged: it commits those
-files, whoever staged them, a password file among them. If your project
-has a <code>tests/</code> folder, wind down then runs it with pytest,
-with whatever your tests do. If pytest is not installed, no test runs,
-and the script prints the same warning as for failed tests.</p>
+<p>Before staging either file, read both again. Apply the agreed
+instructions to any separate copy and check what each tool will load.
+Remove private paths and unwanted push commands from newly generated
+text in both files, including triggers such as “all done”. Remove the
+generated “Housekeeping Commands” and later references to them. Inspect
+the <code>Makefile</code> for <code>sign-off</code> and <code>so</code>.
+Remove new push targets unless approved. Stop and consult the owner
+about conflicts with earlier instructions or targets.</p>
+<p>Add only missing ignore rules. The example below assumes the project
+needed all three rules, every named path is approved and the staging
+area is empty. Check these conditions against your inventory first.
+Adapt the list with the owner before running it. Keep personal settings
+out.</p>
+<pre class="text"><code>printf &#39;%s\n&#39; &#39;&#39; &#39;.session_state.json&#39; &#39;.session_config.json&#39; &#39;SESSION_NOTES/&#39; &gt;&gt; .gitignore</code></pre>
+<p>Confirm the session files are ignored and untracked. Inspect the
+paths and file contents before staging. Stop if any file is
+unexpected.</p>
+<pre class="text"><code>git add .gitignore AGENTS.md CLAUDE.md Makefile scripts/health_check.py scripts/session_protocol.py</code></pre>
+<p><strong>Stop before committing.</strong> Inspect the complete staged
+diff, including each path and any link targets. Confirm the hooks and
+staged changes have the owner’s approval. If anything differs, keep the
+test copy separate and resolve it with the owner. Commit only the
+reviewed set.</p>
+<pre class="text"><code>git commit -m &quot;Add AGET session commands&quot;</code></pre>
+<p>Before each wind-down, review the staged files and the tests with the
+owner. Stop if any change or test execution is unapproved. It can commit
+any of them, including a password file staged by someone else. It then
+runs code under <code>tests/</code> with pytest when available. Missing
+pytest produces the same warning as failed tests.</p>
 <p><strong>Undo the setup.</strong> Compare the current files with your
 inventory and backup. Save later work and notes in a private backup
 first. Keep local notes, configuration and state excluded from Git while
-they remain. A revert can also remove ignore rules. Check exclusions and
-staged files again before committing or pushing. If the setup has its
-own commit, review its changes before applying
+they remain. A revert can remove the very rules that hide those files.
+Before reverting, arrange equivalent local exclusions with the owner,
+for example in the repository’s Git exclude file. Verify that the
+records are still untracked and ignored immediately after the revert.
+Check exclusions and staged files again before committing or pushing. If
+the setup has its own commit, review its changes before applying
 <code>git revert &lt;that commit&gt;</code> on the test branch. Stop on
 a conflict or any unexpected change. Verify the result against your
 backup and any later work.</p>
@@ -440,87 +480,117 @@ file you had before, remove only the added lines, including any added
 push targets, and restore any lines you replaced. Preserve unrelated
 changes. Leave session state, configuration, folders and notes alone
 unless you can verify each item separately. If in doubt, keep it.</p>
-<p><strong>Only one part.</strong> <a
+<p><strong>If you only need a handoff</strong>, use <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/wake_up.py"><code>scripts/wake_up.py</code></a>
-alone shows the <code>- </code> lines under a
-<code>## Pending Work</code> heading of the newest
-<code>sessions/session_*.md</code>. These lines copy the script only if
-absent and append an ignore rule. Check for existing or tracked notes
-and conflicting rules before continuing. Git still tracks files already
-in its index.</p>
+separately. It reads the most recently modified matching note under
+<code>sessions/</code>. This folder is separate from the installer’s
+<code>SESSION_NOTES/</code>. Check existing notes, tracking and ignore
+rules before adding anything. The commands below keep an existing reader
+and settings file. The new rule can hide other untracked files in
+<code>sessions/</code>.</p>
+<p><strong>Before wake-up in each working copy</strong>, confirm the
+project root and its own <code>.aget/</code> directory. Without that
+directory the script can select a parent project. Inspect the reader and
+these local files at the selected root, even with release checks
+off.</p>
+<ul>
+<li>If <code>scripts/wake_up_ext.py</code> exists, wake-up runs its code
+when loading it and calls <code>post_wake</code> if defined.</li>
+<li>If both <code>.aget/skill_reliance_manifest.yaml</code> and
+<code>scripts/check_skill_reliance_manifest.py</code> exist, wake-up
+runs that Python program.</li>
+</ul>
+<p>Have the project owner approve the code, the data it can access and
+any connections it can make before the first run. Repeat the checks when
+the copy or its contents change. If you cannot establish trust or
+permission, stop and read only the approved note directly.</p>
 <pre class="text"><code>mkdir -p scripts sessions .aget
 cp -n &quot;${work:?}/aget/scripts/wake_up.py&quot; scripts/
 [ -f .aget/config.json ] || printf &#39;%s\n&#39; &#39;{&quot;wake_up&quot;: {&quot;show_release_currency&quot;: false}}&#39; &gt; .aget/config.json
 printf &#39;%s\n&#39; &#39;&#39; &#39;/sessions/&#39; &gt;&gt; .gitignore</code></pre>
-<p>If <code>scripts/wake_up.py</code> was there already, it was kept:
-compare it before you run it. The rule <code>/sessions/</code> hides new
-files of a folder <code>sessions</code> that you have already at the top
-of your project. By default the script also asks GitHub for the newest
-AGET release, with the <code>gh</code> program if it is installed; the
-setting above switches that off only if the file is new. If it exists,
-preserve your settings and check that <code>show_release_currency</code>
-is false inside <code>wake_up</code> before running the script. These
-notes in <code>sessions/</code> are not the installer's
-<code>SESSION_NOTES/</code>. <a
+<p>Compare any existing reader with the verified version before use. The
+default release lookup can contact GitHub through <code>gh</code>. The
+example switches it off only when creating a new configuration. Preserve
+any existing settings and verify that <code>show_release_currency</code>
+is <code>false</code> inside <code>wake_up</code>. That setting controls
+only the release lookup. For a separate example of finding a decision
+with <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/study_topic.py"><code>scripts/study_topic.py</code></a>,
-which finds a note by its topic, is another single part; <a
-href="https://www.aget.dev/capabilities/memory/">the memory guide</a>
-shows it.</p>
-<p>For a new session of your AI tool to take up the last one's open
-step, add these lines to your instructions file (<code>AGENTS.md</code>,
-or <code>CLAUDE.md</code> for Claude Code). If AGET's installer wrote
-wake-up lines there, these replace them: the installer's wake up reads
-no note.</p>
-<pre class="text"><code>At the start of a session, run `python3 scripts/wake_up.py` and tell me the Pending Work it shows.
-At the end, write sessions/session_&lt;date&gt;_&lt;title&gt;.md with a heading &quot;## Pending Work&quot; and the open step as a &quot;- &quot; line under it.</code></pre>
-<p>The ignore rule covers new untracked notes in <code>sessions/</code>.
-To undo this option, use your backup to restore only the instructions
-you changed. Keep the ignore rule for any remaining untracked notes and
-confirm they are still excluded. Remove the script or settings file only
-if you created it here and it has no other use or later changes. Keep
-the notes. A date or location cannot tell you who wrote them. Remove a
-note only with the owner’s permission after verifying its origin and
-saving any work you need.</p>
+see <a href="https://www.aget.dev/capabilities/memory/">Memory</a> on v3.40.2.</p>
+<p>Check which instructions and approvals your tool uses. With the
+owner, replace the installer’s wake-up instructions in each applicable
+file with the following directions. Resolve any conflicting close
+instructions before use.</p>
+<p>The reader only displays work. The writer must protect the notes. If
+<code>session_2026-12-30_orders.md</code> already exists, leave it
+untouched. Resolve the collision with the owner and agree on a fresh
+name, such as <code>session_2026-12-30_orders_2.md</code>. Use a
+creation method that fails if the path is taken. If both “Check totals”
+and “Review shipping” remain open, include both. Check the saved file
+and the source chosen by wake-up. Its summary normally shows at most ten
+items, so compare the full note with the plan before leaving.</p>
+<pre class="text"><code>At the start, confirm the approved project root, local programs and data access.
+If anything is uncertain, stop and ask the owner. Read only an approved note directly.
+After approval, run `python3 scripts/wake_up.py` and report the source and pending work.
+At every close, create a fresh sessions/session_&lt;date&gt;_&lt;unique title&gt;.md without replacing any file.
+Stop for a name collision, a symbolic link or an uncertain writer. Ask the owner before proceeding.
+Preserve earlier notes. Carry forward every unfinished step under &quot;## Pending Work&quot;, one &quot;- &quot; line per step.
+Read the saved file back. Check the wake-up source and compare all open steps with the notes and current plan.</code></pre>
+<p>To undo this option, use your backup to restore only the instructions
+you changed. Keep the notes. Keep untracked notes excluded and verify
+the rule still works. Remove the reader or settings file only if you
+created it here and it has no other use or later changes.</p>
 <h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</h2>
-<p>The example shows an install into a project that already has
-instructions and history. It checks the added files, a commit containing
-only staged work, and removal that preserves the project’s own commit.
-It also shows the separate note reader displaying an open item.</p>
-<p>It does not show an agent understanding or acting on instructions. It
-does not show the installer’s wake command reading a hand-off note. Its
-wind-down note is a record of metadata and the changes seen at wake-up,
-not an account of completed or planned work.</p>
-<p>A new session of an AI tool that picks up from the last session's
-note needs <code>scripts/wake_up.py</code>, a folder <code>.aget/</code>
-and instructions that tell your tool to run it and to write a
-<code>## Pending Work</code> note: see <a
-href="https://www.aget.dev/capabilities/resume-work/">Resuming work</a>.
-See <a
-href="https://www.aget.dev/capabilities/session-management/">Session
-Management</a> for the session scripts of such a project.</p>
+<p>The installer added files to a project that already had instructions
+and history. The wind-down commit lists only the staged file,
+<code>shipping.py</code>. After the revert, the three original files
+matched their first committed versions and <code>idea.txt</code> still
+appeared as untracked. The separate note reader displayed one open
+item.</p>
+<p>The example runs no AI agent. The installer’s wake command skips
+handoffs. Its wind-down note records metadata and up to ten Git status
+lines from wake-up. You supply the account of what happened and what
+remains.</p>
+<p>For this handoff, keep <code>scripts/wake_up.py</code>, a folder
+named <code>.aget/</code> and instructions to run the script and write a
+<code>## Pending Work</code> note. <a
+href="https://www.aget.dev/capabilities/resume-work/">Resuming Work</a> shows what Codex CLI
+did with that heading in four pairs of sessions on a v3.41.1 worker. <a
+href="https://www.aget.dev/capabilities/session-management/">Session Management</a> shows how
+to check which note the v3.40.2 worker scripts saved and read.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>What would the next commit contain?</strong></p>
+<p><a
+href="https://git-scm.com/docs/git-diff#Documentation/git-diff.txt-gitdiff--cached">Git’s
+staged comparison</a> explains how the cached view compares staged
+content with the last commit, including changes staged earlier. It
+cannot tell you who approved those changes.</p>
+<p><a href="https://git-scm.com/docs/gitignore">Git’s ignore rules</a>
+leave already tracked files alone. Check the inventory even after adding
+an exclusion.</p>
+<p><strong>AGET sources for this example</strong></p>
 <p>These files are from the worker template at release v3.41.1, commit
 <code>e299172d</code>:</p>
 <ul>
 <li><a
-href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/installer/install.py">Installer</a>.</li>
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/installer/install.py">Installer</a>
+— how the setup handles existing files.</li>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/templates/standard/AGENTS.md">Standard
-instructions</a>.</li>
+instructions</a> — which commands an assistant may see.</li>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/aget_session_protocol.py">Session
-protocol</a>, which <code>scripts/session_protocol.py</code> links
-to.</li>
+protocol</a>, the template link target copied by the installer.</li>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/health_check.py">Health
-check</a>.</li>
+check</a> — what the installed check inspects.</li>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/wake_up.py">Note
-reader</a>.</li>
+reader</a> — how the separate reader selects a handoff.</li>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/study_topic.py">Topic
-search</a>.</li>
+search</a> — which records the search examines.</li>
 </ul>
 <h2 id="feedback-and-corrections">Feedback and corrections</h2>
 <p>For a new security problem or a risk of losing, overwriting or
@@ -534,14 +604,15 @@ Include the page URL, release, relevant tool versions and the difference
 you observed with the sample. Omit names, local paths, logs and private
 material.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>Drafted with AI for AGET Framework and revised with OpenAI Codex.
-AGET Framework owns this guide and its corrections; the example uses
-publicly released Apache-2.0 source. An AI agent ran a draft of the
-example in bash and zsh, with a local copy of the public release in
-place of the download. The blocks were also tried with Python 3.14.8 and
-3.9.6 on macOS.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. The revised example also ran in Bash and zsh on one Mac with Python 3.14.8 and fresh downloads of the public release. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p>The example uses publicly released Apache-2.0 source. An AI agent ran
+a draft of the example in bash and zsh, with a local copy of the public
+release in place of the download. The blocks were also tried with Python
+3.14.8 and 3.9.6 on macOS.</p>
 <p>AGET Framework arranged this internal check on December 30, 2026. A
-separate AI operator ran the printed example with fresh public downloads
+separate AI operator ran the earlier example with fresh public downloads
 in Bash and zsh, each with Python 3.14.8 and 3.9.6 on one Mac. The
 operator used the system temporary-directory tool through a helper that
 put the sample in an isolated folder. These runs cover the disposable

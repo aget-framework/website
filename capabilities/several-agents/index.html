@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Several Agents in AGET: one project, a working copy and notes for each</title>
-<meta name="description" content="Give each of two agents its own branch, working copy and hand-off note, and bring their work together through Git.">
+<meta name="description" content="Two windows can share a staging area. Check which working copy each tool uses, keep handoffs separate and inspect a merge conflict.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/several-agents/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Several Agents in AGET: one project, a working copy and notes for each">
 <meta property="og:url" content="https://www.aget.dev/capabilities/several-agents/">
-<meta property="og:description" content="Give each of two agents its own branch, working copy and hand-off note, and bring their work together through Git.">
+<meta property="og:description" content="Two windows can share a staging area. Check which working copy each tool uses, keep handoffs separate and inspect a merge conflict.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Several Agents in AGET: one project, a working copy and notes for each",
-  "description": "Give each of two agents its own branch, working copy and hand-off note, and bring their work together through Git.",
+  "description": "Two windows can share a staging area. Check which working copy each tool uses, keep handoffs separate and inspect a merge conflict.",
   "url": "https://www.aget.dev/capabilities/several-agents/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/several-agents/",
   "datePublished": "2026-12-30",
@@ -42,22 +42,26 @@
 <link rel="stylesheet" href="../guide.css">
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
-<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
 id="several-agents-in-aget-one-project-a-working-copy-and-notes-for-each">Several
 Agents in AGET: one project, a working copy and notes for each</h1>
-<p class="byline">By AGET Framework · December 30, 2026</p>
-<p>You can give two agents a branch and a working copy each, keep a
-hand-off note in each copy, and bring their committed work together
-through Git. AGET is a public set of templates and scripts for work with
-AI coding agents such as Claude Code or Codex CLI. This guide shows what
-its session scripts add to that setup. It also shows why sharing one
-working copy can mix two agents’ staged changes. The example uses two
-sets of commands as the “agents.” It does not run AI tools, test
-messages between agents, or show a team sending work over a network.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>Two agents work in the same folder. Each stages a different file.
+When one runs AGET’s <code>session_protocol.py wind-down</code>, both
+files land in the same commit. Who meant to include the second file?</p>
+<p>Git can give each agent a separate branch and working folder. In this
+exercise you write a handoff in each copy. AGET’s wake-up script reads
+the one in that folder. You’ll see the changes come together in Git and
+what happens when both contributors edit the same line.</p>
+<p><strong>What was tested.</strong> Two sets of shell commands stand in
+for the agents in one local Git repository using AGET v3.41.1 worker
+scripts. The exercise tests neither AI collaboration nor messages or
+network transfers between agents.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>With a branch and a working copy for each agent, you can check five
-things:</p>
+<p>Check the staged files before either agent saves work. Use only the
+disposable setup in this guide for the comparison. Follow five
+observations:</p>
 <ul>
 <li><strong>See the risk in one folder.</strong> Agent A stages a file.
 Agent B stages another. One wind down commits both.</li>
@@ -89,12 +93,22 @@ files, including knowledge kept in the project, reach other people
 through the usual <code>git push</code> and <code>git pull</code>. The
 example checks sharing between local working copies. It does not try
 those exchanges between people.</p>
+<h2 id="switching-ai-tools">Switching AI tools</h2>
+<p>Which folder is the next assistant actually using? A second window
+can still point to the first agent’s working copy. Check the folder,
+branch and staged files before either tool can save work. A shared
+staging area can put both agents’ edits in one commit.</p>
+<p>For each copy, verify the instructions the tool reads and <a
+href="https://www.aget.dev/capabilities/session-management/#switching-ai-tools">which handoff
+it can see</a>. A merge alone will not carry an ignored, untracked note
+to another working copy.</p>
 <h2 id="how-it-works">How it works</h2>
-<p>The two scripts have different roles.
-<code>scripts/session_protocol.py</code>, a link to <a
-href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/aget_session_protocol.py"><code>aget_session_protocol.py</code></a>,
-ends a session. Its <code>wind-down</code> action commits every staged
-file, whoever staged it, with the message
+<p>In the worker template, <code>scripts/session_protocol.py</code>
+links to <a
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/aget_session_protocol.py"><code>aget_session_protocol.py</code></a>.
+The example copies the program into the project as a regular file. Its
+<code>wind-down</code> action commits every staged file, whoever staged
+it, with the message
 <code>session: Wind down at &lt;date time&gt;</code>. Its
 <code>sign-off</code> action attempts to push the branch. Checks can
 hold a push even after a local commit.</p>
@@ -105,17 +119,20 @@ visible. Separate working copies give the agents separate places to
 stage their changes.</p>
 <p><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/wake_up.py"><code>scripts/wake_up.py</code></a>
-shows the <code>- </code> lines under a “Pending Work” heading in the
-newest note matching <code>sessions/session_*.md</code>. It looks in the
-project where it runs, whoever wrote the note. It needs a folder named
-<code>.aget/</code>. By default it also asks GitHub for the newest AGET
-release. The example switches that check off.</p>
+displays up to ten pending items by default. It selects the most
+recently modified matching note under <code>sessions/</code>, whoever
+wrote it. Use a lowercase <code>session_</code> prefix, a
+<code>.md</code> extension and one dash bullet per step under
+<code>## Pending Work</code>. The script looks for a project with an
+<code>.aget/</code> folder. The example disables its GitHub release
+lookup.</p>
 <p>The worker template’s <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/.gitignore"><code>.gitignore</code></a>
-lists <code>sessions/</code>. Those notes are not committed. They stay
-in the working copy where they were written.
-<code>git worktree remove</code> deletes such a working copy, notes
-included, without asking: copy a note you still need first.</p>
+lists <code>sessions/</code>. New, untracked notes are ignored and stay
+in their working copy. An ignore rule does not stop Git tracking a file
+it already tracks. <code>git worktree remove</code> deletes such a
+working copy, notes included, without asking: copy a note you still need
+first.</p>
 <p>This gives the notes and committed knowledge different paths. A
 hand-off note stays with its working copy. Knowledge committed to the
 project reaches another copy when that copy takes main. It reaches other
@@ -127,12 +144,12 @@ Review the staged changes file by file. Never stage the whole
 copy starts with the committed files, so provide any needed local
 settings separately in each copy. The example commits its scripts and a
 sample configuration before creating either agent’s copy.</p>
-<p>AGET's other wind-down script, <code>wind_down.py</code>, refuses to
-run twice at once in one folder; the <code>session_protocol.py</code>
-used here has no such lock. No lock protects your files. Nor do separate
-copies prevent every clash. When both agents change the same line, Git
-stops the second merge. A person or an agent then settles the
-conflict.</p>
+<p>The separate <code>wind_down.py</code> normally checks for a
+concurrent close. Its <code>--force</code> option bypasses that check.
+The <code>session_protocol.py</code> command used here has no such lock.
+Neither protects project files from competing edits. If two agents
+change the same line differently, Git can stop the second merge for
+someone to resolve.</p>
 <h2 id="try-it">Try it</h2>
 <p>Use a fresh disposable macOS environment with no personal files,
 credentials, custom hooks or shared Git settings. These commands
@@ -220,9 +237,11 @@ runs wind down from its own folder.</p>
   git add tax.py
   python3 -B scripts/session_protocol.py wind-down | plain | grep -E &#39;Committed&#39;
 )</code></pre>
-<p>Check the last commit and wake-up output in each copy. Each commit
-should list only that agent’s code file. Each wake up should show only
-the open item from that copy’s note.</p>
+<p>Inspect the printed file lists and wake-up output yourself. Expect
+only <code>shipping.py</code> in A’s commit and only <code>tax.py</code>
+in B’s. Compare each open item with the note in its own copy. The final
+automated check covers the conflict and the state after aborting the
+merge.</p>
 <pre class="bash"><code>(
   for copy in shop-a shop-b; do
     cd &quot;${work:?}/$copy&quot; || exit
@@ -268,7 +287,7 @@ does not settle the two shipping rules.</p>
 
   if [ &quot;$(git show main:shipping.py | tail -1)&quot; = &quot;    return 0 if amount &gt;= 50 else 5&quot; ] &amp;&amp;
      [ -z &quot;$(git status --porcelain)&quot; ] &amp;&amp; [ -f tax.py ]; then
-    echo &quot;PASS: each commit held its own agent&#39;s work, and the one clash showed as a Git conflict&quot;
+    echo &quot;PASS: shipping.py conflicted and the post-abort checks passed&quot;
   else
     echo &quot;FAIL: unexpected state&quot;
     false
@@ -304,33 +323,34 @@ Python files in agent B&#39;s copy, after it took main:
 shipping.py
 tax.py
 Git stopped the second merge: conflict in shipping.py
-PASS: each commit held its own agent&#39;s work, and the one clash showed as a Git conflict</code></pre>
+PASS: shipping.py conflicted and the post-abort checks passed</code></pre>
 <p>Git may also print a tag warning and a note about a “detached HEAD”
 when cloning. They are harmless here.</p>
-<p>The first combined commit explains the need for separate working
-copies. The next two commits show the separation. The two “Pending Work”
-sections show that the notes remain local. The later file lists show
-committed work reaching main and then agent B.</p>
-<p>The final conflict is an expected result. Separate copies made the
-competing edits visible when they met in Git. The final check passes
-after the second merge is aborted.</p>
+<p>In the shared folder, one commit lists both files. With separate
+copies, A’s commit lists only <code>shipping.py</code> and B’s lists
+only <code>tax.py</code>. Compare each “Pending Work” item with its
+local note. The later file lists show both files in main and then in B’s
+copy.</p>
+<p>The second merge stops at <code>shipping.py</code>. After aborting
+it, the script checks the last line of that file on main, looks for
+<code>tax.py</code> and expects an empty Git status report. Use the
+earlier commit listings to check which files went into each commit.</p>
 <p>Use the path printed after <code>Sample directory</code> to inspect
 the result. Keep the sample while following any of the optional
 instructions below. Discarding the environment also removes any notes
 left there.</p>
 <h3 id="in-your-own-project">In your own project</h3>
-<p>Stop here unless the project owner approves the changes. Work in a
-clean, backed-up test copy on a separate branch. Inspect tracked and
-ignored files, instructions, hooks, remotes and the paths you would
-change. Stop on symbolic links at any destination or parent inside the
-project, including <code>scripts/</code>. Stop if
-<code>.session_state.json</code>, <code>.session_config.json</code> or
-<code>SESSION_NOTES/</code> already exists. Session commands can rewrite
-state, move notes or archive whole folders. Ask the owner to resolve any
-collision before continuing. Inventory existing files and record the
-changes you intend to keep. Resolve any conflicts or uncertainty before
-writing. Review each change before staging or committing. Never copy the
-demonstration’s cleanup commands into your project.</p>
+<p>Stop here unless the project owner approves the changes. Work on a
+separate branch in a clean, backed-up test copy. Inventory tracked,
+untracked and ignored files. Review the instructions, hooks, remotes and
+paths you intend to change. Stop on a symbolic link at any destination
+or parent inside the project, including <code>scripts/</code>.</p>
+<p><strong>Stop before setup if <code>SESSION_NOTES/</code>,
+<code>.session_state.json</code> or <code>.session_config.json</code>
+already exists.</strong> Leave records in place and ask the owner to
+resolve the collision. Session commands can rewrite state, move notes or
+archive entire folders. Review each change before staging it. The
+cleanup commands in the disposable example apply only there.</p>
 <p>In your terminal set <code>work</code> to the absolute path printed
 after <code>Sample directory</code>. Check that
 <code>git -C "$work/aget" rev-parse HEAD</code> prints
@@ -338,56 +358,73 @@ after <code>Sample directory</code>. Check that
 checkout has no changes or extra files. Keep that directory intact and
 outside the project. Stop if any command fails or the expected files
 differ.</p>
-<p>Your project needs the two scripts and a folder named
-<code>.aget/</code>. Use the verified worker template, go to the top
-folder of your project and copy them. <code>-n</code> keeps a file that
-you have already: if either script was there, stop and compare it first,
-because an older AGET <code>session_protocol.py</code> commits every
-file and pushes at sign off (<a
-href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md#if-you-set-up-a-project-with-v3401-or-earlier">what
-the v3.40.2 release notes say for projects set up earlier</a>). If your
-project has a folder <code>sessions/</code> already, look first: the new
-rule hides new files there. Keep existing session records separate.
-Never rename or move another user’s records to make this setup fit. Wind
-down moves notes named <code>session_&lt;date&gt;...</code> into dated
-folders, and date folders older than 30 days into <code>archive/</code>
-with everything in them; with the <code>SESSION_NOTES/</code> rule Git
-then sees only that they are gone, so your next
-<code>git commit -a</code> takes them out of the project.</p>
+<p>Use a separate branch and working copy for each agent. From the
+project root, check for existing scripts before copying. The
+<code>-n</code> option keeps any files already there. Stop and compare
+them with the verified release. Older session scripts can commit every
+file and push at sign-off. See the <a
+href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md#if-you-set-up-a-project-with-v3401-or-earlier">guidance
+for earlier installations</a>.</p>
+<p>Keep the wake-up handoffs in <code>sessions/</code>. Inspect any
+existing folder before adding ignore rules that might hide new files.
+Leave earlier records in place. Wind-down organizes the separate
+<code>SESSION_NOTES/</code> folder. It can move a file like
+<code>session_20261227_0930.md</code> into a dated folder and archive
+entire date folders older than 30 days. Moving tracked files into
+ignored paths can cause <code>git commit -a</code> to record their
+removal.</p>
 <pre class="text"><code>mkdir -p scripts .aget
 cp -n &quot;${work:?}/aget/scripts/session_protocol.py&quot; &quot;${work:?}/aget/scripts/wake_up.py&quot; scripts/
 [ -f .aget/config.json ] || printf &#39;%s\n&#39; &#39;{&quot;wake_up&quot;: {&quot;show_release_currency&quot;: false}}&#39; &gt; .aget/config.json
 printf &#39;%s\n&#39; &#39;&#39; &#39;/sessions/&#39; &#39;SESSION_NOTES/&#39; &#39;.session_state.json&#39; &#39;.session_config.json&#39; &gt;&gt; .gitignore</code></pre>
-<p>Add the following instructions to <code>AGENTS.md</code> or, for
-Claude Code, <code>CLAUDE.md</code>. Review the scripts, instructions
-and ignore rules before committing only approved changes. Never commit
-private settings. Share <code>.aget/config.json</code> only if reviewed
-and safe to share. Otherwise have the owner provide the setting locally
-in each copy. Verify the release check is off in every copy before
-running wake-up.</p>
-<p>Create <code>sessions/</code> in each working copy before writing the
-first note. Use a fresh filename for every stop. Carry forward
-unfinished items and read back the note before leaving. A later note can
-hide earlier steps.</p>
-<pre class="text"><code>At the start of a session, run `python3 scripts/wake_up.py` and tell me the Pending Work it shows.
-At the end, write sessions/session_&lt;date&gt;_&lt;unique title&gt;.md with a heading &quot;## Pending Work&quot; and each open step as one &quot;- &quot; line under it, then run
-`python3 scripts/session_protocol.py wind-down`. Do not run sign off.</code></pre>
-<p><code>wake_up.py</code> asks GitHub, with the <code>gh</code> program
-if it is installed, for the newest AGET release, unless
-<code>.aget/config.json</code> switches that off, as the lines above do
-in a project that had no such file. Wind down commits whatever you have
-staged, a password file too, runs your <code>tests</code> folder with
-pytest if you have one, and writes its own note, which holds the
-folder's full path, in <code>SESSION_NOTES/</code>;
-<code>wake_up.py</code> does not read that one. If pytest is not
-installed, no test runs, and the script prints the same warning as for
-failed tests. Give each agent its own branch and working copy, open each
-AI tool in its own copy, and merge when the work is ready. We ran the
-two scripts with two sets of commands, not with two AI tools in your
-project. <a
-href="https://www.aget.dev/capabilities/existing-project/">Adding AGET
-to a project you have</a> shows how to add the rest of AGET's session
-commands and how to take them out again.</p>
+<p>Review each tool’s folder, branch, instructions, connections and
+approval settings. Inspect the scripts and ignore rules before
+committing only the changes approved for sharing. Keep private settings
+local. In each copy, check <code>.aget/config.json</code>. Preserve
+existing settings and confirm <code>show_release_currency</code> is
+<code>false</code> inside <code>wake_up</code>. The commands above only
+create a missing file. This setting controls only the GitHub release
+lookup.</p>
+<p><strong>Before wake-up in each working copy</strong>, confirm the
+project root and its own <code>.aget/</code> directory. Without that
+directory the script can select a parent project. Inspect the reader and
+these local files at the selected root, even with release checks
+off.</p>
+<ul>
+<li>If <code>scripts/wake_up_ext.py</code> exists, wake-up runs its code
+when loading it and calls <code>post_wake</code> if defined.</li>
+<li>If both <code>.aget/skill_reliance_manifest.yaml</code> and
+<code>scripts/check_skill_reliance_manifest.py</code> exist, wake-up
+runs that Python program.</li>
+</ul>
+<p>Have the project owner approve the code, the data it can access and
+any connections it can make before the first run. Repeat the checks when
+the copy or its contents change. If you cannot establish trust or
+permission, stop and read only the approved note directly.</p>
+<p>Create <code>sessions/</code> in each copy if missing. Use a fresh
+name for each handoff. An older note can fall out of view as soon as
+another is saved. Agree on these instructions with the owner and
+reconcile every file your tool reads, including <code>AGENTS.md</code>
+and <code>CLAUDE.md</code> if present.</p>
+<pre class="text"><code>At the start, confirm the approved project root, local programs and data access.
+If anything is uncertain, stop and ask the owner. Read only an approved note directly.
+After approval, run `python3 scripts/wake_up.py` and report the source and pending work.
+At every close, create a fresh sessions/session_&lt;date&gt;_&lt;unique title&gt;.md without replacing any file.
+Stop for a name collision, a symbolic link or an uncertain writer. Ask the owner before proceeding.
+Preserve earlier notes. Carry forward every unfinished step under &quot;## Pending Work&quot;, one &quot;- &quot; line per step.
+Read the saved file back. Check the wake-up source and compare all open steps with the notes and current plan.
+Before wind-down, confirm the staged files and tests are approved in this copy.
+Only then run `python3 scripts/session_protocol.py wind-down`. Do not run sign-off.</code></pre>
+<p>Wind-down commits staged files before running the project’s tests
+with pytest. Inspect what is staged, even in a dedicated copy. A
+password file could be included. Review what the tests can do. Missing
+pytest produces the same warning as failed tests. The command writes the
+full project path to a note in <code>SESSION_NOTES/</code>. Wake-up
+reads the separate handoff in <code>sessions/</code>.</p>
+<p>Review the commits before merging. This example uses two sets of
+shell commands. Check the behavior of your own tools separately. <a
+href="https://www.aget.dev/capabilities/existing-project/">Existing Projects</a> shows how to
+add and remove other session commands.</p>
 <p>To undo the setup, first preserve the notes in each copy. Review and
 revert the dedicated setup commit if you made one. Otherwise restore
 only the lines you changed and remove only files you created for the
@@ -410,8 +447,9 @@ what it does not show</h2>
 <td>Staged files are not separated by agent identity</td>
 </tr>
 <tr>
-<td>Separate copies produce separate commits</td>
-<td>Each copy has its own staged work</td>
+<td>A’s commit lists only <code>shipping.py</code> and B’s only
+<code>tax.py</code></td>
+<td>Separate working copies kept these staged changes apart</td>
 </tr>
 <tr>
 <td>Wake up prints different open items</td>
@@ -445,11 +483,17 @@ working copies.</p>
 This guide did not try those skills or the fleet tools. The example’s
 results cover the two session scripts and the Git operations shown.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>What does each working copy stage separately?</strong></p>
+<p><a href="https://git-scm.com/docs/git-worktree#_commands">Git’s
+worktree manual</a> explains which parts of a repository are shared.
+Under “add,” look for HEAD and index. Each linked working tree has its
+own staging area. Two people can still edit the same line.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a
-href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/aget_session_protocol.py"><code>scripts/aget_session_protocol.py</code></a>,
-which <code>scripts/session_protocol.py</code> links to: wind-down
-commits staged files; sign-off attempts to push the branch.</li>
+href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/aget_session_protocol.py"><code>scripts/aget_session_protocol.py</code></a>
+is the template link target copied into the sample. Wind-down commits
+staged files. Sign-off attempts to push the branch.</li>
 <li><a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/wake_up.py"><code>scripts/wake_up.py</code></a>:
 reads pending work from the newest matching session note.</li>
@@ -476,14 +520,15 @@ Include the page URL, release, relevant tool versions and the difference
 you observed with the sample. Omit names, local paths, logs and private
 material.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>Drafted with AI for AGET Framework and revised with OpenAI Codex.
-AGET Framework owns this guide and its corrections; the example uses
-publicly released Apache-2.0 source. An AI agent ran a draft of the
-example in bash and zsh, with a local copy of the public release in
-place of the download. The runs used macOS with Python 3.14.8 and 3.9.6;
-Linux and Windows were not tried.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. The revised example also ran in Bash and zsh on one Mac with Python 3.14.8 and fresh downloads of the public release. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p>The example uses publicly released Apache-2.0 source. An AI agent ran
+a draft of the example in bash and zsh, with a local copy of the public
+release in place of the download. The runs used macOS with Python 3.14.8
+and 3.9.6; Linux and Windows were not tried.</p>
 <p>AGET Framework arranged this internal check on December 30, 2026. A
-separate AI operator ran the printed example with fresh public downloads
+separate AI operator ran the earlier example with fresh public downloads
 in Bash and zsh, each with Python 3.14.8 and 3.9.6 on one Mac. The
 operator used the system temporary-directory tool through a helper that
 put the sample in an isolated folder. These runs cover the disposable

@@ -1,12 +1,18 @@
 # Friction Management in AGET: finding and addressing recurring interruptions
 
-By AGET Framework · December 22, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-22 · Updated 2026-Dec-30
 
-Which interruptions deserve engineering work, and which protect an important decision? If you operate several AI coding agents, start with the coverage line in a friction report. In AGET’s v3.40.2 example, the leading cause changes between two complete reviews of synthetic records. A third review shows what happens when one member’s records disappear. Its ranking is provisional because it covers only one of two members. It leaves real prompt delivery and the value of any change untested.
+A weekly report puts one interruption at the top of the list. Then you notice it could read the records of only one of your two agents. Would you still act on the ranking?
+
+AGET’s friction report tells you whose records it could read. In this exercise the leading cause changes between two complete reviews. When one member’s records become unavailable, the report names that member and marks the comparison as provisional. You’ll see how to spot the gap before spending time on the wrong fix.
+
+**What was tested.** The capture, review and reporting scripts use AGET v3.40.2 and two simulated members. The linked sample reports illustrate v3.40.0.
+
+**Changing AI tools?** A quiet report can mean the new tool never captured the interruptions. The worker’s prompt hook is configured for Claude Code. The example feeds sample input straight to the script. Before comparing reports, ask the owner for [evidence of capture](#capture-near-the-interruption) in the relevant tool and mode.
 
 ## What you can do with friction management
 
-Imagine operating two persistent agents that share some tools but have different responsibilities. One regularly repeats a setup sequence. The other encounters occasional tool stalls and asks for human approval at sensitive steps. A few anecdotes from each make the repeated setup, the stalls and the approvals all sound like inconveniences. A decision based on that impression risks spending engineering time on the wrong problem or weakening an important control.
+Imagine two agents sharing tools. One repeats the same setup every morning. The other waits for approval before a sensitive change. Both lose time, but removing the approval could cost you control over the change. The exercise measures neither real prompt delivery nor the value of removing a step.
 
 The [friction reduction strategy](https://github.com/aget-framework/aget/blob/v3.40.2/ontology/ONTOLOGY_personal_ai_systems_v1.0.yaml#L813-L836) treats recurring interruptions as observations that can inform action. The framework provides a route to capture them close to their occurrence, a durable classification record, and a supervisor review that reconciles the observations with evidence coverage. The resulting report can inform the next improvement decision in an [agent fleet](https://w3id.org/aget/vocab#Agent_Fleet), a collection of agents organized and managed together.
 
@@ -26,13 +32,13 @@ AGET has a member-local and a supervisor-level path. This separation matters in 
 
 ### Capture near the interruption
 
-Before recording an interruption, confirm permission to store the text and who may read it. Use only the minimum approved detail. Leave out private prompts, identities, project paths and secrets. When the audience or permission is uncertain, stop. Use synthetic examples for practice.
+In a live project, use the owner’s approved procedure. A linked Git worktree can write to the main checkout. Before recording an interruption, confirm permission to store the text and who may read it. Use only the minimum approved detail. Leave out private prompts, identities, project paths and secrets. When the audience or permission is uncertain, stop. Use synthetic examples for practice.
 
 The public `capture_friction.py` utility records a submitted observation in `sessions/friction_captures.md`. Each completed capture receives a [capture identifier](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L48), timestamp and content. The record establishes what was reported. The underlying event and cause may still require corroboration.
 
 A [software hook](https://w3id.org/aget/vocab#Software_Hook) can supply an observation when a user submits a prompt containing a [friction marker](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md?plain=1#L40-L41) (a typed prefix such as `note friction:`). Capturing from the runtime requires the relevant integration to be installed and configured; the worker template (the public starting repository for an AGET worker agent) ships it wired for Claude Code (`.claude/settings.json`), and other runtimes need their own. The demonstration below supplies representative hook-shaped input directly to the released capture script. This makes the capture logic reproducible in a terminal independent of any particular interactive model or vendor runtime.
 
-The marker can match inside a longer message, and the text after it can include subsequent lines. A capture failure can leave the prompt running with exit code zero. Check the capture ID against the entry before relying on it. A linked Git worktree can write to the main checkout. When changing tools, the saved files can travel. The new tool’s hook, permission settings and event IDs need a separate check in each interaction mode.
+The marker can match inside a longer message, and the text after it can include subsequent lines. A capture failure can leave the prompt running with exit code zero. Check the capture ID against the entry before relying on it. When changing tools, the saved files can travel. The new tool’s hook, permission settings and event IDs need a separate check in each interaction mode.
 
 An event can be delivered twice. The released capture path recognizes repeat delivery for the same event identity, session and body and recovers the original capture identifier. Independent events may have identical wording and each warrant their own record. This difference is consequential for a later ranking based on frequency. The protection depends on the client sending an event or message ID. A delivery with no usable ID is recorded every time, by design, and an integer ID is read as the same ID as its text form. The friction specification also records as an open question whether the Claude harness's per-prompt payload carries such an ID (OQ-6), so in practice a repeated delivery may be recorded twice.
 
@@ -153,7 +159,7 @@ Use an existing report that you are authorized to read. Check the declared inven
 
 Creating a real baseline, collecting prompts, changing a control or restoring custody requires a separate procedure approved by the responsible owner. A fresh baseline cannot recreate missing history. Preserve the original records and leave them in place while the owner checks recovery options.
 
-For repeated setup, one possible experiment is a reusable [agent skill](https://w3id.org/aget/vocab#Agent_Skill). A later evaluation would need comparable observation windows, member lists and capture coverage, as well as evidence that all required initialization checks still pass.
+For repeated setup, one possible experiment is a reusable [agent skill](https://w3id.org/aget/vocab#Agent_Skill). [Skills and Tools](../skills-and-tools/index.md) shows how to check an edited skill for a missing script or a reference to a missing skill. A later evaluation would need comparable observation windows, member lists and capture coverage, as well as evidence that all required initialization checks still pass.
 
 ## Independent verification
 
@@ -162,6 +168,12 @@ AGET Framework arranged this internal check. On December 30, 2026, an independen
 The first review was unavailable. The baseline was incomplete even with two readable members. The next two reviews were complete, with the leading cause changing from `repeat-setup` to `tool-stall`. Once one ledger was missing, the report named beta and counted only one of two members. The helper checked the repeated capture ID with assertions enabled. The command log does not separately record both ID values.
 
 ## Sources and further reading
+
+**What could the report have missed?**
+
+[Claude Code’s hook reference](https://code.claude.com/docs/en/hooks#userpromptsubmit) describes when UserPromptSubmit fires. Check the event and the active configuration before interpreting a quiet report. The sample supplied its own input.
+
+**AGET sources for this example**
 
 - [AGET v3.40.2 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md)
 - [AGET Friction Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_FRICTION_SPEC.md) — capture, triage, review and completeness contract.
@@ -176,8 +188,12 @@ AGET Framework handles corrections through [AGET issues](https://github.com/aget
 
 ## Additional acknowledgements
 
-The earlier guide reports the following credits and checks.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
 
-Drafted with OpenAI Codex for AGET Framework. The figures depict the referenced release architecture and the constructed demonstration. Before first publication, an independent AI reviewer ran the example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. The update added a nonempty-path check for the temporary directory. The update of December 29 corrects the order of the example's steps, two definitions, and what is said about custody and the ranking; for it, an AI agent ran the example again on December 26, on a local copy of the public release, and a separate AI reviewer read the changed sentences.
+**Earlier checks.** The figures illustrate the architecture and simulated review. AI reviewers ran the original example and checked the text separately. The authoring agent repeated it for the December 26 update. A local December 26 replay informed the December 29 revision. Separate readers checked both revisions.
 
-This revision was prepared with OpenAI Codex.
+## Selected changes
+
+- **2026-Dec-30** · Added checks for the downloaded helper and explained when missing records should pause a comparison.
+- **2026-Dec-29** · Corrected the order of the reviews and explained how the score counts interruptions within the operator’s reach.
+- **2026-Dec-26** · Moved the exercise to v3.40.2 and added a check for an empty temporary folder path.

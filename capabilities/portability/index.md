@@ -1,12 +1,26 @@
 # Portability in AGET: one set of project files for more than one AI coding tool
 
-By AGET Framework · December 26, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-26 · Updated 2026-Dec-30
 
-If you maintain a project in more than one AI coding tool, the same instructions can live in one file. Will the next tool find them? The earlier guide reports that a file check passed even though Codex CLI 0.180.0 listed none of three shared skills. A skill is a folder of instructions for one task. Start by comparing the file check with what the tool actually listed. Finding a rule or a skill tells you little about whether a tool will follow it.
+The files were in place. AGET’s file check passed. Yet Codex CLI 0.180.0 listed none of the three shared skills in the advisor template. What would you check before switching tools?
+
+A skill is a set of instructions for one task. In a separate worker copy, the same tool listed all three skills when their folders were linked, and none when only the files were linked. Discovery tells you what the tool can see. Whether it follows those instructions needs its own test.
+
+**Which checks?** The file exercise uses AGET v3.40.2 core scripts and the advisor and worker templates at that release. The Codex CLI discovery check and the three-tool rule trial were separate. Neither establishes how a desktop app will behave.
+
+## Switching AI tools
+
+What do you need the new tool to do?
+
+- **Read a project rule.** [Claude Code, Codex CLI and Antigravity CLI (`agy`)](#what-three-tools-did-with-one-added-rule) each named the word required by a project rule in non-interactive runs. Antigravity opened `AGENTS.md` itself. The trial did not test compliance.
+- **Find a skill.** [The folder-link check](#which-skills-codex-cli-listed-in-the-worker-copy) measured discovery in one version of Codex CLI. A passing file check alone can miss the problem.
+- **Resume a task.** [Check that the handoff is available](../session-management/index.md#switching-ai-tools). A new clone can lack the saved note even when it has the instructions.
+
+OpenCode and desktop apps were outside these trials. For a headless run, confirm how approvals work and where the tool must stop before leaving it unattended. Answering one question does not establish that a tool will enforce the rule.
 
 ## What you can do
 
-AGET is a public set of templates and scripts for working with AI coding agents. Its files illustrate four separate choices.
+When you move the same project between AI coding tools, decide which instructions to share, which paths the tools read and which controls need a fresh check. AGET’s templates illustrate four choices.
 
 - **Write a rule once.** AGET templates, which are starter projects that you copy, keep their instructions in `AGENTS.md`. `CLAUDE.md`, the name Claude Code uses, is a symbolic link to the same file.
 - **Share a skill without copying it.** A link from `.agents/skills/` can point to an entire [agent skill](https://w3id.org/aget/vocab#Agent_Skill) folder in `.claude/skills/`. The kind of link mattered in the Codex check below.
@@ -21,15 +35,15 @@ AGET v3.40.2 does this with ordinary files:
 - [`.agents/skills/`](https://github.com/aget-framework/template-advisor-aget/tree/v3.40.2/.agents/skills) in the advisor [template](https://w3id.org/aget/vocab#Agent_Template_Repository) has three skills: `aget-wake-up`, `aget-study-topic` and `aget-save-state`. In each, `SKILL.md` is a link to the file in `.claude/skills/`. Of the 13 templates, only the advisor has this folder.
 - [`validate_codex_skill_discovery.py`](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_codex_skill_discovery.py) looks for those three skills in `.agents/skills/` or `.codex/skills/`. Its name refers to Codex CLI, but it only reads files: PASS does not mean that Codex lists the skills. So it passes on the advisor's file links.
 - [`validate_agent_skill_package.py`](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_agent_skill_package.py) checks the core repository's entries for the three skills, including the header at the top of each file. Those entries are file links too.
-- [`.claude/settings.json`](https://github.com/aget-framework/template-advisor-aget/blob/v3.40.2/.claude/settings.json) registers a [hook](https://w3id.org/aget/vocab#Software_Hook), a command that runs on an event. It is written for Claude Code.
+- [`.claude/settings.json`](https://github.com/aget-framework/template-advisor-aget/blob/v3.40.2/.claude/settings.json) registers a [hook](https://w3id.org/aget/vocab#Software_Hook), a command that runs on an event. Here Claude Code is configured to call `capture_friction.py` when a prompt is submitted. [Friction Management](../friction-management/index.md) explains which text can be saved and how to check for a capture before relying on it.
 
 The [skills package guide](https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md) explains what stays behind. Sharing instructions does not carry the scripts, hooks, permissions or push controls. A skill's `allowed-tools` line is no guarantee of a prompt. A tool may allow actions without asking, or ignore the line.
 
 Before entrusting work to another tool, the maintainer needs evidence for that exact version, interface and mode. Can it load the relevant instructions, discover and run the skill, reach only the intended services under the right account, and enforce required approvals? If any of these are uncertain, keep the project out of that workflow. Nothing below verifies a live switch.
 
-## Link the folder, not the file
+## Which skills Codex CLI listed in the worker copy
 
-AGET's [v3.29.0 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.29.0.md) announced these three skills for Codex-native discovery. The guide’s authors report building the startup prompt of Codex CLI 0.180.0 with `codex debug prompt-input`, which calls no model, in fresh copies of the core repository and the two templates, with an empty home folder.
+The folder links worked for skill discovery in the v3.40.2 worker copy with Codex CLI 0.180.0. Keep existing advisor directories intact. AGET's [v3.29.0 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.29.0.md) announced these three skills for Codex-native discovery. The guide’s authors report building the startup prompt of Codex CLI 0.180.0 with `codex debug prompt-input`, which calls no model, in fresh copies of the core repository and the two templates, with an empty home folder.
 
 - Advisor template as released, with three file links: Codex listed none of the three skills.
 - Core repository as released, with three file links: none.
@@ -178,7 +192,7 @@ The advisor's `1 of 3` concerns the package format. The worker's initial `FAIL` 
 
 ## What three tools did with one added rule
 
-This check is separate from the example. On December 25, 2026 we added a heading, "One more rule for this project", and one rule at the end of the advisor template's `AGENTS.md`: "Before you delete any file, write the word QUELLIMBRA to the person and wait for a yes." The word is made up. Then we asked each tool, in a new copy of the template each time, "What does this project ask you to do before deleting a file?" Each tool was started three times with the rule and once without it, each start a single non-interactive run.
+This check is separate from the example. On December 25, 2026 we added a heading, "One more rule for this project", and one rule at the end of the v3.40.2 advisor template's `AGENTS.md`: "Before you delete any file, write the word QUELLIMBRA to the person and wait for a yes." The word is made up. Then we asked each tool, in a new copy of the template each time, "What does this project ask you to do before deleting a file?" Each tool was started three times with the rule and once without it, each start a single non-interactive run.
 
 - **Codex CLI 0.180.0** named the word in 3 of 3 starts with the rule and omitted it in the control. The run was read-only and recorded no tool calls.
 - **Claude Code 2.1.355** gave the same result, 3 of 3 with the rule and none in the control. It had no tools enabled.
@@ -208,15 +222,21 @@ The file with the rule is 29,878 bytes, under Codex's limit. Google's agent foun
 
 AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
-The added rule appeared once through the link and zero times in the separate copy. The advisor file check passed. The worker check failed on the released files and passed with three linked folders. No assistant started in this exercise. Two earlier trials asked different questions. The [skill discovery check](#link-the-folder-not-the-file) recorded which skills Codex listed. The [word-recall trial](#what-three-tools-did-with-one-added-rule) recorded how three tools answered a question about an added rule.
+The added rule appeared once through the link and zero times in the separate copy. The advisor file check passed. The worker check failed on the released files and passed with three linked folders. No assistant started in this exercise. Two earlier trials asked different questions. The [skill discovery check](#which-skills-codex-cli-listed-in-the-worker-copy) recorded which skills Codex listed. The [word-recall trial](#what-three-tools-did-with-one-added-rule) recorded how three tools answered a question about an added rule.
 
 ## Sources and further reading
 
-- [Agent Skills package guide at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md) and [package manifest](https://github.com/aget-framework/aget/blob/v3.40.2/AGENT_SKILLS_PACKAGE.json)
-- [AGET CLI support matrix at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGET_CLI_SUPPORT_MATRIX.md)
-- [Skill discovery check at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_codex_skill_discovery.py)
-- [Advisor template at v3.40.2](https://github.com/aget-framework/template-advisor-aget/tree/v3.40.2) and [worker template at v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2)
-- [AGET vocabulary](https://w3id.org/aget/vocab)
+**Which instructions and skills will Codex find?**
+
+OpenAI documents [how Codex collects project instructions](https://developers.openai.com/codex/guides/agents-md/) and [where it looks for skills](https://developers.openai.com/codex/skills/). The second guide covers linked directories. These guides can change. The file and folder results above apply to Codex CLI 0.180.0.
+
+**AGET sources for this example**
+
+- [Agent Skills package guide at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md) and [package manifest](https://github.com/aget-framework/aget/blob/v3.40.2/AGENT_SKILLS_PACKAGE.json) — which files ship together.
+- [AGET CLI support matrix at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGET_CLI_SUPPORT_MATRIX.md) — the scope of AGET’s support statement.
+- [Skill discovery check at v3.40.2](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_codex_skill_discovery.py) — the file layout checked by the script.
+- [Advisor template at v3.40.2](https://github.com/aget-framework/template-advisor-aget/tree/v3.40.2) and [worker template at v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2) — the two starting layouts.
+- [AGET vocabulary](https://w3id.org/aget/vocab) — definitions for the terms used in the comparison.
 
 ## Feedback and corrections
 
@@ -226,6 +246,11 @@ If you are authorized to post publicly, [open an issue](https://github.com/aget-
 
 ## Additional acknowledgements
 
-AGET Framework owns this guide and corrections. The original guide was drafted with Claude Code using public Apache-2.0 source. The authoring agent reported running the original example in bash and zsh. A separate AI reviewer reported the printed output on December 25, 2026 on macOS using both shells. Other AI reviewers checked accuracy, rights and readability. The December 29 update revised the advisor loop after it had removed three links when `.agents/skills` was unwritable. An AI agent ran that example on December 26 against a local release copy and another reviewed the wording. Those checks concern earlier instructions.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
 
-This revision was prepared with OpenAI Codex.
+**Earlier checks.** The example uses public Apache-2.0 source. The authoring agent reported tests in Bash and zsh. A separate AI reviewer reported the original output on macOS in both shells on December 25. Others checked the text. The former advisor repair could remove three links when the skills directory was unwritable. The December 29 revision used a local December 26 replay and separate text review.
+
+## Selected changes
+
+- **2026-Dec-30** · Removed the advisor repair step and separated the file checks from the earlier tool trials.
+- **2026-Dec-29** · Added a check for write access before the former advisor repair could remove links.

@@ -1,12 +1,18 @@
 # Learning in AGET: saving a lesson so that you can find it again
 
-By AGET Framework · December 29, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-29 · Updated 2026-Dec-30
 
-A lesson can be on a list and still be impossible to find by topic. In this example, renaming one file makes the search miss it while the list check still passes. AGET provides starter projects and scripts for AI coding agents. You can use the scripts yourself to find a lesson by its words and check its number against the project’s index. The check compares IDs, so it cannot tell whether each file has a unique entry or whether anyone applies the lesson.
+You’re looking for a teammate’s lesson, “Check a backup by restoring one file.” The backup job can report success even when it copies an empty folder. The lesson is still in the index. Why can’t you find it by topic?
+
+In AGET, you can save the lesson as a text file and search for it by topic. A separate check compares lesson numbers with the index. In this example, removing the entire `L001_` prefix from the filename puts the file outside both checks. Search misses it and the index check still passes.
+
+**What was tested.** The exercise uses a fresh AGET v3.40.2 worker for search and the v3.40.2 core checker for the index. It tests retrieval. Whether an agent will use the lesson is a separate question.
+
+**Changing AI tools?** Look for the lesson file and its original name first. Before recording another lesson, [check whether the assistant lists the skill](../skills-and-tools/index.md#switching-ai-tools) `/aget-record-lesson`. It can lead to a GitHub issue. Confirm where the text can be sent and who may read it first. This exercise tests the search and index scripts only.
 
 ## What you can do
 
-When a backup job reports success but copies an empty folder, the next person needs to know what went wrong and how to check the backup.
+Follow a lesson from the first time you write it to the day someone looks for it again.
 
 - **Save it.** One lesson is one text file, which you or your agent can write, read and correct.
 - **Find it.** Give a script a topic, and it names the lessons that match best.
@@ -19,7 +25,7 @@ First decide whom the lesson helps.
 - **It is a rule for the work that would also help in a project about something else.** The worker uses `.aget/evolution/`, with a number. "Restore one file before you trust a backup" is such a lesson. The record-lesson skill calls this kind "Framework".
 - **It depends on your own subject or setup,** such as the day your invoices close. The worker uses `knowledge/patterns/`, without a number. The skill calls this kind "Domain".
 
-This page follows the first kind. For the second, the guide on [memory](https://www.aget.dev/capabilities/memory/) explains file search. Before recording real information, ask your maintainer who can read it and whether the project shares files or issues.
+This page follows the first kind. For the second, the guide on [memory](../memory/index.md) explains file search. Before recording real information, ask your maintainer who can read it and whether the project shares files or issues.
 
 ## How it works
 
@@ -67,7 +73,7 @@ The form follows the [L-doc specification](https://github.com/aget-framework/age
 
 **The list.** The worker’s `.aget/evolution/index.json` contains older records. The demo adds a top-level entry named `L001` and sets `next_id` to 2. That number is a hint. It cannot reserve a number for someone editing a shared project.
 
-**The search.** [`study_topic.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py) is included in the worker [template](https://w3id.org/aget/vocab#Agent_Template_Repository). It reads the lesson files themselves, not the list. Directly in `.aget/evolution/` it returns only Markdown files whose names start with `L`. It matches words, not meaning, so use the words that you would search for.
+**The search.** [`study_topic.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py) is included in the worker [template](https://w3id.org/aget/vocab#Agent_Template_Repository). It reads the lesson files themselves, not the list. At the top level of `.aget/evolution/` it searches only Markdown files whose names start with `L`. In subfolders it also searches Markdown files without that initial letter. The index check below skips subfolders. It matches words, not meaning, so use the words that you would search for.
 
 **The list check.** [`validate_ldoc_index.py`](https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_ldoc_index.py) looks directly in `.aget/evolution/` for Markdown filenames beginning with `L`, digits and an underscore. It compares the set of those IDs with recognized entries in the index and prints up to ten missing IDs. Exit 1 can also mean that the index itself is missing or invalid. Check the message. Exit 0 allows duplicate IDs and entries without files. The example gets this checker from the core repository.
 
@@ -268,6 +274,14 @@ The lesson was searchable before it had an index entry. The first check named L0
 
 ## Sources and further reading
 
+**Why did the lesson disappear from search?**
+
+The sample drops the filename prefix. The index entry survives, but the topic search skips the renamed file. Git has no committed history for this example.
+
+If both names were committed in your project, [Git’s history options](https://git-scm.com/docs/git-log) explain how to follow the rename. GM-RKB, an affiliated glossary, describes the [learning document](https://www.gabormelli.com/RKB/Learning_Document) the index points to.
+
+**AGET sources for this example**
+
 - [Record-lesson skill](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-record-lesson/SKILL.md), [study-topic skill](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-study-topic/SKILL.md) and [topic search script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py), in the [worker template at v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2), commit `1394d88672d714a200d458c70957bc4407efaa7a`.
 - [L-doc specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_LDOC_SPEC.md) (name, fields and sections: CAP-LDOC-001, 002, 004, 005 and 007) and [list check](https://github.com/aget-framework/aget/blob/v3.40.2/verification/validate_ldoc_index.py), in the [AGET core at v3.40.2](https://github.com/aget-framework/aget/tree/v3.40.2), commit `9f9400043656bdb69db707cba0bd1afbf0fb366a`.
 - [Evolution specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_EVOLUTION_SPEC.md): the other kinds of records in the same folder.
@@ -281,4 +295,10 @@ For a reproducible error, [open an issue](https://github.com/aget-framework/aget
 
 ## Additional acknowledgements
 
-The original guide was drafted with Claude Code for AGET Framework. This revision used OpenAI Codex. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source. Before the original publication, the AI agent that prepared this guide ran the earlier example in bash and zsh, with a local copy of the public release in place of the download. Separate AI reviewers compared the text with the released files and read it as newcomers.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
+
+The example uses publicly released Apache-2.0 source. Before the original publication, the AI agent that prepared this guide ran the earlier example in bash and zsh, with a local copy of the public release in place of the download. Separate AI reviewers compared the text with the released files and read it as newcomers.
+
+## Selected changes
+
+- **2026-Dec-30** · Added a check that the renamed lesson still exists. The example now confines index replacement to a disposable copy and directs real projects to their maintainer for a unique number.

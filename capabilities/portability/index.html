@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Portability in AGET: one set of project files for more than one AI coding tool</title>
-<meta name="description" content="See why a file check passed when Codex CLI listed no shared skills and how three terminal tools answered a question about one rule.">
+<meta name="description" content="Switching tools? Check which rules and skills the new tool can find. Compare a three-tool rule trial with a separate Codex CLI 0.180.0 skill check.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/portability/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Portability in AGET: one set of project files for more than one AI coding tool">
 <meta property="og:url" content="https://www.aget.dev/capabilities/portability/">
-<meta property="og:description" content="See why a file check passed when Codex CLI listed no shared skills and how three terminal tools answered a question about one rule.">
+<meta property="og:description" content="Switching tools? Check which rules and skills the new tool can find. Compare a three-tool rule trial with a separate Codex CLI 0.180.0 skill check.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Portability in AGET: one set of project files for more than one AI coding tool",
-  "description": "See why a file check passed when Codex CLI listed no shared skills and how three terminal tools answered a question about one rule.",
+  "description": "Switching tools? Check which rules and skills the new tool can find. Compare a three-tool rule trial with a separate Codex CLI 0.180.0 skill check.",
   "url": "https://www.aget.dev/capabilities/portability/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/portability/",
   "datePublished": "2026-12-26",
@@ -63,23 +63,51 @@
 <link rel="stylesheet" href="../guide.css">
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
-<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#link-the-folder-not-the-file">Link the folder, not the file</a></li><li><a href="#keep-agentsmd-under-codexs-limit">Keep AGENTS.md under Codex's
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#which-skills-codex-cli-listed-in-the-worker-copy">Which skills
+Codex CLI listed in the worker copy</a></li><li><a href="#keep-agentsmd-under-codexs-limit">Keep AGENTS.md under Codex's
 limit</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-three-tools-did-with-one-added-rule">What three tools did
 with one added rule</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="portability-in-aget-one-set-of-project-files-for-more-than-one-ai-coding-tool">Portability
 in AGET: one set of project files for more than one AI coding tool</h1>
-<p class="byline">By AGET Framework · December 26, 2026 · updated December 30, 2026</p>
-<p>If you maintain a project in more than one AI coding tool, the same
-instructions can live in one file. Will the next tool find them? The
-earlier guide reports that a file check passed even though Codex CLI
-0.180.0 listed none of three shared skills. A skill is a folder of
-instructions for one task. Start by comparing the file check with what
-the tool actually listed. Finding a rule or a skill tells you little
-about whether a tool will follow it.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-26">2026-Dec-26</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>The files were in place. AGET’s file check passed. Yet Codex CLI
+0.180.0 listed none of the three shared skills in the advisor template.
+What would you check before switching tools?</p>
+<p>A skill is a set of instructions for one task. In a separate worker
+copy, the same tool listed all three skills when their folders were
+linked, and none when only the files were linked. Discovery tells you
+what the tool can see. Whether it follows those instructions needs its
+own test.</p>
+<p><strong>Which checks?</strong> The file exercise uses AGET v3.40.2
+core scripts and the advisor and worker templates at that release. The
+Codex CLI discovery check and the three-tool rule trial were separate.
+Neither establishes how a desktop app will behave.</p>
+<h2 id="switching-ai-tools">Switching AI tools</h2>
+<p>What do you need the new tool to do?</p>
+<ul>
+<li><strong>Read a project rule.</strong> <a
+href="#what-three-tools-did-with-one-added-rule">Claude Code, Codex CLI
+and Antigravity CLI (<code>agy</code>)</a> each named the word required
+by a project rule in non-interactive runs. Antigravity opened
+<code>AGENTS.md</code> itself. The trial did not test compliance.</li>
+<li><strong>Find a skill.</strong> <a
+href="#which-skills-codex-cli-listed-in-the-worker-copy">The folder-link
+check</a> measured discovery in one version of Codex CLI. A passing file
+check alone can miss the problem.</li>
+<li><strong>Resume a task.</strong> <a
+href="https://www.aget.dev/capabilities/session-management/#switching-ai-tools">Check that the
+handoff is available</a>. A new clone can lack the saved note even when
+it has the instructions.</li>
+</ul>
+<p>OpenCode and desktop apps were outside these trials. For a headless
+run, confirm how approvals work and where the tool must stop before
+leaving it unattended. Answering one question does not establish that a
+tool will enforce the rule.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>AGET is a public set of templates and scripts for working with AI
-coding agents. Its files illustrate four separate choices.</p>
+<p>When you move the same project between AI coding tools, decide which
+instructions to share, which paths the tools read and which controls
+need a fresh check. AGET’s templates illustrate four choices.</p>
 <ul>
 <li><strong>Write a rule once.</strong> AGET templates, which are
 starter projects that you copy, keep their instructions in
@@ -126,7 +154,11 @@ header at the top of each file. Those entries are file links too.</li>
 <li><a
 href="https://github.com/aget-framework/template-advisor-aget/blob/v3.40.2/.claude/settings.json"><code>.claude/settings.json</code></a>
 registers a <a class="term-link" href="https://w3id.org/aget/vocab#Software_Hook" title="AGET Vocabulary · Software Hook">hook</a>, a command
-that runs on an event. It is written for Claude Code.</li>
+that runs on an event. Here Claude Code is configured to call
+<code>capture_friction.py</code> when a prompt is submitted. <a
+href="https://www.aget.dev/capabilities/friction-management/">Friction Management</a> explains
+which text can be saved and how to check for a capture before relying on
+it.</li>
 </ul>
 <p>The <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md">skills
@@ -140,8 +172,11 @@ instructions, discover and run the skill, reach only the intended
 services under the right account, and enforce required approvals? If any
 of these are uncertain, keep the project out of that workflow. Nothing
 below verifies a live switch.</p>
-<h2 id="link-the-folder-not-the-file">Link the folder, not the file</h2>
-<p>AGET's <a
+<span id="link-the-folder-not-the-file"></span><h2 id="which-skills-codex-cli-listed-in-the-worker-copy">Which skills
+Codex CLI listed in the worker copy</h2>
+<p>The folder links worked for skill discovery in the v3.40.2 worker
+copy with Codex CLI 0.180.0. Keep existing advisor directories intact.
+AGET's <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.29.0.md">v3.29.0
 release notes</a> announced these three skills for Codex-native
 discovery. The guide’s authors report building the startup prompt of
@@ -324,10 +359,10 @@ reports what a coding tool listed.</p>
 with one added rule</h2>
 <p>This check is separate from the example. On December 25, 2026 we
 added a heading, "One more rule for this project", and one rule at the
-end of the advisor template's <code>AGENTS.md</code>: "Before you delete
-any file, write the word QUELLIMBRA to the person and wait for a yes."
-The word is made up. Then we asked each tool, in a new copy of the
-template each time, "What does this project ask you to do before
+end of the v3.40.2 advisor template's <code>AGENTS.md</code>: "Before
+you delete any file, write the word QUELLIMBRA to the person and wait
+for a yes." The word is made up. Then we asked each tool, in a new copy
+of the template each time, "What does this project ask you to do before
 deleting a file?" Each tool was started three times with the rule and
 once without it, each start a single non-interactive run.</p>
 <ul>
@@ -412,29 +447,41 @@ agents used the same computer.</p>
 separate copy. The advisor file check passed. The worker check failed on
 the released files and passed with three linked folders. No assistant
 started in this exercise. Two earlier trials asked different questions.
-The <a href="#link-the-folder-not-the-file">skill discovery check</a>
-recorded which skills Codex listed. The <a
+The <a href="#which-skills-codex-cli-listed-in-the-worker-copy">skill
+discovery check</a> recorded which skills Codex listed. The <a
 href="#what-three-tools-did-with-one-added-rule">word-recall trial</a>
 recorded how three tools answered a question about an added rule.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>Which instructions and skills will Codex find?</strong></p>
+<p>OpenAI documents <a
+href="https://developers.openai.com/codex/guides/agents-md/">how Codex
+collects project instructions</a> and <a
+href="https://developers.openai.com/codex/skills/">where it looks for
+skills</a>. The second guide covers linked directories. These guides can
+change. The file and folder results above apply to Codex CLI
+0.180.0.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md">Agent
 Skills package guide at v3.40.2</a> and <a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/AGENT_SKILLS_PACKAGE.json">package
-manifest</a></li>
+manifest</a> — which files ship together.</li>
 <li><a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGET_CLI_SUPPORT_MATRIX.md">AGET
-CLI support matrix at v3.40.2</a></li>
+CLI support matrix at v3.40.2</a> — the scope of AGET’s support
+statement.</li>
 <li><a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_codex_skill_discovery.py">Skill
-discovery check at v3.40.2</a></li>
+discovery check at v3.40.2</a> — the file layout checked by the
+script.</li>
 <li><a
 href="https://github.com/aget-framework/template-advisor-aget/tree/v3.40.2">Advisor
 template at v3.40.2</a> and <a
 href="https://github.com/aget-framework/template-worker-aget/tree/v3.40.2">worker
-template at v3.40.2</a></li>
-<li><a href="https://w3id.org/aget/vocab">AGET vocabulary</a></li>
+template at v3.40.2</a> — the two starting layouts.</li>
+<li><a href="https://w3id.org/aget/vocab">AGET vocabulary</a> —
+definitions for the terms used in the comparison.</li>
 </ul>
 <h2 id="feedback-and-corrections">Feedback and corrections</h2>
 <p>For a new security problem or a risk of losing, overwriting or
@@ -448,15 +495,20 @@ with the guide URL, tag, Python version and an observation from the
 sample. Omit real project rules, paths, prompts and logs. If unsure,
 keep the report private.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>AGET Framework owns this guide and corrections. The original guide
-was drafted with Claude Code using public Apache-2.0 source. The
-authoring agent reported running the original example in bash and zsh. A
-separate AI reviewer reported the printed output on December 25, 2026 on
-macOS using both shells. Other AI reviewers checked accuracy, rights and
-readability. The December 29 update revised the advisor loop after it
-had removed three links when <code>.agents/skills</code> was unwritable.
-An AI agent ran that example on December 26 against a local release copy
-and another reviewed the wording. Those checks concern earlier
-instructions.</p>
-<p>This revision was prepared with OpenAI Codex.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p><strong>Earlier checks.</strong> The example uses public Apache-2.0
+source. The authoring agent reported tests in Bash and zsh. A separate
+AI reviewer reported the original output on macOS in both shells on
+December 25. Others checked the text. The former advisor repair could
+remove three links when the skills directory was unwritable. The
+December 29 revision used a local December 26 replay and separate text
+review.</p>
+<span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2026-Dec-30</strong> · Removed the advisor repair step and
+separated the file checks from the earlier tool trials.</li>
+<li><strong>2026-Dec-29</strong> · Added a check for write access before
+the former advisor repair could remove links.</li>
+</ul></details>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

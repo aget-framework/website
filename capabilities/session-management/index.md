@@ -1,16 +1,32 @@
 # Session Management in AGET: preserving work across agent sessions
 
-By AGET Framework · December 22, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-22 · Updated 2026-Dec-30
 
-**What you can recover.** Before you leave a project, check that your handoff was actually saved. AGET's [wind-down](https://w3id.org/aget/vocab#Termination_Protocol) normally writes a note when it detects unfinished plans. A session note modified in the past 30 minutes can cause it to skip the close entirely. [Wake-up](https://w3id.org/aget/vocab#Initialization_Protocol) points to the most recently modified matching note and lists up to ten pending items by default. Check its source against your close receipt and read the current plan before acting.
+You reopen yesterday’s draft in a fresh chat. Was checking the links the last thing you did or the next thing you meant to do?
 
-This guide follows one open plan from one wake-up to the next on the public worker template. A second, completed plan acts as a control. The example exercises scripts with simulated work. It establishes neither recovery of a vendor conversation nor an AI agent's ability to finish the work.
+With AGET’s worker scripts, you can leave the answer in the project. In this example you write “Draft prepared. Next: review the draft and check the links.” The next wake-up points to the saved note and the unfinished plan.
+
+A close can report success without writing a new note. Check the close receipt for a new file, read it and compare its name with the one wake-up selects when you return.
+
+**Which wake-up?** This example uses the AGET v3.40.2 worker scripts. The [Existing Projects installer](../existing-project/index.md) in v3.41.1 supplies a different wake command that skips saved notes.
+
+## Switching AI tools
+
+Can you pick up the link check in a different tool? Start with the saved note and the current plan. The worker ignores `sessions/` in Git, so a fresh clone may have the draft but no handoff. [Check access before sharing anything](#applying-the-capability-in-your-own-work).
+
+This guide checks file recovery in a shell. [Resuming Work](../resume-work/index.md) followed four pairs of Codex CLI sessions. Neither exercise tested a handoff between different tools.
+
+In a [separate rule check](../portability/index.md#what-three-tools-did-with-one-added-rule), Claude Code, Codex CLI and Antigravity CLI (`agy`) each named the word required by a project rule. These non-interactive runs left approval behavior untested. Before a headless handoff, check where the tool must stop. OpenCode and desktop apps were outside these trials.
 
 ## Why session boundaries matter
 
-Suppose you and an AI coding agent have spent the afternoon drafting a document. You agreed on a direction, prepared a draft and stopped before reviewing its links. The files still exist tomorrow, but the new conversation may not know which decisions were made, which checks remain, or whether you authorized it to proceed. Without a handoff, you may find yourself reconstructing the same context before any useful work begins.
+The note records what you meant to do. The plan tells you whether that work is still open. Someone might have checked the links since you wrote the note. Read both before deciding where to pick up.
 
-An agent's conversation history is valuable, but a person's work often outlives a particular conversation. AGET provides a session lifecycle around the AI coding harness (the coding tool that runs the model) so that identity, intent, progress and unfinished work can be represented in the agent's project. This keeps the handoff inspectable by a person and available to a future agent with appropriate access to the same project.
+**Before either command**, confirm the project root has its own `.aget/` folder. Have the owner review the scripts, extensions, health checks and manifest checker there. They can run local code. Wake-up can also query GitHub through `gh` with your login. If access or approval is unclear, stop and read only the records you have permission to see.
+
+**Before you leave**, run [wind-down](https://w3id.org/aget/vocab#Termination_Protocol) from the project root with no other writer closing the session. A matching file in `sessions/session_*.md` modified in the last 30 minutes can cause a skip. Look for a new filename in the close receipt and read that file. If there is no new file, preserve the next step in an approved project record before leaving. Avoid `--force`. It bypasses the writer lock as well as the recent-note check.
+
+**When you return**, run [wake-up](https://w3id.org/aget/vocab#Initialization_Protocol) from the project root. It selects the most recently modified matching note, so editing an older file can put it first. Compare the source filename with your receipt. Resolve any mismatch before proceeding. The summary lists up to ten items by default and can omit work. Check the current plan and your authority to continue.
 
 The [AGET Session Specification, version 1.3.0](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md), defines procedures for initialization, context recovery, scope validation, finalization and handoff. Those procedures support a longer-lived human–AI collaboration. The architecture lets the project retain actionable context between sessions without requiring a particular AI vendor's transcript format to be the sole source of continuity.
 
@@ -18,11 +34,11 @@ The [AGET Session Specification, version 1.3.0](https://github.com/aget-framewor
 
 Session Management brings together several pieces of AGET. Each serves a distinct purpose during the lifecycle. The CAP-SESSION identifiers are requirement numbers in the session specification.
 
-- **Wake-up (CAP-SESSION-001).** Establish identity, framework version and relevant project context. The shipped script can display the unfinished work found in the most recent session note.
-- **[Context recovery](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md?plain=1#L192-L202) (CAP-SESSION-002).** Recover prior decisions and relevant knowledge, including handoffs and the project's knowledge base. The agent can review the appropriate source when the work requires it.
-- **Scope validation (CAP-SESSION-003).** Recheck the purpose of the session when responsibilities expand, and defer execution that exceeds the approved scope.
-- **Wind-down and handoff (CAP-SESSION-004–006, 012).** Inspect health, outstanding project plans and working-tree changes. Where a handoff is required, write a [session document](https://w3id.org/aget/vocab#Session_Document) naming the outstanding work and any supplied notes.
-- **Session enrichment (CAP-SESSION-013).** The released close-session skill composes the wind-down procedure with triage, provenance recording and additional retrospective context. This is the richer agent-mediated close path; our demonstration below exercises its underlying canonical lifecycle scripts directly.
+- **Wake-up.** Establish identity, framework version and relevant project context. The shipped script can display the unfinished work found in the most recent session note. [CAP-SESSION-001](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md?plain=1#L160-L171).
+- **Context recovery.** Recover prior decisions and relevant knowledge, including handoffs and the project's knowledge base. The agent can review the appropriate source when the work requires it. [CAP-SESSION-002](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md?plain=1#L192-L202).
+- **Scope validation.** Recheck the purpose of the session when responsibilities expand, and defer execution that exceeds the approved scope. [CAP-SESSION-003](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md?plain=1#L226-L236).
+- **Wind-down and handoff.** Inspect health, outstanding project plans and working-tree changes. Where a handoff is required, write a [session document](https://w3id.org/aget/vocab#Session_Document) naming the outstanding work and any supplied notes. [CAP-SESSION-004–006](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md?plain=1#L257-L332) and [CAP-SESSION-012](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md?plain=1#L421-L434).
+- **Session enrichment.** The released close-session skill composes the wind-down procedure with triage, provenance recording and additional retrospective context. The [v3.40.2 close-session instructions](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/.claude/skills/aget-close-session/SKILL.md?plain=1#L51-L73) use `--force` and can lead to a Git commit. The example below runs the scripts directly and leaves `--force` off. [CAP-SESSION-013](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md?plain=1#L436-L452).
 
 ## Architecture: persistent identity, transient execution and project records
 
@@ -44,9 +60,11 @@ The plan carries the project's work state. A `planning/PROJECT_PLAN_*.md` file w
 
 The v3.40.2 scanner looks in `planning/PROJECT_PLAN_*.md` for the first recognized status in the first 30 lines. Use the documented status field and a single unambiguous value. The script tests for text within that value. It excludes terminal terms such as Complete before testing for open terms such as In Progress, Draft, Pending or Blocked. Without a recognized status it can count a file just because `IN_PROGRESS` or `IN PROGRESS` appears anywhere in the text. Check the actual plan names returned.
 
-A note modified within 30 minutes, including an edit to an older note, normally prevents wind-down from running. The `--force` option bypasses this guard. It does not create a note when there is no pending plan. If wind-down finds pending work it attempts to create a fresh, dated file in `sessions/`. Exclusive creation assigns a suffix such as `_2` when a name is taken. Verify the resulting file before relying on it.
+**Check the [local code and access requirements](#why-session-boundaries-matter) first.** Run wind-down from the project root. Its first check looks for `sessions/session_*.md` under the current working folder, even if you specify a different project with `--dir`. Running from a child folder can miss a recent note at the root. Use lowercase `session_` and `.md`. Wake-up accepts an uppercase prefix that the close check can miss. Even editing an older matching note can trigger a 30-minute skip with exit code 0.
 
-The receiving wake-up script selects the most recently modified appropriately named session note and extracts its `## Pending Work` section, subject to a default item limit of ten. It reports the relative source path, items and whether the summary was truncated. The session document itself stays available for a full read. These details matter because the summary is a discovery aid; the current plan and underlying artifacts remain the sources for the present work state.
+**Avoid `--force`.** It bypasses both the recent-note check and the lock that normally prevents two writers from closing at once. If another writer holds the lock, stop and coordinate with that writer. Forcing a close cannot make the script save notes without a pending plan. With an open plan, the script attempts to create a fresh file and adds a suffix such as `_2` if the name is taken. Read the resulting file.
+
+Wake-up reads `## Pending Work` from the most recently modified matching note. Use one dash bullet per step. In a check with twelve bullets it returned ten and flagged truncation. With two numbered steps it showed only the first and gave no warning. An empty section can leave the ordinary display blank even when `pending_work.source` in JSON names the file. Open the selected note and compare it with the current plans.
 
 ### Knowledge and runtime context
 
@@ -64,10 +82,12 @@ The lifecycle has four practical stages.
 
 1. **Start.** A human initiates work, and the agent invokes wake-up. Identity, version and the recent pending-work summary establish the starting point. The agent checks the mandate (the work you have authorized it to do) and the current plan.
 2. **Work.** The agent and human take decisions, change project artifacts and update the plan. A plan reference is useful only if its contents reflect the state of the work. Important outcomes and explicit deferrals belong in durable project records.
-3. **Close.** Save essential decisions and approvals in the project first. If another note changed in the last 30 minutes, wind-down can skip the close. Otherwise it checks health, plans and the working tree. Look for a new filename in the receipt and read the file. If none was written, keep your own durable record of what remains.
+3. **Close.** Save decisions and approvals in the project first. A recent matching note can cause a skip. Check for another writer before closing from the root. Look for a new filename in the receipt and read that file. If none was written, keep a durable record of what remains.
 4. **Recover.** A later session invokes wake-up against the same persistent project. The source note and pending-work list tell the receiving agent where to look. It reads the notes and plan, inspects the actual work and decides with the human what to do next.
 
 ## End-to-end demonstration: leave work and recover it
+
+This exercise runs the v3.40.2 worker scripts in a simulated project. It checks whether the open plan appears, the completed plan stays off the list and the text you supplied survives. Recovering a chat or asking an assistant to carry out the work are separate questions. [Resuming Work](../resume-work/index.md) describes an assistant trial.
 
 **Checked with public downloads.** Check both the close receipt and the saved note before relying on a handoff. [See the independent verification](#independent-verification).
 
@@ -77,9 +97,11 @@ Use a disposable environment with Git, Bash, Python 3.10 or later and access to 
 
 Each wake-up can also use the GitHub CLI (`gh`) to request the latest AGET release using your GitHub login. The release query does not send project files. It may retry. Keep credentials out of this exercise.
 
-In a project you manage, you can turn off this lookup. In the v3.40.2 worker’s `.aget/config.json`, set `show_release_currency` to `false` inside `wake_up`. If the file is missing, its complete contents can be `{"wake_up":{"show_release_currency":false}}`. Preserve other settings in an existing file and check that the JSON is valid. Invalid settings can restore the default. The supervisor template has a separate lookup too. There, also set `enabled` to `false` inside `release_discovery`. These settings affect the release lookups only.
+To change this lookup in a project you manage, get approval and save the original configuration first. Record whether each file existed. Restore those settings after the check. If you created a file, remove it only after verifying it still contains just your change. Stop and ask the owner if anything else has changed. In the v3.40.2 worker’s `.aget/config.json`, set `show_release_currency` to `false` inside `wake_up`. If the file is missing, its complete contents can be `{"wake_up":{"show_release_currency":false}}`. Preserve other settings. Use the JSON value `false` without quotes. Invalid JSON or the string `"false"` can leave the lookup active. In the v3.40.2 supervisor template, also set `enabled` to `false` in the top-level `release_discovery` object in the same file. These settings affect only the release lookups. Local programs can still run. Read any warnings even when the command exits successfully.
 
 ### How the check works
+
+Before running the v3.40.2 worker example, review [what the example changes](#what-the-example-changes). Use a disposable environment without credentials. The scripts contact GitHub and can use an existing GitHub CLI login.
 
 1. Start with a new copy and confirm wake-up sees no pending items.
 2. Create one open and one completed plan. Both must exist for the comparison to mean anything.
@@ -217,29 +239,31 @@ At 12:02 PST on December 25, 2026, we ran wake-up, wind-down and wake-up again i
 
 **Separate exit-code check.** At 12:28 PST that day, we ran the then-current example on the same release with a wrapper that recorded each process exit code. Wake-up returned 0, wind-down returned 0 and the second wake-up returned 0. Those codes belong to the replay. To confirm a handoff, read the saved note and check which file the next wake-up selected.
 
-The 12:02 run included a health check, a scan for pending plans, a saved session note and its subsequent discovery. It demonstrates the capability at the AGET script and file level. The supplied notes were written by us to construct the fixture; the test did not evaluate an AI model's ability to summarize a real conversation or act on the restored context. The full model-mediated continuity trial is a distinct next experiment. The run also does not show that release v3.40.2 has been used successfully by a live agent or fleet (a group of agents managed together).
+The 12:02 run included a health check, a scan for pending plans, a saved session note and its subsequent discovery. It demonstrates the capability at the AGET script and file level. The supplied notes were written by us to construct the fixture; the test did not evaluate an AI model's ability to summarize a real conversation or act on the restored context. [Resuming Work](../resume-work/index.md) describes four separate pairs of Codex CLI 0.180.0 sessions on v3.41.1. In each pair the second session named and did the open step in a simulated project. Claude Code was not tried in those pairs. The run also does not show that release v3.40.2 has been used successfully by a live agent or fleet (a group of agents managed together).
 
 ## Applying the capability in your own work
 
-The worker template's [quick start](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start) shows how to make a new project with these scripts. For a project you already have, see [Existing Projects](https://www.aget.dev/capabilities/existing-project/). Its v3.41.1 installer provides a different wake command that reads no note. The guide shows how to use `wake_up.py` separately. For separate working copies and a shared project, see [Several Agents](https://www.aget.dev/capabilities/several-agents/).
+The worker template's [quick start](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/README.md#quick-start) clones the default branch. For the v3.40.2 example, use the [pinned download and revision check](#how-the-check-works) instead. For separate working copies and a shared project, see [Several Agents](../several-agents/index.md).
 
-Save essential decisions, outstanding work, supporting files, deferrals and approvals in authorized project records before closing. Check the close receipt and open the named note to verify its contents. A zero exit code alone does not establish that anything was saved. If no open plan is recognized, `--notes` can appear in JSON without being saved in the project. If the guard skips the run, check for a concurrent close and keep the handoff in an approved project record. Avoid forcing another writer to run just to get a new note.
+**Before running either script**, confirm the root has its own `.aget/` folder. Ask the owner to check the [local code and GitHub access](#why-session-boundaries-matter), including extensions, health checks and the manifest checker. Stop if you cannot confirm that access is approved.
+
+For the v3.40.2 worker, review [the 30-minute guard and the ten-item summary](#plans-and-session-history). Save decisions, supporting files, deferrals, approvals and outstanding work in authorized project records before closing. Start at the root and check for other writers. Read the close receipt and open the named note. With no recognized open plan, `--notes` can appear in JSON without a saved file. If the guard skips a close or the lock is held, preserve the handoff in an approved record and resolve the cause with the owner. Leave `--force` off.
 
 On return, compare the wake-up source with the name you recorded. Reconcile any difference before continuing. Check the current plans, including newly opened work and anything the summary may have omitted. Read the handoff and relevant artifacts, and ask the receiving agent to state the next authorized action and uncertainties. If the note and current plan disagree, resolve the discrepancy with the responsible person.
 
 When switching assistants, machines or execution modes, verify that the intended receiver can read the approved note, plan and underlying files. The worker template ignores `sessions/` in Git. A fresh clone alone may lack the handoff. Before any transfer confirm the recipient and scope, remove private details they do not need, and use your project's approved sharing process. If access or permission is unclear, stop and consult the owner.
 
-The example tests file recovery in a shell. For a new CLI, desktop or headless setup, separately check instruction loading, skill discovery, required connections and whether approval and stop controls still apply. Keep the work on hold until the receiving setup has the controls it needs.
+For a new CLI, desktop or headless setup, [check the limits of the tool trials](#switching-ai-tools). Verify instruction loading, skill discovery, required connections and whether approval and stop controls still apply. Keep the work on hold until the receiving setup has the controls it needs.
 
 ### Design trade-offs and limitations
 
 - **Discovery vs complete context.** Wake-up extracts a bounded summary from the most recently modified session note. It can truncate a long list, and a newly modified old note may affect which source is selected. Read the full handoff and current plan when completeness matters.
 - **Persistence vs correctness.** A durable file can preserve incomplete, stale or incorrect information. Context recovery requires source checks and applicable authority before executing consequential work.
 - **Project continuity vs runtime continuity.** The demonstration exercised released project lifecycle commands. Vendor transcript discovery, full transcript availability, and the ability to resume that exact conversation require independent checks specific to the harness.
-- **Recent-note guard and notes.** An edit to any matching session note can trigger the guard. Look for `session_file` in a JSON receipt or `Session Note` in the ordinary summary. Open that file and confirm it records this close.
+- **Recent notes and concurrent writers.** Run from the root. A recent `sessions/session_*.md` can trigger a successful skip. Check `session_file` in JSON or `Session Note` in the ordinary summary. Open it and confirm that it records this close.
 - **Structural vs semantic validation.** The completed-plan control and 14/14 health checks establish the observed behavior of this fixture. They do not show that a fresh AI model can recover all the human's intent, nor that it did the remaining work correctly.
 
-A useful follow-on trial is to give a fresh agent only the project copy and its handoff, ask it to recover the next authorized task, then compare its interpretation and work to a human-defined expected result.
+For a stronger test, compare the receiving agent’s interpretation and completed work with a human-defined expected result across different tools.
 
 ## Independent verification
 
@@ -251,17 +275,35 @@ Three separate checks explain why you should read the saved file. With no open p
 
 ## References and implementation
 
-- [AGET Session Specification v1.3.0 at the v3.40.2 release](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md) — lifecycle, context recovery, scope, handoff structure and close-session composition.
-- [AGET grounded architecture views](https://github.com/aget-framework/aget/blob/v3.40.2/docs/architecture/grounded-views-2026-10-08/README.md) — conceptual distinction between identity, working copy, runtime and collaboration session; see the edition and evidence boundary on the source page.
-- [Worker template v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2) — the released demonstration environment.
-- [Wake-up script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/wake_up.py) — initialization data and pending-work discovery.
-- [Wind-down script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/wind_down.py) — health observation, plan scanning, handoff writing and a guard against overlapping runs.
-- [AGET v3.40.2 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md) — release context and validation scope.
+**Why might a handoff be missing?**
+
+Start with the close receipt. Does it name a new file? Open that file and compare its name with the one wake-up selected.
+
+- **No new file.** The [wind-down script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/wind_down.py#L855-L862) can skip a save when a matching note changed in the last 30 minutes.
+- **Different file or missing item.** The [wake-up script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/wake_up.py#L280-L338) picks the most recently modified matching note and lists up to ten items by default.
+- **Missing in a fresh clone.** Check whether the note ever entered Git. [Git’s ignore checker](https://git-scm.com/docs/git-check-ignore) can show which rule matches that path.
+
+**Which version?** See the [v3.40.2 worker](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2), [Session Specification v1.3.0](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md) and [release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md).
+
+**What carries over?** The [session document](https://w3id.org/aget/vocab#Session_Document) records the handoff. GM-RKB, an affiliated knowledge base, distinguishes a [software session](https://www.gabormelli.com/RKB/Software_Session) from the [protocol](https://www.gabormelli.com/RKB/Session_Protocol) governing its start and end. [AGET’s architecture views](https://github.com/aget-framework/aget/blob/v3.40.2/docs/architecture/grounded-views-2026-10-08/README.md) distinguish the working copy from the runtime.
+
+**Related work.** [Parnin and Rugaber (2011)](https://chrisparnin.me/pdf/parnin-sqj11.pdf) studied how programmers resume interrupted work. [Anthropic (2025)](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) describes a coding agent using a progress file and Git history. Neither evaluated these worker scripts.
 
 ## Additional acknowledgements
 
-**Credits and verification history.** Drafted with OpenAI Codex for AGET Framework. The figures are newly drawn conceptual views of the referenced release behavior. The authors used disposable copies of the public v3.40.2 worker template. The December 25 handoff and the separate exit-code check are described above. The independent verification on December 30 covered the revised exercise. The example uses publicly released Apache-2.0 source. Before first publication, an independent AI reviewer ran the then-current example as written, and separate AI reviewers checked the text for accuracy, rights and readability. For the update of December 26, the AI agent that prepared it ran the example again, and separate AI reviewers read the changed sentences. That update added a check for a nonempty temporary path. The update of December 29 corrects what is said about `--notes` and about when a note is written, and names one more limit; for it, an AI agent ran the example again on December 26, on a local copy of the public release, and a separate AI reviewer read the changed sentences.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
+
+**Earlier checks.** The figures illustrate the release behavior. The example uses public Apache-2.0 source. A separate AI operator ran the original example and reviewers checked the text. The authoring agent repeated the exercise for December 26. The December 29 revision used a December 26 local replay and separate text review. The December 25 handoff, exit-code replay and December 30 check are described above.
+
+## Feedback and corrections
 
 For a new security problem or a risk of losing, overwriting or disclosing data, [report privately](https://github.com/aget-framework/aget/security/advisories/new). Use this route if unsure. It requires a GitHub account. Use test values only. Without an account, keep the details private.
 
-This revision was prepared with OpenAI Codex. The earlier checks cover the versions identified above. The [AGET issue tracker](https://github.com/aget-framework/aget/issues) is public. Share a correction only if authorized. Give the page, version, expected result and observed difference using a synthetic example. Leave out private notes, paths, transcripts and credentials. If unsure, stop and consult the project owner privately.
+The [AGET issue tracker](https://github.com/aget-framework/aget/issues) is public. Share a correction only if authorized. Give the page, version, expected result and observed difference using a synthetic example. Leave out private notes, paths, transcripts and credentials. If unsure, stop and consult the project owner privately.
+
+## Selected changes
+
+- **2026-Dec-30** · Added an explicit check that the saved note is in `sessions/` and showed how a skipped close can return success.
+- **2026-Dec-29** · Clarified when wind-down saves the supplied notes.
+- **2026-Dec-26** · Switched the worker exercise from v3.40.0 to v3.40.2 and checked that the temporary path is nonempty.
+- **2026-Dec-24** · Moved into the temporary folder before downloading. A failed download could previously leave later commands running in your starting folder.

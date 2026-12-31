@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f2">
 <title>Skills and Tools in AGET: reading the steps an agent gets and checking them after an edit</title>
-<meta name="description" content="Compare three checks after a harmless edit and two broken references in one sample skill.">
+<meta name="description" content="Compare three checks after an edit in a disposable copy. None tells you whether your AI assistant lists the skill.">
 <link rel="canonical" href="https://www.aget.dev/capabilities/skills-and-tools/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Skills and Tools in AGET: reading the steps an agent gets and checking them after an edit">
 <meta property="og:url" content="https://www.aget.dev/capabilities/skills-and-tools/">
-<meta property="og:description" content="Compare three checks after a harmless edit and two broken references in one sample skill.">
+<meta property="og:description" content="Compare three checks after an edit in a disposable copy. None tells you whether your AI assistant lists the skill.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Skills and Tools in AGET: reading the steps an agent gets and checking them after an edit",
-  "description": "Compare three checks after a harmless edit and two broken references in one sample skill.",
+  "description": "Compare three checks after an edit in a disposable copy. None tells you whether your AI assistant lists the skill.",
   "url": "https://www.aget.dev/capabilities/skills-and-tools/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/skills-and-tools/",
   "datePublished": "2026-12-29",
@@ -53,20 +53,26 @@
 <link rel="stylesheet" href="../guide.css">
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
-<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+<main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
+what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="skills-and-tools-in-aget-reading-the-steps-an-agent-gets-and-checking-them-after-an-edit">Skills
 and Tools in AGET: reading the steps an agent gets and checking them
 after an edit</h1>
-<p class="byline">By AGET Framework · December 29, 2026 · updated December 30, 2026</p>
-<p>When you edit an AI coding agent’s instructions, how can you tell
-whether a step still works? Start by reading the command in the skill.
-In this example, a maintainer runs one script directly and compares
-three checks before and after editing the instructions. One check
-detects a changed sentence. The others flag a missing file and a missing
-skill. None tells you whether an agent follows the instructions.</p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-29">2026-Dec-29</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p>You add “Read the result twice.” to an agent’s instructions. The file
+and route checks pass, but the package check fails. What did it
+catch?</p>
+<p>AGET compares the skill’s text with a recorded fingerprint. Even that
+small edit changes the fingerprint. When you add a line that names a
+missing file and a missing skill, the other two checks fail too. You’ll
+see which problem each report can identify.</p>
+<p><strong>What was tested.</strong> The exercise edits one packaged
+skill in a fresh AGET v3.40.2 core checkout. All three checks run there.
+The worker template is a separate comparison. None of the checks shows
+whether an agent follows the instructions.</p>
 <h2 id="what-you-can-do">What you can do</h2>
-<p>Two things are easy to confuse:</p>
+<p>A maintainer can read the instructions and test the command
+separately. Start with the distinction between the two:</p>
 <ul>
 <li><strong>A skill</strong>, or <a class="term-link" href="https://w3id.org/aget/vocab#Agent_Skill" title="AGET Vocabulary · Agent Skill">agent skill</a>, gives an
 agent written steps for a task.</li>
@@ -79,8 +85,11 @@ the following.</p>
 <ul>
 <li><strong>Read the steps first.</strong> Find the intended command and
 its inputs.</li>
-<li><strong>Run the script yourself.</strong> Compare its result with
-what the skill asks for.</li>
+<li><strong>Compare the result.</strong> In the <a
+href="#try-it">disposable example</a>, compare the script’s output with
+the skill’s instructions. In a real project, review the skill with the
+maintainer before running anything. The search can execute a local
+extension and read neighboring folders.</li>
 <li><strong>Find a missing file.</strong> The file check recognizes some
 paths ending in <code>.md</code>, <code>.py</code>, <code>.yaml</code>
 and <code>.json</code>. It can miss a command written out in full.</li>
@@ -91,6 +100,16 @@ exist.</li>
 fingerprint of three of its skills, and the package check tells you
 whether their text still matches it.</li>
 </ul>
+<h2 id="switching-ai-tools">Switching AI tools</h2>
+<p>Does the new AI assistant list the skill? None of the three checks
+below asks the assistant. Check its list separately, then confirm the
+entry points to the intended instructions and the assistant has
+permission to use the scripts.</p>
+<p>In a <a
+href="https://www.aget.dev/capabilities/portability/#which-skills-codex-cli-listed-in-the-worker-copy">separate
+Codex CLI 0.180.0 check</a>, linking folders instead of individual files
+changed which skills appeared. That result concerns one tool version in
+a disposable worker. Leave your project’s existing folders in place.</p>
 <h2 id="how-it-works">How it works</h2>
 <p><strong>Where they are.</strong> Each skill has its own folder with
 one main file. The folders are in <code>.claude/skills/</code>, inside
@@ -146,17 +165,17 @@ called as <code>python3 scripts/...</code> exist. The example shows only
 the fingerprint part.</p>
 <p>All three checks in this example come from the core release. A copy
 in a template can differ.</p>
-<p>The <a
-href="https://www.aget.dev/capabilities/portability/">portability
-guide</a> uses the same three packaged skills. It is about where an AI
-coding tool looks for a skill; this guide is about what the skill
-says.</p>
+<p>Will another tool find those three skills? The <a
+href="https://www.aget.dev/capabilities/portability/">portability guide</a> reports that the
+advisor template passed a separate file discovery check, yet the startup
+prompt for Codex CLI 0.180.0 listed none of the three. That check used
+no AI model.</p>
 <h2 id="try-it">Try it</h2>
 <p><strong>Checked with public downloads.</strong> Compare the three
 checks after each edit. Which one notices a change that breaks no links?
 <a href="#independent-verification">See the independent
-verification</a>. The results cover the local checkout. The shared
-framework pattern and specification collections were unavailable to the
+verification</a>. The search found specifications in the local core
+checkout. The separate framework checkout was unavailable to that
 search.</p>
 <p>The earlier example used macOS, bash and zsh, Git and Python 3.14.8
 or 3.9.6. It used a local copy of AGET v3.40.2, core commit
@@ -372,6 +391,12 @@ check still reported a changed fingerprint. After restoration, all three
 passed and the skill file matched its original bytes. This was a
 command-line test. No assistant invoked the skill.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>What belongs in a skill?</strong> The <a
+href="https://agentskills.io/specification">Agent Skills
+specification</a> covers the name, description and instructions in
+<code>SKILL.md</code>. Check the tool’s listing separately to see
+whether it found the skill.</p>
+<p><strong>AGET sources for this example</strong></p>
 <ul>
 <li><a
 href="https://github.com/aget-framework/aget/blob/v3.40.2/.claude/skills/aget-study-topic/SKILL.md">The
@@ -393,9 +418,6 @@ carry, and how to copy a skill by hand</li>
 href="https://github.com/aget-framework/aget/blob/v3.40.2/specs/SKILL_NAMING_CONVENTION_SPEC.md">Skill
 naming specification</a>: how skills are named, and the rule that the
 files a skill names are checked before it is deployed</li>
-<li><a href="https://agentskills.io/specification">Agent Skills
-specification</a>: the external format that the package check
-follows</li>
 <li><a href="https://github.com/aget-framework/aget/tree/v3.40.2">AGET
 core at v3.40.2</a>, commit
 <code>9f9400043656bdb69db707cba0bd1afbf0fb366a</code>, and <a
@@ -415,10 +437,17 @@ with the guide URL, tag, Python version and a short description using
 the sample data. Leave out project paths, logs and private instructions.
 If unsure, keep the report private.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
-<p>AGET Framework owns this guide and corrections. The original example
-used publicly released Apache-2.0 source. The original authoring agent,
-Claude Code, ran it in bash and zsh with a local copy in place of the
-download. Separate AI reviewers checked the text for accuracy and
-readability. Those checks apply to the earlier version.</p>
-<p>This revision was prepared with OpenAI Codex.</p>
+<p>This guide was developed and independently reviewed by Agets (AGET
+agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework
+is responsible for this guide and its corrections.</p>
+<p>The original example used publicly released Apache-2.0 source. The
+original authoring agent ran it in bash and zsh with a local copy in
+place of the download. Separate AI reviewers checked the text for
+accuracy and readability. Those checks apply to the earlier version.</p>
+<span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2026-Dec-30</strong> · Added <code>--check</code> so a
+missing file returns a failing status. The example now checks each
+result and verifies that the restored skill matches the original byte
+for byte.</li>
+</ul></details>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>

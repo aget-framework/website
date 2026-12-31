@@ -1,12 +1,16 @@
 # Skills and Tools in AGET: reading the steps an agent gets and checking them after an edit
 
-By AGET Framework · December 29, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-29 · Updated 2026-Dec-30
 
-When you edit an AI coding agent’s instructions, how can you tell whether a step still works? Start by reading the command in the skill. In this example, a maintainer runs one script directly and compares three checks before and after editing the instructions. One check detects a changed sentence. The others flag a missing file and a missing skill. None tells you whether an agent follows the instructions.
+You add “Read the result twice.” to an agent’s instructions. The file and route checks pass, but the package check fails. What did it catch?
+
+AGET compares the skill’s text with a recorded fingerprint. Even that small edit changes the fingerprint. When you add a line that names a missing file and a missing skill, the other two checks fail too. You’ll see which problem each report can identify.
+
+**What was tested.** The exercise edits one packaged skill in a fresh AGET v3.40.2 core checkout. All three checks run there. The worker template is a separate comparison. None of the checks shows whether an agent follows the instructions.
 
 ## What you can do
 
-Two things are easy to confuse:
+A maintainer can read the instructions and test the command separately. Start with the distinction between the two:
 
 - **A skill**, or [agent skill](https://w3id.org/aget/vocab#Agent_Skill), gives an agent written steps for a task.
 - **A tool**, in this guide, is a script. Its results can depend on the working directory, available files, settings and permissions.
@@ -14,10 +18,16 @@ Two things are easy to confuse:
 AGET provides project templates, skills and scripts. They let you do the following.
 
 - **Read the steps first.** Find the intended command and its inputs.
-- **Run the script yourself.** Compare its result with what the skill asks for.
+- **Compare the result.** In the [disposable example](#try-it), compare the script’s output with the skill’s instructions. In a real project, review the skill with the maintainer before running anything. The search can execute a local extension and read neighboring folders.
 - **Find a missing file.** The file check recognizes some paths ending in `.md`, `.py`, `.yaml` and `.json`. It can miss a command written out in full.
 - **Find a skill that is missing.** The route check reports a skill that sends the agent on to another skill that does not exist.
 - **Notice an edit.** AGET's repository holds a fingerprint of three of its skills, and the package check tells you whether their text still matches it.
+
+## Switching AI tools
+
+Does the new AI assistant list the skill? None of the three checks below asks the assistant. Check its list separately, then confirm the entry points to the intended instructions and the assistant has permission to use the scripts.
+
+In a [separate Codex CLI 0.180.0 check](../portability/index.md#which-skills-codex-cli-listed-in-the-worker-copy), linking folders instead of individual files changed which skills appeared. That result concerns one tool version in a disposable worker. Leave your project’s existing folders in place.
 
 ## How it works
 
@@ -42,11 +52,11 @@ When switching tools, keep the instructions and the scripts they need. Confirm s
 
 All three checks in this example come from the core release. A copy in a template can differ.
 
-The [portability guide](https://www.aget.dev/capabilities/portability/) uses the same three packaged skills. It is about where an AI coding tool looks for a skill; this guide is about what the skill says.
+Will another tool find those three skills? The [portability guide](../portability/index.md) reports that the advisor template passed a separate file discovery check, yet the startup prompt for Codex CLI 0.180.0 listed none of the three. That check used no AI model.
 
 ## Try it
 
-**Checked with public downloads.** Compare the three checks after each edit. Which one notices a change that breaks no links? [See the independent verification](#independent-verification). The results cover the local checkout. The shared framework pattern and specification collections were unavailable to the search.
+**Checked with public downloads.** Compare the three checks after each edit. Which one notices a change that breaks no links? [See the independent verification](#independent-verification). The search found specifications in the local core checkout. The separate framework checkout was unavailable to that search.
 
 The earlier example used macOS, bash and zsh, Git and Python 3.14.8 or 3.9.6. It used a local copy of AGET v3.40.2, core commit `9f940004`. The Bash script needs internet access to GitHub. It runs code from the download, saves reports, edits one skill in a temporary copy and restores its contents. It needs no AI account or additional Python packages.
 
@@ -188,11 +198,14 @@ A direct search for release returned 65 results in this checkout. After the harm
 
 ## Sources and further reading
 
+**What belongs in a skill?** The [Agent Skills specification](https://agentskills.io/specification) covers the name, description and instructions in `SKILL.md`. Check the tool’s listing separately to see whether it found the skill.
+
+**AGET sources for this example**
+
 - [The `aget-study-topic` skill](https://github.com/aget-framework/aget/blob/v3.40.2/.claude/skills/aget-study-topic/SKILL.md) and [the study_topic.py script](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/study_topic.py)
 - [File check](https://github.com/aget-framework/aget/blob/v3.40.2/validation/validate_skill_dependencies.py), [route check](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/check_skill_route_contract.py) and [package check](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/validate_agent_skill_package.py)
 - [Agent Skills package guide](https://github.com/aget-framework/aget/blob/v3.40.2/docs/AGENT_SKILLS_PACKAGE.md): what the package holds, what it does not carry, and how to copy a skill by hand
 - [Skill naming specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/SKILL_NAMING_CONVENTION_SPEC.md): how skills are named, and the rule that the files a skill names are checked before it is deployed
-- [Agent Skills specification](https://agentskills.io/specification): the external format that the package check follows
 - [AGET core at v3.40.2](https://github.com/aget-framework/aget/tree/v3.40.2), commit `9f9400043656bdb69db707cba0bd1afbf0fb366a`, and [worker template at v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2), commit `1394d88672d714a200d458c70957bc4407efaa7a`
 
 ## Feedback and corrections
@@ -203,6 +216,10 @@ If you are authorized to post publicly, [open an issue](https://github.com/aget-
 
 ## Additional acknowledgements
 
-AGET Framework owns this guide and corrections. The original example used publicly released Apache-2.0 source. The original authoring agent, Claude Code, ran it in bash and zsh with a local copy in place of the download. Separate AI reviewers checked the text for accuracy and readability. Those checks apply to the earlier version.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
 
-This revision was prepared with OpenAI Codex.
+The original example used publicly released Apache-2.0 source. The original authoring agent ran it in bash and zsh with a local copy in place of the download. Separate AI reviewers checked the text for accuracy and readability. Those checks apply to the earlier version.
+
+## Selected changes
+
+- **2026-Dec-30** · Added `--check` so a missing file returns a failing status. The example now checks each result and verifies that the restored skill matches the original byte for byte.

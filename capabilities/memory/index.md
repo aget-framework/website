@@ -1,15 +1,21 @@
 # Memory in AGET: finding a decision after its conversation has ended
 
-By AGET Framework · December 29, 2026 · updated December 30, 2026
+By AGET Framework · First pub. 2026-Dec-29 · Updated 2026-Dec-30
 
-What time do orders roll into next month’s bill? If the conversation is gone, a dated decision in your project can still answer that question. AGET provides templates and scripts for work with AI coding agents. Its topic search can find a note by a word in its name or text. The report describes where it looks, but it cannot prove that it read every file or that the decision is current. You can follow this example without an AI agent.
+An order arrived at 17:05 on the last working day of the month. Which bill should it go on? A proposal, a meeting note and a dated decision all mention the cutoff.
+
+In this fictional billing example, only the decision settles the question. AGET’s topic search can help you find the file after the conversation is gone. You’ll see why the meeting appears only when you ask for session notes and how to tell where the search actually looked.
+
+**What was tested.** The AGET v3.40.2 worker searches sample notes in a fresh copy. No AI agent is involved. The report cannot establish that every file was read or that a decision is current.
+
+**Changing AI tools?** First check that the new tool is allowed to read the decision file and can see the same project folder. Session notes are normally absent from a fresh Git clone. Asking for a wider search cannot find a file that is missing from the copy.
 
 ## What you can do
 
-Start with the decision itself. Read the date, rule and reason in the example below. A plan to change the cutoff and a meeting about it use the same words. Only the decision tells you which rule was agreed.
+Words in a filename or a note can bring it into the results. Open the decision to check its date, rule and reason. Check for a later decision before applying a rule to real work.
 
 - **Save a decision.** A Markdown note in `knowledge/` can hold the date, rule and reason. The exercise uses a fictional billing example.
-- **Find it by topic.** The report shows up to five matches in each displayed category. Open the named file to confirm its content.
+- **Find it by topic.** The text report shows up to five matches per category. Files in `knowledge/` and `ontology/` share those five places, so a matching decision can fall below the visible list. Open the named file to confirm its content.
 - **Judge an empty result.** A listed folder may be missing or unreadable. A folder such as `decisions/` may be outside the search entirely. Check the folder, filename and access before drawing a conclusion.
 
 Use the search instructions only in the disposable example. In [your own project](#in-your-own-project), read an approved note directly or ask the maintainer where to find it. AGET's worker [template](https://w3id.org/aget/vocab#Agent_Template_Repository), a starter project that you copy, has a folder for each kind of note:
@@ -25,7 +31,7 @@ Use the search instructions only in the disposable example. In [your own project
 
 The template’s guide to `planning/` suggests files named `DECISION_POINT_*.md`. These are outside the plan results, which is why the example stores the decision in `knowledge/`. For a lesson, the template's [knowledge guide](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/knowledge/README.md) asks whether it would still be useful in another company or field. The template puts reusable lessons in `.aget/evolution/` and project specifics in `knowledge/`.
 
-Two other guides are close to this one. [Session Management](https://www.aget.dev/capabilities/session-management/) is about taking up unfinished work where it stopped. [Learning](https://www.aget.dev/capabilities/learning/) is about recording a lesson that others can use. This guide is about finding what was decided.
+[Session Management](../session-management/index.md) is about taking up unfinished work where it stopped. [Learning](../learning/index.md) is about recording a lesson that others can use. If two notes use the same word differently, [Vocabulary](../vocabulary/index.md) shows how to look up the agreed meaning.
 
 ## How it works
 
@@ -144,7 +150,7 @@ Read the decision. Orders arriving **after 17:00 on the last working day** move 
 
 Open the original decision directly if you know its location and have permission to read it. Otherwise, stop and ask the maintainer. Reading one note does not authorize a project search. The script can run a local extension and read other folders, even outside the project. If your team needs a new record, ask its maintainer where decisions belong and who can see them. A useful note names the date, decision, reason and any later correction. Leave out private details. This example covers the isolated worker only. It does not install code or authorize a commit in an existing project.
 
-Before anyone shares a note, check which files are staged and which commits could be sent. The [release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md) describe changes to wind-down and sign-off, including older installations that could commit unintended files.
+Before anyone shares a note, check which files are staged and which commits could be sent. In the v3.40.2 worker’s `session_protocol.py`, wind-down and sign-off can commit staged files. Sign-off can also push commits to the remote. The [release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md) describe changes to wind-down and sign-off, including older installations that could commit unintended files.
 
 ### When your note is not in the list
 
@@ -189,6 +195,12 @@ The three reports showed zero results, then the plan and decision, then those tw
 
 ## Sources and further reading
 
+**What if a later decision replaces this one?**
+
+[Michael Nygard’s decision records](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) keep the earlier decision and mark it as superseded. When search finds two answers, trace which one replaced the other.
+
+**AGET sources for this example**
+
 - [Topic search script](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/scripts/study_topic.py) in the [worker template at v3.40.2](https://github.com/aget-framework/template-worker-aget/tree/v3.40.2), commit `1394d88672d714a200d458c70957bc4407efaa7a`.
 - [AGET Session Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_SESSION_SPEC.md): topic search (CAP-SESSION-007).
 - [AGET Memory Surface Specification](https://github.com/aget-framework/aget/blob/v3.40.2/specs/AGET_MEMORY_SURFACE_SPEC.md), marked as a draft: what belongs in the project, and what in the memory that Claude Code keeps for itself.
@@ -202,4 +214,10 @@ For a reproducible error, [open an issue](https://github.com/aget-framework/aget
 
 ## Additional acknowledgements
 
-The original guide was drafted with Claude Code for AGET Framework. This revision used OpenAI Codex. AGET Framework owns this guide and its corrections; the example uses publicly released Apache-2.0 source. Before the original publication, the AI agent that prepared this guide ran the earlier example in bash and zsh, with a local copy of the public release in place of the download. Separate AI reviewers compared the statements with the released files and read the page as newcomers.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. AGET Framework is responsible for this guide and its corrections.
+
+The example uses publicly released Apache-2.0 source. Before the original publication, the AI agent that prepared this guide ran the earlier example in bash and zsh, with a local copy of the public release in place of the download. Separate AI reviewers compared the statements with the released files and read the page as newcomers.
+
+## Selected changes
+
+- **2026-Dec-30** · The example now checks file names as well as counts. In a real project, open an approved decision directly or ask the maintainer where it is.
