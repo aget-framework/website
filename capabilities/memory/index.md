@@ -1,6 +1,6 @@
 # Memory in AGET: finding a decision after its conversation has ended
 
-By AGET Framework · First pub. 2026-Dec-29 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-29 · Updated 2027-Jan-01
 
 An order arrived at 17:05 on the last working day of the month. Which bill should it go on? A proposal, a meeting note and a dated decision all mention the cutoff.
 
@@ -45,7 +45,7 @@ The template’s guide to `planning/` suggests files named `DECISION_POINT_*.md`
 
 ## Try it
 
-**Checked with public downloads.** Read the decision itself and check when the meeting appears in the results. [See the independent verification](#independent-verification). For zsh, set the private temporary-file prefix as shown below. The results cover the local checkout. The shared framework pattern and specification collections were unavailable to the search.
+**Checked with public downloads.** Read the decision itself and check when the meeting appears in the results. [See the internal check](#internal-check). For zsh, set the private temporary-file prefix as shown below. The results cover the local checkout. The shared framework pattern and specification collections were unavailable to the search.
 
 The December example used macOS, Git, bash or zsh, and Python 3.14.8 or 3.9.6. The download needs internet access. Check with `git --version` and `python3 --version`. The source is AGET v3.40.2, worker commit `1394d886`. No AI model, API key or extra Python package is needed.
 
@@ -187,9 +187,9 @@ In a real project, do not run the search or try these options. Read only a note 
 
 - That the script follows its specification in every point. For knowledge notes, it should rank a file higher when the topic is in the file's name (CAP-SESSION-007-10), but works out this bonus and then drops it. At this release, `--quiet` still prints the full report.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer. Bash also completed with Python 3.9.6. In an earlier trial without the private prefix, zsh 5.9 stopped on both Python versions while creating a temporary file for multi-line input. Each attempt left an empty sample file in the disposable copy. The retries succeeded after the operator set the prefix. In a separate test of the revised directions, an independent operator started the printed zsh command from Bash with no inherited `TMPPREFIX`. It completed on the first attempt with both Python versions.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer. Bash also completed with Python 3.9.6. In an earlier trial without the private prefix, zsh 5.9 stopped on both Python versions while creating a temporary file for multi-line input. Each attempt left an empty sample file in the disposable copy. The retries succeeded after the operator set the prefix. In a separate test of the revised directions, a separate operator started the printed zsh command from Bash with no inherited `TMPPREFIX`. It completed on the first attempt with both Python versions.
 
 The three reports showed zero results, then the plan and decision, then those two plus the meeting. The saved decision puts orders received after 17:00 on the last working day into the next billing month. The meeting required an explicit request to include sessions.
 
@@ -220,4 +220,5 @@ The example uses publicly released Apache-2.0 source. Before the original public
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes.
 - **2026-Dec-30** · The example now checks file names as well as counts. In a real project, open an approved decision directly or ask the maintainer where it is.

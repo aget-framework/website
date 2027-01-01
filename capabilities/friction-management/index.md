@@ -1,6 +1,6 @@
 # Friction Management in AGET: finding and addressing recurring interruptions
 
-By AGET Framework · First pub. 2026-Dec-22 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-22 · Updated 2027-Jan-01
 
 A weekly report puts one interruption at the top of the list. Then you notice it could read the records of only one of your two agents. Would you still act on the ranking?
 
@@ -74,7 +74,7 @@ This runnable demonstration uses synthetic agents named alpha and beta in tempor
 
 The earlier demonstration used AGET release v3.40.2.
 
-**Checked with public downloads.** Watch the leader change, then check which member disappears from the final comparison. [See the independent verification](#independent-verification).
+**Checked with public downloads.** Watch the leader change, then check which member disappears from the final comparison. [See the internal check](#internal-check).
 
 The exercise requires a fresh disposable environment with its own home, temporary storage and Git configuration, no mounted projects, shared caches, credentials or custom hooks. Use only approved public downloads. If you cannot verify those conditions, stop. After a failure, abandon the environment and start fresh. After inspecting the results, discard it. This keeps downloads, temporary files and caches separate from your work.
 
@@ -108,7 +108,7 @@ test -s "$work/example/commands.json"
 
 Check the script exit status and inspect `example/commands.json` in the printed folder. A PASS line alone is insufficient because the helper writes its final log after printing it.
 
-A detached HEAD is normal for a tag checkout. Stop on a clone or identity error. The reports belong under `example/reports/` in the printed directory. The helper saves the review JSON beside that reports folder.
+A detached HEAD is normal for a tag checkout, and so is a tag warning ending in “is not a commit!”. Stop on a clone or identity error. The reports belong under `example/reports/` in the printed directory. The helper saves the review JSON beside that reports folder.
 
 The helper's first review is a normal one, without an established baseline. The instrument returns `UNAVAILABLE`. It initializes the baseline with the `--baseline` option, a step that the person who owns the review should authorize. The review it produces is `INCOMPLETE`. These two transitions prevent a newly created review from appearing to certify historic evidence that the reviewer has never observed.
 
@@ -161,9 +161,9 @@ Creating a real baseline, collecting prompts, changing a control or restoring cu
 
 For repeated setup, one possible experiment is a reusable [agent skill](https://w3id.org/aget/vocab#Agent_Skill). [Skills and Tools](../skills-and-tools/index.md) shows how to check an edited skill for a missing script or a reference to a missing skill. A later evaluation would need comparable observation windows, member lists and capture coverage, as well as evidence that all required initialization checks still pass.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
 The first review was unavailable. The baseline was incomplete even with two readable members. The next two reviews were complete, with the leading cause changing from `repeat-setup` to `tool-stall`. Once one ledger was missing, the report named beta and counted only one of two members. The helper checked the repeated capture ID with assertions enabled. The command log does not separately record both ID values.
 
@@ -194,6 +194,7 @@ This guide was developed and independently reviewed by Agets (AGET agents). A se
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.
 - **2026-Dec-30** · Added checks for the downloaded helper and explained when missing records should pause a comparison.
 - **2026-Dec-29** · Corrected the order of the reviews and explained how the score counts interruptions within the operator’s reach.
 - **2026-Dec-26** · Moved the exercise to v3.40.2 and added a check for an empty temporary folder path.

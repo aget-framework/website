@@ -1,6 +1,6 @@
 # Gated Plans in AGET: checking a plan before it starts and before it closes
 
-By AGET Framework · First pub. 2026-Dec-26 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-26 · Updated 2027-Jan-01
 
 An agent says the project is finished. The plan still shows one step waiting for a decision. Who gets to call the work complete?
 
@@ -72,7 +72,7 @@ Keep the colon after the bold marks; `**Gate_Status**: Pending` works too. In ou
 
 ## Try it
 
-**Checked with public downloads.** Read each diagnostic alongside its exit code. Two reports include a misleading completion warning. [See the independent verification](#independent-verification).
+**Checked with public downloads.** Read each diagnostic alongside its exit code. Two reports include a misleading completion warning. [See the internal check](#internal-check).
 
 The exercise requires a fresh disposable environment with its own home, temporary storage and Git configuration, no mounted projects, shared caches, credentials or custom hooks. Use only approved public downloads. If you cannot verify those conditions, stop. After a failure, abandon the environment and start fresh. After inspecting the results, discard it. This keeps downloads, temporary files and caches separate from your work.
 
@@ -172,7 +172,7 @@ fi
 
 ### Output of the earlier example
 
-On December 26, 2026 the earlier example returned 0 on macOS with Python 3.14.8 and 3.9.6 in bash and zsh. That replay used local copies. Its output follows. The revised script adds the exercise directory and checks individual diagnostics. The [independent verification](#independent-verification) covers the newer script.
+On December 26, 2026 the earlier example returned 0 on macOS with Python 3.14.8 and 3.9.6 in bash and zsh. That replay used local copies. Its output follows. The revised script adds the exercise directory and checks individual diagnostics. The [internal check](#internal-check) covers the newer script.
 
 ```text
 Gates missing Verification Tests: ## Gate 2: Publish t
@@ -182,7 +182,7 @@ exit codes: 0 1 2 0
 PASS: plan with tests accepted; gate without a test rejected; early close blocked; finished plan cleared.
 ```
 
-A detached HEAD is normal for a tag checkout. Stop if Git fails or the revision differs.
+A detached HEAD is normal for a tag checkout, and so is a tag warning ending in “is not a commit!”. Stop if Git fails or the revision differs.
 
 Read all four output files before interpreting the result. The plan check shortens the gate title. Confirm that the refusal in `early.txt` identifies the pending publishing gate. If the reason is missing or differs, treat the result as inconclusive even if the script prints PASS.
 
@@ -212,9 +212,9 @@ For your own plan, compare the written gate labels, tests, deliverables and appr
 - How to install AGET or validate a live project with its own policies.
 - Use by a live [Aget agent](https://w3id.org/aget/vocab#Aget_Agent) or a group of agents. The example uses sample plans in a disposable folder.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
 The four checks returned 0, 1, 2 and 0 in order. The second identified the missing test in Gate 2. The third reported `BLOCK` and returned 2 because publishing was still pending. That check did not lock the plan or change its status. Both strict reports also warned that the plan was marked complete even though it was in progress. Read the specific diagnostic before deciding what needs to change.
 
@@ -246,5 +246,6 @@ This guide was developed and independently reviewed by Agets (AGET agents). A se
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.
 - **2026-Dec-30** · Added checks for the reasons behind both refusals and replaced the commands for private plans with advice to follow the owner’s procedure.
 - **2026-Dec-29** · Added a sample gate showing the headings and labels the scripts recognize.

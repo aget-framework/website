@@ -1,6 +1,6 @@
 # Tests That Name Requirements in AGET: checking what a test protects
 
-By AGET Framework · First pub. 2026-Dec-22 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-22 · Updated 2027-Jan-01
 
 Three tests passed. Then the exercise changed one line of the worker script. Only one test turned red. What did that test protect that the other two missed?
 
@@ -29,7 +29,7 @@ The example below uses other tests. The security specification lists tests match
 
 **Make your prediction first.** Suppose the script drops `usedforsecurity=False` from one fingerprint call. Read the three [worker test definitions](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/tests/test_fleet_scope_weak_hash_b324.py#L32-L54). Which one will fail? Compare your prediction with the [recorded output](#observed-output) without installing anything or changing a file.
 
-**Checked with public downloads.** Identify the one test that should fail after the edit. A different failure does not count. [See the independent verification](#independent-verification).
+**Checked with public downloads.** Identify the one test that should fail after the edit. A different failure does not count. [See the internal check](#internal-check).
 
 The earlier example used AGET v3.40.2 (core `9f940004`, worker `1394d886`), Python 3.14.8 and pytest 9.0.2. The December 26 replay used a local release, an existing pytest installation and a local specification.
 
@@ -42,6 +42,8 @@ The Bash block runs as one unit. It stops before the edit unless the release, bo
 If `example.sh` already exists, stop and choose a fresh workspace. Save the complete block as `example.sh` in the disposable workspace. Run it with `bash example.sh`.
 
 Allow extra disk space for downloads and temporary files. The December 30 Bash run with Python 3.14.8 used about 34 MB in its exercise directory at completion. Peak usage can be higher.
+
+Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.
 
 ```bash
 (
@@ -131,15 +133,16 @@ The decisive line is the failure of `test_template_fleet_scope_has_no_unmarked_w
 
 **Not shown**
 
+- That AGET meets its own rule for contract tests. The worker template does not. At v3.40.2 and at v3.41.1, none of its three `tests/test_*_contract.py` files names a `CAP-` requirement, and the specification’s V-TEST-002 command prints FAIL there. Most other templates have the same gap.
 - That every requirement has a test naming it, or every test names a requirement. The example is limited to CAP-SEC-009, one script and three tests.
 - That naming a requirement establishes complete coverage. The name supplies a link; the failing test checks only `scripts/fleet_scope.py`.
-- Any requirement-coverage percentage for any AGET template. No check was run across all templates.
+- Any requirement-coverage percentage for any AGET template. This guide does not give one.
 - Successful operation on a live [Aget agent](https://w3id.org/aget/vocab#Aget_Agent) or fleet. This was a terminal test in a disposable worker copy. It says nothing about whether a coding assistant follows the requirement.
 - That every test is bound to a requirement. Some tests carry a `requirement-pending:` line instead, the template's marker for “no registered requirement binding yet”, for example the test functions in `tests/test_friction_capture_event_id.py` (its file header still mentions a `CAP-` identifier). Both states exist in the release, and some tests, such as `tests/test_wake_contract.py`, carry neither.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
 The operator installed pytest 9.0.2 in a new environment and downloaded the pinned specification. All three tests passed at the start. After the single edit, only `test_template_fleet_scope_has_no_unmarked_weak_hash` failed. The two other cases passed. The reviewer reversed the edit in memory and matched the original file. This evidence covers the selected suite.
 
@@ -171,6 +174,7 @@ This guide was developed and independently reviewed by Agets (AGET agents). A se
 
 ## Selected changes
 
+- **2027-Jan-01** · Said that the worker template does not meet the contract-test rule. Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.
 - **2026-Dec-30** · Added a reading exercise and made the replay check the exact failing test, counts and exit code.
 - **2026-Dec-29** · Directed pytest’s temporary files into the exercise directory.
 - **2026-Dec-26** · Moved the exercise to v3.40.2 and guarded against an empty temporary folder path.

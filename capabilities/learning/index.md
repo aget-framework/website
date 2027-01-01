@@ -1,6 +1,6 @@
 # Learning in AGET: saving a lesson so that you can find it again
 
-By AGET Framework · First pub. 2026-Dec-29 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-29 · Updated 2027-Jan-01
 
 You’re looking for a teammate’s lesson, “Check a backup by restoring one file.” The backup job can report success even when it copies an empty folder. The lesson is still in the index. Why can’t you find it by topic?
 
@@ -81,7 +81,7 @@ The form follows the [L-doc specification](https://github.com/aget-framework/age
 
 ## Try it
 
-**Checked with public downloads.** Check whether a lesson remains searchable after its filename changes. [See the independent verification](#independent-verification). For zsh, set the private temporary-file prefix as shown below. The results cover the local checkout. The shared framework pattern and specification collections were unavailable to the search.
+**Checked with public downloads.** Check whether a lesson remains searchable after its filename changes. [See the internal check](#internal-check). For zsh, set the private temporary-file prefix as shown below. The results cover the local checkout. The shared framework pattern and specification collections were unavailable to the search.
 
 Use Git, bash or zsh, and Python 3.14.8 or 3.9.6 on macOS, as in the earlier trials. The downloads need an internet connection. Check the programs with `git --version` and `python3 --version`. The example uses AGET v3.40.2 (core `9f940004`, worker `1394d886`) without extra Python packages, API keys or AI models.
 
@@ -96,6 +96,8 @@ The script prints a fresh temporary path for the downloads, sample files and rep
 The script saves one synthetic lesson, adds an index entry, then renames the file. Expect the **first** check to name L001 as missing. The helper is specific to this disposable worker. It rewrites the index, uses a fixed temporary name and can add entries for other files. Never run it on an existing project.
 
 Allow extra disk space for downloads and temporary files. The December 30 Bash run with Python 3.14.8 used about 22.4 MB in its exercise directory at completion. Peak usage can be higher.
+
+Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.
 
 ```bash
 (
@@ -266,9 +268,9 @@ If the search stops with a permissions error, treat the result as incomplete. Th
 - That a skill keeps your lesson private. A filing can be public. The project owner should confirm what is allowed before any information leaves the project.
 - That older records appear in results. In this worker release, 219 top-level Markdown files lack the initial `L` and fall outside the lesson search.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer. Bash also completed with Python 3.9.6. In an earlier trial without the private prefix, zsh 5.9 stopped on both Python versions while creating a temporary file for multi-line input. Each attempt left an empty sample file in the disposable copy. The retries succeeded after the operator set the prefix. In a separate test of the revised directions, an independent operator started the printed zsh command from Bash with no inherited `TMPPREFIX`. It completed on the first attempt with both Python versions.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer. Bash also completed with Python 3.9.6. In an earlier trial without the private prefix, zsh 5.9 stopped on both Python versions while creating a temporary file for multi-line input. Each attempt left an empty sample file in the disposable copy. The retries succeeded after the operator set the prefix. In a separate test of the revised directions, a separate operator started the printed zsh command from Bash with no inherited `TMPPREFIX`. It completed on the first attempt with both Python versions.
 
 The lesson was searchable before it had an index entry. The first check named L001 as missing. The second accepted the new entry. After the rename, the file remained on disk and the index check passed, yet the search returned no lesson. A successful index check alone cannot prove that the lesson is discoverable.
 
@@ -301,4 +303,5 @@ The example uses publicly released Apache-2.0 source. Before the original public
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.
 - **2026-Dec-30** · Added a check that the renamed lesson still exists. The example now confines index replacement to a disposable copy and directs real projects to their maintainer for a unique number.

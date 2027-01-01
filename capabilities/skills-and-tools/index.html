@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/skills-and-tools/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/skills-and-tools/",
   "datePublished": "2026-12-29",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -54,11 +54,11 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#internal-check">Internal check</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="skills-and-tools-in-aget-reading-the-steps-an-agent-gets-and-checking-them-after-an-edit">Skills
 and Tools in AGET: reading the steps an agent gets and checking them
 after an edit</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-29">2026-Dec-29</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-29">2026-Dec-29</time> · Updated <time datetime="2027-01-01">2027-Jan-01</time></p>
 <p>You add “Read the result twice.” to an agent’s instructions. The file
 and route checks pass, but the package check fails. What did it
 catch?</p>
@@ -173,8 +173,8 @@ no AI model.</p>
 <h2 id="try-it">Try it</h2>
 <p><strong>Checked with public downloads.</strong> Compare the three
 checks after each edit. Which one notices a change that breaks no links?
-<a href="#independent-verification">See the independent
-verification</a>. The search found specifications in the local core
+<a href="#internal-check">See the internal
+check</a>. The search found specifications in the local core
 checkout. The separate framework checkout was unavailable to that
 search.</p>
 <p>The earlier example used macOS, bash and zsh, Git and Python 3.14.8
@@ -199,6 +199,7 @@ disposable workspace. Run it with <code>bash example.sh</code>.</p>
 <p>Allow extra disk space for downloads and temporary files. The
 December 30 Bash run with Python 3.14.8 used about 18 MB in its exercise
 directory at completion. Peak usage can be higher.</p>
+<p>Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.</p>
 <pre class="bash"><code>(
 set -eu
 unset AGET_STUDY_ROOT AGET_CANONICAL_ROOT
@@ -378,9 +379,9 @@ have lines at the top that the package check would not accept; that is
 about the format of the package, not about whether they work in your AI
 coding tool.</li>
 </ul>
-<h2 id="independent-verification">Independent verification</h2>
+<span id="independent-verification"></span><h2 id="internal-check">Internal check</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
-independent AI operator ran this example with fresh public downloads.
+AI operator ran this example with fresh public downloads.
 The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer.</p>
@@ -445,6 +446,7 @@ original authoring agent ran it in bash and zsh with a local copy in
 place of the download. Separate AI reviewers checked the text for
 accuracy and readability. Those checks apply to the earlier version.</p>
 <span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-01</strong> · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.</li>
 <li><strong>2026-Dec-30</strong> · Added <code>--check</code> so a
 missing file returns a failing status. The example now checks each
 result and verifies that the restored skill matches the original byte

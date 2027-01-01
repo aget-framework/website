@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/tests-name-requirements/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/tests-name-requirements/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -64,10 +64,10 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#internal-check">Internal check</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="tests-that-name-requirements-in-aget-checking-what-a-test-protects">Tests
 That Name Requirements in AGET: checking what a test protects</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2027-01-01">2027-Jan-01</time></p>
 <p>Three tests passed. Then the exercise changed one line of the worker
 script. Only one test turned red. What did that test protect that the
 other two missed?</p>
@@ -132,8 +132,8 @@ the <a href="#observed-output">recorded output</a> without installing
 anything or changing a file.</p>
 <p><strong>Checked with public downloads.</strong> Identify the one test
 that should fail after the edit. A different failure does not count. <a
-href="#independent-verification">See the independent
-verification</a>.</p>
+href="#internal-check">See the internal
+check</a>.</p>
 <p>The earlier example used AGET v3.40.2 (core <code>9f940004</code>,
 worker <code>1394d886</code>), Python 3.14.8 and pytest 9.0.2. The
 December 26 replay used a local release, an existing pytest installation
@@ -161,6 +161,7 @@ disposable workspace. Run it with <code>bash example.sh</code>.</p>
 <p>Allow extra disk space for downloads and temporary files. The
 December 30 Bash run with Python 3.14.8 used about 34 MB in its exercise
 directory at completion. Peak usage can be higher.</p>
+<p>Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.</p>
 <pre class="bash"><code>(
 set -eu
 work=$(mktemp -d)
@@ -273,14 +274,14 @@ passed.</td>
 </table></div>
 <p><strong>Not shown</strong></p>
 <ul>
+<li>That AGET meets its own rule for contract tests. The worker template does not. At v3.40.2 and at v3.41.1, none of its three <code>tests/test_*_contract.py</code> files names a <code>CAP-</code> requirement, and the specification’s V-TEST-002 command prints FAIL there. Most other templates have the same gap.</li>
 <li>That every requirement has a test naming it, or every test names a
 requirement. The example is limited to CAP-SEC-009, one script and three
 tests.</li>
 <li>That naming a requirement establishes complete coverage. The name
 supplies a link; the failing test checks only
 <code>scripts/fleet_scope.py</code>.</li>
-<li>Any requirement-coverage percentage for any AGET template. No check
-was run across all templates.</li>
+<li>Any requirement-coverage percentage for any AGET template. This guide does not give one.</li>
 <li>Successful operation on a live <a class="term-link" href="https://w3id.org/aget/vocab#Aget_Agent" title="AGET Vocabulary · Aget Agent">Aget agent</a> or fleet.
 This was a terminal test in a disposable worker copy. It says nothing
 about whether a coding assistant follows the requirement.</li>
@@ -292,9 +293,9 @@ file header still mentions a <code>CAP-</code> identifier). Both states
 exist in the release, and some tests, such as
 <code>tests/test_wake_contract.py</code>, carry neither.</li>
 </ul>
-<h2 id="independent-verification">Independent verification</h2>
+<span id="independent-verification"></span><h2 id="internal-check">Internal check</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
-independent AI operator ran this example with fresh public downloads.
+AI operator ran this example with fresh public downloads.
 The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer.</p>
@@ -362,6 +363,7 @@ AI run and separate reviews. The authoring agent repeated it for
 December 26. A local December 26 replay informed the December 29
 edition. Reviewers read both changes.</p>
 <span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-01</strong> · Said that the worker template does not meet the contract-test rule. Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.</li>
 <li><strong>2026-Dec-30</strong> · Added a reading exercise and made the
 replay check the exact failing test, counts and exit code.</li>
 <li><strong>2026-Dec-29</strong> · Directed pytest’s temporary files

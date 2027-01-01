@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/session-management/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/session-management/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -69,11 +69,11 @@ persistent identity, transient execution and project records</a></li><li><a href
 start to handoff and recovery</a></li><li><a href="#end-to-end-demonstration-leave-work-and-recover-it">End-to-end
 demonstration: leave work and recover it</a></li><li><a href="#what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</a></li><li><a href="#applying-the-capability-in-your-own-work">Applying the
-capability in your own work</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#references-and-implementation">References and
+capability in your own work</a></li><li><a href="#internal-check">Internal check</a></li><li><a href="#references-and-implementation">References and
 implementation</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="session-management-in-aget-preserving-work-across-agent-sessions">Session
 Management in AGET: preserving work across agent sessions</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2027-01-01">2027-Jan-01</time></p>
 <p>You reopen yesterday’s draft in a fresh chat. Was checking the links
 the last thing you did or the next thing you meant to do?</p>
 <p>With AGET’s worker scripts, you can leave the answer in the project.
@@ -292,8 +292,8 @@ trial.</p>
 <p><a href="https://www.youtube.com/watch?v=1LHiadiU1aw">Watch the v3.40.2 worker scripts save and reopen a note</a>. Pause at 0:59. Do both file paths match?</p>
 <p><strong>Checked with public downloads.</strong> Check both the close
 receipt and the saved note before relying on a handoff. <a
-href="#independent-verification">See the independent
-verification</a>.</p>
+href="#internal-check">See the internal
+check</a>.</p>
 <h3 id="what-the-example-changes">What the example changes</h3>
 <p>Use a disposable environment with Git, Bash, Python 3.10 or later and
 access to the public worker repository. The earlier run used macOS and
@@ -346,6 +346,7 @@ example.</p>
 <p>If <code>example.sh</code> already exists, stop and choose a fresh
 workspace. Save the complete block as <code>example.sh</code> in the
 disposable workspace. Run it with <code>bash example.sh</code>.</p>
+<p>Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.</p>
 <pre class="bash"><code>set -eu
 demo_dir=$(mktemp -d)
 case &quot;$demo_dir&quot; in /*) test -d &quot;$demo_dir&quot; ;; *) exit 1 ;; esac
@@ -593,9 +594,9 @@ correctly.</li>
 <p>For a stronger test, compare the receiving agent’s interpretation and
 completed work with a human-defined expected result across different
 tools.</p>
-<h2 id="independent-verification">Independent verification</h2>
+<span id="independent-verification"></span><h2 id="internal-check">Internal check</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
-independent AI operator ran this example with fresh public downloads.
+AI operator ran this example with fresh public downloads.
 The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer.</p>
@@ -675,6 +676,7 @@ synthetic example. Leave out private notes, paths, transcripts and
 credentials. If unsure, stop and consult the project owner
 privately.</p>
 <span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-01</strong> · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.</li>
 <li><strong>2026-Dec-30</strong> · Added an explicit check that the
 saved note is in <code>sessions/</code> and showed how a skipped close
 can return success.</li>
