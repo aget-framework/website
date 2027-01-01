@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/friction-management/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/friction-management/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -77,10 +77,10 @@ friction management</a></li><li><a href="#architecture-from-the-member-to-the-de
 from the member to the decision maker</a></li><li><a href="#end-to-end-demonstration-two-members-successive-reviews">End-to-end
 demonstration: two members, successive reviews</a></li><li><a href="#what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</a></li><li><a href="#apply-the-capability-to-your-agents">Apply the capability to
-your agents</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
+your agents</a></li><li><a href="#internal-check">Internal check</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="friction-management-in-aget-finding-and-addressing-recurring-interruptions">Friction
 Management in AGET: finding and addressing recurring interruptions</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2027-01-01">2027-Jan-01</time></p>
 <p>A weekly report puts one interruption at the top of the list. Then
 you notice it could read the records of only one of your two agents.
 Would you still act on the ranking?</p>
@@ -283,8 +283,8 @@ follow-up reports establish an observable change in ordering.</figcaption></figu
 <p>The earlier demonstration used AGET release v3.40.2.</p>
 <p><strong>Checked with public downloads.</strong> Watch the leader
 change, then check which member disappears from the final comparison. <a
-href="#independent-verification">See the independent
-verification</a>.</p>
+href="#internal-check">See the internal
+check</a>.</p>
 <p>The exercise requires a fresh disposable environment with its own
 home, temporary storage and Git configuration, no mounted projects,
 shared caches, credentials or custom hooks. Use only approved public
@@ -332,7 +332,7 @@ test -s &quot;$work/example/commands.json&quot;</code></pre>
 <code>example/commands.json</code> in the printed folder. A PASS line
 alone is insufficient because the helper writes its final log after
 printing it.</p>
-<p>A detached HEAD is normal for a tag checkout. Stop on a clone or
+<p>A detached HEAD is normal for a tag checkout, and so is a tag warning ending in “is not a commit!”. Stop on a clone or
 identity error. The reports belong under <code>example/reports/</code>
 in the printed directory. The helper saves the review JSON beside that
 reports folder.</p>
@@ -485,9 +485,9 @@ check an edited skill for a missing script or a reference to a missing
 skill. A later evaluation would need comparable observation windows,
 member lists and capture coverage, as well as evidence that all required
 initialization checks still pass.</p>
-<h2 id="independent-verification">Independent verification</h2>
+<span id="independent-verification"></span><h2 id="internal-check">Internal check</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
-independent AI operator ran this example with fresh public downloads.
+AI operator ran this example with fresh public downloads.
 The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer.</p>
@@ -542,6 +542,7 @@ and checked the text separately. The authoring agent repeated it for the
 December 26 update. A local December 26 replay informed the December 29
 revision. Separate readers checked both revisions.</p>
 <span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-01</strong> · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.</li>
 <li><strong>2026-Dec-30</strong> · Added checks for the downloaded
 helper and explained when missing records should pause a
 comparison.</li>

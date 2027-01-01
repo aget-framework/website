@@ -1,6 +1,6 @@
 # Skills and Tools in AGET: reading the steps an agent gets and checking them after an edit
 
-By AGET Framework · First pub. 2026-Dec-29 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-29 · Updated 2027-Jan-01
 
 You add “Read the result twice.” to an agent’s instructions. The file and route checks pass, but the package check fails. What did it catch?
 
@@ -56,7 +56,7 @@ Will another tool find those three skills? The [portability guide](../portabilit
 
 ## Try it
 
-**Checked with public downloads.** Compare the three checks after each edit. Which one notices a change that breaks no links? [See the independent verification](#independent-verification). The search found specifications in the local core checkout. The separate framework checkout was unavailable to that search.
+**Checked with public downloads.** Compare the three checks after each edit. Which one notices a change that breaks no links? [See the internal check](#internal-check). The search found specifications in the local core checkout. The separate framework checkout was unavailable to that search.
 
 The earlier example used macOS, bash and zsh, Git and Python 3.14.8 or 3.9.6. It used a local copy of AGET v3.40.2, core commit `9f940004`. The Bash script needs internet access to GitHub. It runs code from the download, saves reports, edits one skill in a temporary copy and restores its contents. It needs no AI account or additional Python packages.
 
@@ -67,6 +67,8 @@ The checks compare the original with two successive edits and a restored copy. E
 If `example.sh` already exists, stop and choose a fresh workspace. Save the complete block as `example.sh` in the disposable workspace. Run it with `bash example.sh`.
 
 Allow extra disk space for downloads and temporary files. The December 30 Bash run with Python 3.14.8 used about 18 MB in its exercise directory at completion. Peak usage can be higher.
+
+Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.
 
 ```bash
 (
@@ -190,9 +192,9 @@ The earlier guide reported no file changes when the topic search ran in a new wo
 - That the route check finds every dead name. It knows only names that begin with `aget-`, as a rule with a slash in front, such as `/aget-wake-up`. It lets a name pass if it stands only in lines that also have a word such as "future" or "planned". At this release it lists 11 such names and still says PASS.
 - That a skill is safe or comes from AGET. The fingerprints lie in the same repository as the skills, so someone who can change both can make them agree. They cover three of the 63 core skills. Of the other 60, 43 have lines at the top that the package check would not accept; that is about the format of the package, not about whether they work in your AI coding tool.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
 A direct search for release returned 65 results in this checkout. After the harmless edit, only the package check failed. After the broken references were added, the file and route checks failed too. The package check still reported a changed fingerprint. After restoration, all three passed and the skill file matched its original bytes. This was a command-line test. No assistant invoked the skill.
 
@@ -222,4 +224,5 @@ The original example used publicly released Apache-2.0 source. The original auth
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.
 - **2026-Dec-30** · Added `--check` so a missing file returns a failing status. The example now checks each result and verifies that the restored skill matches the original byte for byte.

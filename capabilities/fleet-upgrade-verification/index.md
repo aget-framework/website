@@ -1,6 +1,6 @@
 # Fleet Upgrade Verification in AGET: how to tell whether an upgrade worked
 
-By AGET Framework · First pub. 2026-Dec-22 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-22 · Updated 2027-Jan-01
 
 Two tests failed before the update. All six passed afterward. How many members of the fleet did that verify? **None.** The tests ran on a disposable copy.
 
@@ -72,7 +72,7 @@ This example covers two mandatory changes that v3.40.2 carries from v3.40.0. It 
 
 ### Reproduce the example
 
-**Checked with public downloads.** Compare the same six cases before and after replacing two files on a disposable worker. [See the independent verification](#independent-verification).
+**Checked with public downloads.** Compare the same six cases before and after replacing two files on a disposable worker. [See the internal check](#internal-check).
 
 The exercise requires a fresh disposable environment with its own home, temporary storage and Git configuration, no mounted projects, shared caches, credentials or custom hooks. Use only approved public downloads. If you cannot verify those conditions, stop. After a failure, abandon the environment and start fresh. After inspecting the results, discard it. This keeps downloads, temporary files and caches separate from your work.
 
@@ -112,7 +112,7 @@ test -s "$work/example/commands.json"
 
 Check the script exit status and inspect `example/commands.json` in the printed folder. A PASS line alone is insufficient because the helper writes its final log after printing it.
 
-A detached HEAD is normal for a tag checkout. Stop on any clone error, unexpected tag or revision mismatch. The helper checks the commits and Git status of all three inputs before creating the receiver.
+A detached HEAD is normal for a tag checkout, and so is a tag warning ending in “is not a commit!”. Stop on any clone error, unexpected tag or revision mismatch. The helper checks the commits and Git status of all three inputs before creating the receiver.
 
 | Public source | Revision |
 |---|---|
@@ -159,7 +159,7 @@ Malformed release declaration: rejected (exit 2)
 PASS: both declared payload hashes matched; behavior tests passed on the disposable receiver.
 ```
 
-The December 26, 2026 run completed successfully. The excerpt above shows the helper’s summary. Package installation messages are omitted. The command log and the before and after JUnit reports are the places to check individual exits and cases. See the [independent verification](#independent-verification) for the revised setup.
+The December 26, 2026 run completed successfully. The excerpt above shows the helper’s summary. Package installation messages are omitted. The command log and the before and after JUnit reports are the places to check individual exits and cases. See the [internal check](#internal-check) for the revised setup.
 
 ## What the v3.40.2 demonstration established
 
@@ -183,9 +183,9 @@ A live migration needs a separate procedure owned by the receiving manager and a
 
 The principal can consider expanding a pilot once the required evidence is complete and any blocking defects are resolved. Inventory changes and missing members affect the denominator for every rollout claim.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
 The operator installed pytest 9.0.2 and PyYAML 6.0.3 in a new environment. The before and after reports contained the same six test cases. Two failed before the change. All six passed afterward. The sample fingerprint and the divergence-report tests passed both times. Both payload hashes matched the declaration. The declaration reader rejected malformed input with exit status 2. This exercise covered one disposable receiver.
 
@@ -217,5 +217,6 @@ This guide was developed and independently reviewed by Agets (AGET agents). A se
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.
 - **2026-Dec-30** · Added an isolated download and verification procedure and separated a disposable comparison from a rollout decision.
 - **2026-Dec-29** · Moved the worked comparison from v3.40.0 to v3.40.2.

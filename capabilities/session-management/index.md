@@ -1,6 +1,6 @@
 # Session Management in AGET: preserving work across agent sessions
 
-By AGET Framework · First pub. 2026-Dec-22 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-22 · Updated 2027-Jan-01
 
 You reopen yesterday’s draft in a fresh chat. Was checking the links the last thing you did or the next thing you meant to do?
 
@@ -91,7 +91,7 @@ This exercise runs the v3.40.2 worker scripts in a simulated project. It checks 
 
 [Watch the v3.40.2 worker scripts save and reopen a note](https://www.youtube.com/watch?v=1LHiadiU1aw). Pause at 0:59. Do both file paths match?
 
-**Checked with public downloads.** Check both the close receipt and the saved note before relying on a handoff. [See the independent verification](#independent-verification).
+**Checked with public downloads.** Check both the close receipt and the saved note before relying on a handoff. [See the internal check](#internal-check).
 
 ### What the example changes
 
@@ -113,6 +113,8 @@ Before running the v3.40.2 worker example, review [what the example changes](#wh
 The steps belong in one Bash script. Running individual lines interactively can let a later command proceed after a failed prerequisite. Use a new disposable environment for every retry. If isolation or permission to contact GitHub is uncertain, stop. After reviewing the receipts, discard only the environment created for this example.
 
 If `example.sh` already exists, stop and choose a fresh workspace. Save the complete block as `example.sh` in the disposable workspace. Run it with `bash example.sh`.
+
+Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.
 
 ```bash
 set -eu
@@ -267,9 +269,9 @@ For a new CLI, desktop or headless setup, [check the limits of the tool trials](
 
 For a stronger test, compare the receiving agent’s interpretation and completed work with a human-defined expected result across different tools.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
 The first wake-up listed no unfinished work. The close created a note with the supplied text and only the open plan. The next wake-up selected that exact note. The completed plan existed and stayed off the list.
 
@@ -305,6 +307,7 @@ The [AGET issue tracker](https://github.com/aget-framework/aget/issues) is publi
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.
 - **2026-Dec-30** · Added an explicit check that the saved note is in `sessions/` and showed how a skipped close can return success.
 - **2026-Dec-29** · Clarified when wind-down saves the supplied notes.
 - **2026-Dec-26** · Switched the worker exercise from v3.40.0 to v3.40.2 and checked that the temporary path is nonempty.

@@ -44,7 +44,7 @@ If you later connect an assistant, review its file access and write permissions 
 
 ### 1. Make a disposable copy
 
-Open a terminal in an empty folder outside any project. Use a location with no credentials or private files. The commands create aget-trial and download the public supervisor template. Keep its folder name. Git may report a detached HEAD because this trial selects a specific version.
+Open a terminal in an empty folder outside any project. Use a location with no credentials or private files. The commands create aget-trial and download the public supervisor template. Keep its folder name. Git may report a detached HEAD and print a tag warning ending in “is not a commit!” because this trial selects a specific version. Both are harmless here.
 
 ```
 mkdir aget-trial &&

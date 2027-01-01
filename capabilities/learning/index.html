@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/learning/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/learning/",
   "datePublished": "2026-12-29",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -59,10 +59,10 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#record-your-own-lesson">Record your own lesson</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#internal-check">Internal check</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="learning-in-aget-saving-a-lesson-so-that-you-can-find-it-again">Learning
 in AGET: saving a lesson so that you can find it again</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-29">2026-Dec-29</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-29">2026-Dec-29</time> · Updated <time datetime="2027-01-01">2027-Jan-01</time></p>
 <p>You’re looking for a teammate’s lesson, “Check a backup by restoring
 one file.” The backup job can report success even when it copies an
 empty folder. The lesson is still in the index. Why can’t you find it by
@@ -198,7 +198,7 @@ not establish any of those.</p>
 <h2 id="try-it">Try it</h2>
 <p><strong>Checked with public downloads.</strong> Check whether a
 lesson remains searchable after its filename changes. <a
-href="#independent-verification">See the independent verification</a>.
+href="#internal-check">See the internal check</a>.
 For zsh, set the private temporary-file prefix as shown below. The
 results cover the local checkout. The shared framework pattern and
 specification collections were unavailable to the search.</p>
@@ -236,6 +236,7 @@ other files. Never run it on an existing project.</p>
 <p>Allow extra disk space for downloads and temporary files. The
 December 30 Bash run with Python 3.14.8 used about 22.4 MB in its
 exercise directory at completion. Peak usage can be higher.</p>
+<p>Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.</p>
 <pre class="bash"><code>(
 set -eu
 unset AGET_STUDY_ROOT AGET_CANONICAL_ROOT
@@ -463,9 +464,9 @@ leaves the project.</li>
 top-level Markdown files lack the initial <code>L</code> and fall
 outside the lesson search.</li>
 </ul>
-<h2 id="independent-verification">Independent verification</h2>
+<span id="independent-verification"></span><h2 id="internal-check">Internal check</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
-independent AI operator ran this example with fresh public downloads.
+AI operator ran this example with fresh public downloads.
 The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer. Bash also completed with Python 3.9.6. In
@@ -473,7 +474,7 @@ an earlier trial without the private prefix, zsh 5.9 stopped on both
 Python versions while creating a temporary file for multi-line input.
 Each attempt left an empty sample file in the disposable copy. The
 retries succeeded after the operator set the prefix. In a separate test
-of the revised directions, an independent operator started the printed
+of the revised directions, a separate operator started the printed
 zsh command from Bash with no inherited <code>TMPPREFIX</code>. It
 completed on the first attempt with both Python versions.</p>
 <p>The lesson was searchable before it had an index entry. The first
@@ -543,6 +544,7 @@ earlier example in bash and zsh, with a local copy of the public release
 in place of the download. Separate AI reviewers compared the text with
 the released files and read it as newcomers.</p>
 <span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-01</strong> · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.</li>
 <li><strong>2026-Dec-30</strong> · Added a check that the renamed lesson
 still exists. The example now confines index replacement to a disposable
 copy and directs real projects to their maintainer for a unique

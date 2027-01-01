@@ -1,6 +1,6 @@
 # Vocabulary in AGET: finding the agreed term and catching a link to one that does not exist
 
-By AGET Framework · First pub. 2026-Dec-29 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-29 · Updated 2027-Jan-01
 
 A report says it found a reference in every file it checked. One of those references points to a term that doesn’t exist. Both statements can be true.
 
@@ -41,7 +41,7 @@ AGET's own [automated checks](https://github.com/aget-framework/aget/blob/v3.40.
 
 ## Try it
 
-**Checked with public downloads.** Compare the two suggested concepts with the identifier the strict check rejects. [See the independent verification](#independent-verification). For zsh, set the private temporary-file prefix as shown below. The results cover the local checkout. The shared framework pattern and specification collections were unavailable to the search.
+**Checked with public downloads.** Compare the two suggested concepts with the identifier the strict check rejects. [See the internal check](#internal-check). For zsh, set the private temporary-file prefix as shown below. The results cover the local checkout. The shared framework pattern and specification collections were unavailable to the search.
 
 Use macOS, Git, bash or zsh, and Python 3.14.8 or 3.9.6, as in the earlier trials. The downloads require internet access. Check with `git --version` and `python3 --version`. This exercise uses AGET v3.40.2 (core `9f940004`, worker `1394d886`) without extra Python packages, API keys or AI models.
 
@@ -185,9 +185,9 @@ The [worker quick start](https://github.com/aget-framework/template-worker-aget/
 - That the two scripts know your own terms. They do not read your file, and the link check reports a recognized local identifier as missing if it is absent from core.
 - That these files are free of faults. `ground_artifact.py --self-test` fails with Python assertions enabled because it expects more than 100 terms and the public file has 36. The worker template's [`ontology/README.md`](https://github.com/aget-framework/template-worker-aget/blob/v3.40.2/ontology/README.md) says that the folder is empty and calls the agent an advisor. Neither changes the results above.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer. Bash also completed with Python 3.9.6. In an earlier trial without the private prefix, zsh 5.9 stopped on both Python versions while creating a temporary file for multi-line input. Each attempt left an empty sample file in the disposable copy. The retries succeeded after the operator set the prefix. In a separate test of the revised directions, an independent operator started the printed zsh command from Bash with no inherited `TMPPREFIX`. It completed on the first attempt with both Python versions.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer. Bash also completed with Python 3.9.6. In an earlier trial without the private prefix, zsh 5.9 stopped on both Python versions while creating a temporary file for multi-line input. Each attempt left an empty sample file in the disposable copy. The retries succeeded after the operator set the prefix. In a separate test of the revised directions, a separate operator started the printed zsh command from Bash with no inherited `TMPPREFIX`. It completed on the first attempt with both Python versions.
 
 The tool suggested two core concepts, C656 and C1066. The valid example passed. The strict check reported the misspelled identifier and returned 1. The search then found the added local vocabulary file once. Recognizing a name does not establish that it expresses the intended meaning.
 
@@ -219,4 +219,5 @@ The example uses publicly released Apache-2.0 source. Before the original public
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes.
 - **2026-Dec-30** · Added checks for the two suggested identifiers, the exact misspelling and the local filename. Clarified which malformed references can pass unnoticed.

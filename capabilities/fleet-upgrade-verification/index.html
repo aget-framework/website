@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/fleet-upgrade-verification/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/fleet-upgrade-verification/",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -92,10 +92,10 @@ with fleet upgrade verification</a></li><li><a href="#architecture-producer-migr
 producer, migration kit and receiver</a></li><li><a href="#end-to-end-demonstration-applying-two-released-changes">End-to-end
 demonstration: applying two released changes</a></li><li><a href="#what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</a></li><li><a href="#apply-the-capability-to-your-agents">Apply the capability to
-your agents</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
+your agents</a></li><li><a href="#internal-check">Internal check</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="fleet-upgrade-verification-in-aget-how-to-tell-whether-an-upgrade-worked">Fleet
 Upgrade Verification in AGET: how to tell whether an upgrade worked</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-22">2026-Dec-22</time> · Updated <time datetime="2027-01-01">2027-Jan-01</time></p>
 <p>Two tests failed before the update. All six passed afterward. How
 many members of the fleet did that verify? <strong>None.</strong> The
 tests ran on a disposable copy.</p>
@@ -278,8 +278,8 @@ payloads.</figcaption></figure>
 <h3 id="reproduce-the-example">Reproduce the example</h3>
 <p><strong>Checked with public downloads.</strong> Compare the same six
 cases before and after replacing two files on a disposable worker. <a
-href="#independent-verification">See the independent
-verification</a>.</p>
+href="#internal-check">See the internal
+check</a>.</p>
 <p>The exercise requires a fresh disposable environment with its own
 home, temporary storage and Git configuration, no mounted projects,
 shared caches, credentials or custom hooks. Use only approved public
@@ -334,7 +334,7 @@ test -s &quot;$work/example/commands.json&quot;</code></pre>
 <code>example/commands.json</code> in the printed folder. A PASS line
 alone is insufficient because the helper writes its final log after
 printing it.</p>
-<p>A detached HEAD is normal for a tag checkout. Stop on any clone
+<p>A detached HEAD is normal for a tag checkout, and so is a tag warning ending in “is not a commit!”. Stop on any clone
 error, unexpected tag or revision mismatch. The helper checks the
 commits and Git status of all three inputs before creating the
 receiver.</p>
@@ -438,7 +438,7 @@ PASS: both declared payload hashes matched; behavior tests passed on the disposa
 shows the helper’s summary. Package installation messages are omitted.
 The command log and the before and after JUnit reports are the places to
 check individual exits and cases. See the <a
-href="#independent-verification">independent verification</a> for the
+href="#internal-check">internal check</a> for the
 revised setup.</p>
 <span id="what-the-v3400-demonstration-established"></span><h2 id="what-the-v3402-demonstration-established">What the v3.40.2
 demonstration established</h2>
@@ -513,9 +513,9 @@ owner.</p>
 evidence is complete and any blocking defects are resolved. Inventory
 changes and missing members affect the denominator for every rollout
 claim.</p>
-<h2 id="independent-verification">Independent verification</h2>
+<span id="independent-verification"></span><h2 id="internal-check">Internal check</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
-independent AI operator ran this example with fresh public downloads.
+AI operator ran this example with fresh public downloads.
 The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer.</p>
@@ -573,6 +573,7 @@ and checked its text. The December 29 revision drew on a December 26
 local run with pytest and PyYAML already installed and a separate
 reading of the changes.</p>
 <span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-01</strong> · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.</li>
 <li><strong>2026-Dec-30</strong> · Added an isolated download and
 verification procedure and separated a disposable comparison from a
 rollout decision.</li>

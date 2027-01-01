@@ -1,6 +1,6 @@
 # Portability in AGET: one set of project files for more than one AI coding tool
 
-By AGET Framework · First pub. 2026-Dec-26 · Updated 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-26 · Updated 2027-Jan-01
 
 The files were in place. AGET’s file check passed. Yet Codex CLI 0.180.0 listed none of the three shared skills in the advisor template. What would you check before switching tools?
 
@@ -59,7 +59,7 @@ In our startup check, a marker ending at byte 32,768 of `AGENTS.md` appeared in 
 
 ## Try it
 
-**Checked with public downloads.** Compare the two rule counts and the skill file checks. The earlier tool observations are separate. [See the independent verification](#independent-verification).
+**Checked with public downloads.** Compare the two rule counts and the skill file checks. The earlier tool observations are separate. [See the internal check](#internal-check).
 
 The earlier run used macOS, Git, bash and zsh, and Python 3.14.8 or 3.9.6. The December 26 replay used local copies. The Bash script downloads AGET v3.40.2 from GitHub, needs symbolic links, runs code from the release and changes only the example rule and worker links in the exercise. It starts no assistant and needs no API key.
 
@@ -70,6 +70,8 @@ First the script checks all three revisions. It adds a rule to the advisor's `AG
 If `example.sh` already exists, stop and choose a fresh workspace. Save the complete block as `example.sh` in the disposable workspace. Run it with `bash example.sh`.
 
 Allow extra disk space for downloads and temporary files. The December 30 Bash run with Python 3.14.8 used about 27 MB in its exercise directory at completion. Peak usage can be higher.
+
+Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.
 
 ```bash
 (
@@ -218,9 +220,9 @@ The file with the rule is 29,878 bytes, under Codex's limit. Google's agent foun
 - Moving a project out of AGET. That is a different subject, with its own [export script](https://github.com/aget-framework/aget/blob/v3.40.2/scripts/export_agent_knowledge.py).
 - Use by a live [Aget agent](https://w3id.org/aget/vocab#Aget_Agent) or a group of agents. The example uses disposable copies.
 
-## Independent verification
+## Internal check
 
-AGET Framework arranged this internal check. On December 30, 2026, an independent AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
+AGET Framework arranged this internal check. On December 30, 2026, an AI operator ran this example with fresh public downloads. The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A separate AI reviewer checked the files the exercise produced. Both agents used the same computer.
 
 The added rule appeared once through the link and zero times in the separate copy. The advisor file check passed. The worker check failed on the released files and passed with three linked folders. No assistant started in this exercise. Two earlier trials asked different questions. The [skill discovery check](#which-skills-codex-cli-listed-in-the-worker-copy) recorded which skills Codex listed. The [word-recall trial](#what-three-tools-did-with-one-added-rule) recorded how three tools answered a question about an added rule.
 
@@ -252,5 +254,6 @@ This guide was developed and independently reviewed by Agets (AGET agents). A se
 
 ## Selected changes
 
+- **2027-Jan-01** · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.
 - **2026-Dec-30** · Removed the advisor repair step and separated the file checks from the earlier tool trials.
 - **2026-Dec-29** · Added a check for write access before the former advisor repair could remove links.

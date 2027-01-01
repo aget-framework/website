@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/portability/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/portability/",
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -67,10 +67,10 @@
 Codex CLI listed in the worker copy</a></li><li><a href="#keep-agentsmd-under-codexs-limit">Keep AGENTS.md under Codex's
 limit</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-three-tools-did-with-one-added-rule">What three tools did
 with one added rule</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#internal-check">Internal check</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="portability-in-aget-one-set-of-project-files-for-more-than-one-ai-coding-tool">Portability
 in AGET: one set of project files for more than one AI coding tool</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-26">2026-Dec-26</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-26">2026-Dec-26</time> · Updated <time datetime="2027-01-01">2027-Jan-01</time></p>
 <p>The files were in place. AGET’s file check passed. Yet Codex CLI
 0.180.0 listed none of the three shared skills in the advisor template.
 What would you check before switching tools?</p>
@@ -213,8 +213,8 @@ before relying on them.</p>
 <h2 id="try-it">Try it</h2>
 <p><strong>Checked with public downloads.</strong> Compare the two rule
 counts and the skill file checks. The earlier tool observations are
-separate. <a href="#independent-verification">See the independent
-verification</a>.</p>
+separate. <a href="#internal-check">See the internal
+check</a>.</p>
 <p>The earlier run used macOS, Git, bash and zsh, and Python 3.14.8 or
 3.9.6. The December 26 replay used local copies. The Bash script
 downloads AGET v3.40.2 from GitHub, needs symbolic links, runs code from
@@ -236,6 +236,7 @@ disposable workspace. Run it with <code>bash example.sh</code>.</p>
 <p>Allow extra disk space for downloads and temporary files. The
 December 30 Bash run with Python 3.14.8 used about 27 MB in its exercise
 directory at completion. Peak usage can be higher.</p>
+<p>Git may print a tag warning ending in “is not a commit!” and a note about a “detached HEAD” while cloning. Both are harmless here. The example checks the exact commit before it goes on.</p>
 <pre class="bash"><code>(
 set -eu
 work=$(mktemp -d)
@@ -437,9 +438,9 @@ script</a>.</li>
 <li>Use by a live <a class="term-link" href="https://w3id.org/aget/vocab#Aget_Agent" title="AGET Vocabulary · Aget Agent">Aget
 agent</a> or a group of agents. The example uses disposable copies.</li>
 </ul>
-<h2 id="independent-verification">Independent verification</h2>
+<span id="independent-verification"></span><h2 id="internal-check">Internal check</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
-independent AI operator ran this example with fresh public downloads.
+AI operator ran this example with fresh public downloads.
 The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer.</p>
@@ -506,6 +507,7 @@ remove three links when the skills directory was unwritable. The
 December 29 revision used a local December 26 replay and separate text
 review.</p>
 <span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-01</strong> · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.</li>
 <li><strong>2026-Dec-30</strong> · Removed the advisor repair step and
 separated the file checks from the earlier tool trials.</li>
 <li><strong>2026-Dec-29</strong> · Added a check for write access before

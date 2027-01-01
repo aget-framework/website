@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/gated-plans/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/gated-plans/",
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -54,11 +54,11 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#independent-verification">Independent verification</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#internal-check">Internal check</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="gated-plans-in-aget-checking-a-plan-before-it-starts-and-before-it-closes">Gated
 Plans in AGET: checking a plan before it starts and before it
 closes</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-26">2026-Dec-26</time> · Updated <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-26">2026-Dec-26</time> · Updated <time datetime="2027-01-01">2027-Jan-01</time></p>
 <p>An agent says the project is finished. The plan still shows one step
 waiting for a decision. Who gets to call the work complete?</p>
 <p>An AGET plan puts a test and a decision point beside each stage of
@@ -184,8 +184,8 @@ in the example.</p>
 <h2 id="try-it">Try it</h2>
 <p><strong>Checked with public downloads.</strong> Read each diagnostic
 alongside its exit code. Two reports include a misleading completion
-warning. <a href="#independent-verification">See the independent
-verification</a>.</p>
+warning. <a href="#internal-check">See the internal
+check</a>.</p>
 <p>The exercise requires a fresh disposable environment with its own
 home, temporary storage and Git configuration, no mounted projects,
 shared caches, credentials or custom hooks. Use only approved public
@@ -303,14 +303,14 @@ example</h3>
 Python 3.14.8 and 3.9.6 in bash and zsh. That replay used local copies.
 Its output follows. The revised script adds the exercise directory and
 checks individual diagnostics. The <a
-href="#independent-verification">independent verification</a> covers the
+href="#internal-check">internal check</a> covers the
 newer script.</p>
 <pre class="text"><code>Gates missing Verification Tests: ## Gate 2: Publish t
 close-gate: BLOCK
 close-gate: PASS
 exit codes: 0 1 2 0
 PASS: plan with tests accepted; gate without a test rejected; early close blocked; finished plan cleared.</code></pre>
-<p>A detached HEAD is normal for a tag checkout. Stop if Git fails or
+<p>A detached HEAD is normal for a tag checkout, and so is a tag warning ending in “is not a commit!”. Stop if Git fails or
 the revision differs.</p>
 <p>Read all four output files before interpreting the result. The plan
 check shortens the gate title. Confirm that the refusal in
@@ -404,9 +404,9 @@ policies.</li>
 agent</a> or a group of agents. The example uses sample plans in a
 disposable folder.</li>
 </ul>
-<h2 id="independent-verification">Independent verification</h2>
+<span id="independent-verification"></span><h2 id="internal-check">Internal check</h2>
 <p>AGET Framework arranged this internal check. On December 30, 2026, an
-independent AI operator ran this example with fresh public downloads.
+AI operator ran this example with fresh public downloads.
 The environment was macOS 27.3, Bash 3.2.57 and Python 3.14.8. A
 separate AI reviewer checked the files the exercise produced. Both
 agents used the same computer.</p>
@@ -475,6 +475,7 @@ December 25. Other reviewers checked accuracy, rights and readability. A
 local December 26 replay and a separate reading informed the December 29
 version.</p>
 <span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-01</strong> · Renamed “Independent verification” to “Internal check”, which is what the section describes. Noted that Git’s tag warning is harmless here.</li>
 <li><strong>2026-Dec-30</strong> · Added checks for the reasons behind
 both refusals and replaced the commands for private plans with advice to
 follow the owner’s procedure.</li>
