@@ -1,6 +1,6 @@
 # Existing Projects in AGET: adding it to a project you have, and taking it out again
 
-By AGET Framework · First pub. 2026-Dec-30
+By AGET Framework · First pub. 2026-Dec-30 · Updated 2027-Jan-02
 
 You want to try AGET’s session commands in a Git project. If you change your mind next week, can you take them out without losing the work you did in the meantime?
 
@@ -49,6 +49,10 @@ After committing, wind-down runs the project’s `tests/` folder with pytest, if
 **If `SESSION_NOTES/` predates setup, stop before running either wake-up or wind-down.** Leave existing records in place and consult the owner. Both commands can move a file such as `session_20261227_0930.md` into a dated folder and move an entire date folder older than 30 days into `SESSION_NOTES/archive/`. That includes unrelated files inside it. If a tracked file moves into an ignored location, `git commit -a` can record the loss of the original path.
 
 The installer leaves `.gitignore` unchanged. The example excludes `.session_state.json`, `SESSION_NOTES/` and `.session_config.json`, which can appear after a successful push at sign-off. Ignore rules leave already tracked files in Git.
+
+**An ignore rule can also hide the notes from a search of the whole project.** [ripgrep](https://github.com/BurntSushi/ripgrep/blob/14.1.1/GUIDE.md#automatic-filtering), the search program behind Claude Code’s Grep tool, skips what `.gitignore` names. The example therefore adds `!/SESSION_NOTES/` to a file named `.ignore`. ripgrep reads that file and Git does not, so `rg` and the Grep tool find the notes while Git still ignores them. The installer writes no `.ignore` file.
+
+The line does not reach every search. In our check on macOS, a default Claude Code 2.1.358 session had no Grep tool, and `grep -r` in its shell still skipped the notes. So did `git grep`. Ask Claude Code to use `rg`, or to name the notes folder, as in `grep -r shipping SESSION_NOTES/`. We did not check other AI tools.
 
 **Check both instruction files before staging.**
 
@@ -125,7 +129,8 @@ This block removes the sample health script, adds wake-up and wind-down instruct
   awk '/^## /{keep = ($0 == "## Session Management Commands")} /^### End Session/{keep = 0} keep' \
     ../aget/templates/standard/AGENTS.md >> AGENTS.md
   printf '%s\n' '.session_state.json' '.session_config.json' 'SESSION_NOTES/' >> .gitignore
-  git add .gitignore AGENTS.md CLAUDE.md Makefile scripts/session_protocol.py
+  printf '%s\n' '' '!/SESSION_NOTES/' >> .ignore
+  git add .gitignore .ignore AGENTS.md CLAUDE.md Makefile scripts/session_protocol.py
   git commit -qm "Add AGET session commands"
   grep -E '^(## |### |- Run)' CLAUDE.md
 )
@@ -272,16 +277,17 @@ awk '/^## /{keep = ($0 == "## Session Management Commands")} /^### End Session/{
 
 Before staging either file, read both again. Apply the agreed instructions to any separate copy and check what each tool will load. Remove private paths and unwanted push commands from newly generated text in both files, including triggers such as “all done”. Remove the generated “Housekeeping Commands” and later references to them. Inspect the `Makefile` for `sign-off` and `so`. Remove new push targets unless approved. Stop and consult the owner about conflicts with earlier instructions or targets.
 
-Add only missing ignore rules. The example below assumes the project needed all three rules, every named path is approved and the staging area is empty. Check these conditions against your inventory first. Adapt the list with the owner before running it. Keep personal settings out.
+Add only missing ignore rules. The example below assumes the project needed all three `.gitignore` rules and the `.ignore` line, every named path is approved and the staging area is empty. Check these conditions against your inventory first. Adapt both commands with the owner before running them. Keep personal settings out.
 
 ```text
 printf '%s\n' '' '.session_state.json' '.session_config.json' 'SESSION_NOTES/' >> .gitignore
+printf '%s\n' '' '!/SESSION_NOTES/' >> .ignore
 ```
 
-Confirm the session files are ignored and untracked. Inspect the paths and file contents before staging. Stop if any file is unexpected.
+Confirm the session files are ignored and untracked. Inspect the paths and file contents before staging. Stop if any file is unexpected. The next command stages every file it names, `.ignore` among them. If you did not add the `.ignore` line, take `.ignore` out of the command. If `.ignore` existed before setup, check with the owner that all of it belongs in Git.
 
 ```text
-git add .gitignore AGENTS.md CLAUDE.md Makefile scripts/health_check.py scripts/session_protocol.py
+git add .gitignore .ignore AGENTS.md CLAUDE.md Makefile scripts/health_check.py scripts/session_protocol.py
 ```
 
 **Stop before committing.** Inspect the complete staged diff, including each path and any link targets. Confirm the hooks and staged changes have the owner’s approval. If anything differs, keep the test copy separate and resolve it with the owner. Commit only the reviewed set.
@@ -292,9 +298,9 @@ git commit -m "Add AGET session commands"
 
 Before each wind-down, review the staged files and the tests with the owner. Stop if any change or test execution is unapproved. It can commit any of them, including a password file staged by someone else. It then runs code under `tests/` with pytest when available. Missing pytest produces the same warning as failed tests.
 
-**Undo the setup.** Compare the current files with your inventory and backup. Save later work and notes in a private backup first. Keep local notes, configuration and state excluded from Git while they remain. A revert can remove the very rules that hide those files. Before reverting, arrange equivalent local exclusions with the owner, for example in the repository’s Git exclude file. Verify that the records are still untracked and ignored immediately after the revert. Check exclusions and staged files again before committing or pushing. If the setup has its own commit, review its changes before applying `git revert <that commit>` on the test branch. Stop on a conflict or any unexpected change. Verify the result against your backup and any later work.
+**Undo the setup.** Compare the current files with your inventory and backup. Save later work and notes in a private backup first. Keep local notes, configuration and state excluded from Git while they remain. A revert can remove the very rules that hide those files. Before reverting, arrange equivalent local exclusions with the owner, for example in the repository’s Git exclude file. Verify that the records are still untracked and ignored immediately after the revert. Check exclusions and staged files again before committing or pushing. If the setup has its own commit, review its changes before applying `git revert <that commit>` on the test branch. Stop on a conflict or any unexpected change. A revert deletes every file the setup commit was the first to track; restore from your backup any you had before. The revert takes out the `!/SESSION_NOTES/` line too, so `rg` will skip the notes you keep. If the setup commit was the first to track `.ignore`, the revert deletes the whole file. Restore any lines you had there before from your backup, or `rg` may search what they hid. Add the `!/SESSION_NOTES/` line back only if the owner wants the notes searched. Verify the result against your backup and any later work.
 
-Without a setup commit, remove only files you have confirmed were absent before installation, created by this run and no longer needed. Never delete a file based on “Copying”, “Creating” or “Merging”. For a file you had before, remove only the added lines, including any added push targets, and restore any lines you replaced. Preserve unrelated changes. Leave session state, configuration, folders and notes alone unless you can verify each item separately. If in doubt, keep it.
+Without a setup commit, remove only files you have confirmed were absent before installation, created by this run and no longer needed. Never delete a file based on “Copying”, “Creating” or “Merging”. For a file you had before, remove only the added lines, including any added push targets, and restore any lines you replaced. In `.ignore`, take out only the line you added. Delete the file only if setup created it and it holds nothing else. Preserve unrelated changes. Leave session state, configuration, folders and notes alone unless you can verify each item separately. If in doubt, keep it.
 
 **If you only need a handoff**, use [`scripts/wake_up.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/wake_up.py) separately. It reads the most recently modified matching note under `sessions/`. This folder is separate from the installer’s `SESSION_NOTES/`. Check existing notes, tracking and ignore rules before adding anything. The commands below keep an existing reader and settings file. The new rule can hide other untracked files in `sessions/`.
 
@@ -314,6 +320,12 @@ printf '%s\n' '' '/sessions/' >> .gitignore
 
 Compare any existing reader with the verified version before use. The default release lookup can contact GitHub through `gh`. The example switches it off only when creating a new configuration. Preserve any existing settings and verify that `show_release_currency` is `false` inside `wake_up`. That setting controls only the release lookup. For a separate example of finding a decision with [`scripts/study_topic.py`](https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/study_topic.py), see [Memory](../memory/index.md) on v3.40.2.
 
+The `/sessions/` rule also hides the notes from `rg` and Claude Code’s Grep tool when they search the whole project. The next line lets them read the notes while Git still ignores them. **Do not run it if the `sessions/` folder at the top of your project holds anything other than session notes**, such as a web app’s session files. Search could then show their contents, which may include sign-in data. The line does not change what `grep -r` in Claude Code’s shell or `git grep` find, as [How it works](#how-it-works) explains. A committed `.ignore` applies in every copy of the project. Commit it only if `sessions/` holds nothing but session notes in all of them.
+
+```text
+printf '%s\n' '' '!/sessions/' >> .ignore
+```
+
 Check which instructions and approvals your tool uses. With the owner, replace the installer’s wake-up instructions in each applicable file with the following directions. Resolve any conflicting close instructions before use.
 
 The reader only displays work. The writer must protect the notes. If `session_2026-12-30_orders.md` already exists, leave it untouched. Resolve the collision with the owner and agree on a fresh name, such as `session_2026-12-30_orders_2.md`. Use a creation method that fails if the path is taken. If both “Check totals” and “Review shipping” remain open, include both. Check the saved file and the source chosen by wake-up. Its summary normally shows at most ten items, so compare the full note with the plan before leaving.
@@ -328,7 +340,7 @@ Preserve earlier notes. Carry forward every unfinished step under "## Pending Wo
 Read the saved file back. Check the wake-up source and compare all open steps with the notes and current plan.
 ```
 
-To undo this option, use your backup to restore only the instructions you changed. Keep the notes. Keep untracked notes excluded and verify the rule still works. Remove the reader or settings file only if you created it here and it has no other use or later changes.
+To undo this option, use your backup to restore only the instructions you changed. Keep the notes. Keep untracked notes excluded and verify the rule still works. Leave the `!/sessions/` line while the owner wants those notes searched. To remove it, take out only that line, and delete `.ignore` only if you created it and it holds nothing else. Remove the reader or settings file only if you created it here and it has no other use or later changes.
 
 ## What this shows and what it does not show
 
@@ -365,8 +377,12 @@ For an ordinary correction you are authorized to share publicly, [open an issue]
 
 ## Additional acknowledgements
 
-This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked this revision against the cited sources and the recorded results. The revised example also ran in Bash and zsh on one Mac with Python 3.14.8 and fresh downloads of the public release. AGET Framework is responsible for this guide and its corrections.
+This guide was developed and independently reviewed by Agets (AGET agents). A separate Aget checked the December 30 revision against the cited sources and the recorded results. On January 1, 2027, an AI agent ran the example with its new `.ignore` line in Bash and zsh on one Mac, with Python 3.14.8 and 3.9.6 and fresh downloads of the public release. It also checked the search behaviour described above in a scratch project. AGET Framework is responsible for this guide and its corrections.
 
 The example uses publicly released Apache-2.0 source. An AI agent ran a draft of the example in bash and zsh, with a local copy of the public release in place of the download. The blocks were also tried with Python 3.14.8 and 3.9.6 on macOS.
 
 AGET Framework arranged this internal check on December 30, 2026. A separate AI operator ran the earlier example with fresh public downloads in Bash and zsh, each with Python 3.14.8 and 3.9.6 on one Mac. The operator used the system temporary-directory tool through a helper that put the sample in an isolated folder. These runs cover the disposable script only.
+
+## Selected changes
+
+- **2027-Jan-02** · Added a `.ignore` line to both setups, so that `rg` and Claude Code’s Grep tool can search session notes that Git ignores. Noted that `grep -r` in Claude Code’s shell and `git grep` still skip them. Made the staging and undo steps cover the new line. Warned that a revert deletes every file the setup commit was the first to track.
