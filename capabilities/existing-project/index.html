@@ -20,7 +20,7 @@
   "url": "https://www.aget.dev/capabilities/existing-project/",
   "mainEntityOfPage": "https://www.aget.dev/capabilities/existing-project/",
   "datePublished": "2026-12-30",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-02",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -43,11 +43,11 @@
 </head><body><a class="skip" href="#content">Skip to content</a><div class="article-shell">
 <header class="article-masthead"><a class="wordmark" href="../../" aria-label="AGET home"><span class="mark" aria-hidden="true">A</span>AGET<span class="wordmark-note">Framework</span></a><nav aria-label="Article navigation"><a class="source-link" href="../">Capabilities</a><a class="source-link" href="index.md">Markdown source</a></nav></header>
 <main class="article-layout" id="content"><nav class="contents" aria-label="Article contents"><h2>Contents</h2><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#switching-ai-tools">Switching AI tools</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#try-it">Try it</a></li><li><a href="#what-this-shows-and-what-it-does-not-show">What this shows and
-what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li></ul></nav><article class="article"><h1
+what it does not show</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li><li><a href="#feedback-and-corrections">Feedback and corrections</a></li><li><a href="#additional-acknowledgements">Additional acknowledgements</a></li><li><a href="#selected-changes">Selected changes</a></li></ul></nav><article class="article"><h1
 id="existing-projects-in-aget-adding-it-to-a-project-you-have-and-taking-it-out-again">Existing
 Projects in AGET: adding it to a project you have, and taking it out
 again</h1>
-<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-30">2026-Dec-30</time></p>
+<p class="byline">By AGET Framework · First pub. <time datetime="2026-12-30">2026-Dec-30</time> · Updated <time datetime="2027-01-02">2027-Jan-02</time></p>
 <p>You want to try AGET’s session commands in a Git project. If you
 change your mind next week, can you take them out without losing the
 work you did in the meantime?</p>
@@ -173,6 +173,22 @@ excludes <code>.session_state.json</code>, <code>SESSION_NOTES/</code>
 and <code>.session_config.json</code>, which can appear after a
 successful push at sign-off. Ignore rules leave already tracked files in
 Git.</p>
+<p><strong>An ignore rule can also hide the notes from a search of the
+whole project.</strong> <a
+href="https://github.com/BurntSushi/ripgrep/blob/14.1.1/GUIDE.md#automatic-filtering">ripgrep</a>,
+the search program behind Claude Code’s Grep tool, skips what
+<code>.gitignore</code> names. The example therefore adds
+<code>!/SESSION_NOTES/</code> to a file named <code>.ignore</code>.
+ripgrep reads that file and Git does not, so <code>rg</code> and the
+Grep tool find the notes while Git still ignores them. The installer
+writes no <code>.ignore</code> file.</p>
+<p>The line does not reach every search. In our check on macOS, a
+default Claude Code 2.1.358 session had no Grep tool, and
+<code>grep -r</code> in its shell still skipped the notes. So did
+<code>git grep</code>. Ask Claude Code to use <code>rg</code>, or to
+name the notes folder, as in
+<code>grep -r shipping SESSION_NOTES/</code>. We did not check other AI
+tools.</p>
 <p><strong>Check both instruction files before staging.</strong></p>
 <ul>
 <li>The installer keeps an existing <code>CLAUDE.md</code>. If it cannot
@@ -264,7 +280,8 @@ before staging anything.</p>
   awk &#39;/^## /{keep = ($0 == &quot;## Session Management Commands&quot;)} /^### End Session/{keep = 0} keep&#39; \
     ../aget/templates/standard/AGENTS.md &gt;&gt; AGENTS.md
   printf &#39;%s\n&#39; &#39;.session_state.json&#39; &#39;.session_config.json&#39; &#39;SESSION_NOTES/&#39; &gt;&gt; .gitignore
-  git add .gitignore AGENTS.md CLAUDE.md Makefile scripts/session_protocol.py
+  printf &#39;%s\n&#39; &#39;&#39; &#39;!/SESSION_NOTES/&#39; &gt;&gt; .ignore
+  git add .gitignore .ignore AGENTS.md CLAUDE.md Makefile scripts/session_protocol.py
   git commit -qm &quot;Add AGET session commands&quot;
   grep -E &#39;^(## |### |- Run)&#39; CLAUDE.md
 )</code></pre>
@@ -441,15 +458,21 @@ the <code>Makefile</code> for <code>sign-off</code> and <code>so</code>.
 Remove new push targets unless approved. Stop and consult the owner
 about conflicts with earlier instructions or targets.</p>
 <p>Add only missing ignore rules. The example below assumes the project
-needed all three rules, every named path is approved and the staging
+needed all three <code>.gitignore</code> rules and the
+<code>.ignore</code> line, every named path is approved and the staging
 area is empty. Check these conditions against your inventory first.
-Adapt the list with the owner before running it. Keep personal settings
-out.</p>
-<pre class="text"><code>printf &#39;%s\n&#39; &#39;&#39; &#39;.session_state.json&#39; &#39;.session_config.json&#39; &#39;SESSION_NOTES/&#39; &gt;&gt; .gitignore</code></pre>
+Adapt both commands with the owner before running them. Keep personal
+settings out.</p>
+<pre class="text"><code>printf &#39;%s\n&#39; &#39;&#39; &#39;.session_state.json&#39; &#39;.session_config.json&#39; &#39;SESSION_NOTES/&#39; &gt;&gt; .gitignore
+printf &#39;%s\n&#39; &#39;&#39; &#39;!/SESSION_NOTES/&#39; &gt;&gt; .ignore</code></pre>
 <p>Confirm the session files are ignored and untracked. Inspect the
 paths and file contents before staging. Stop if any file is
-unexpected.</p>
-<pre class="text"><code>git add .gitignore AGENTS.md CLAUDE.md Makefile scripts/health_check.py scripts/session_protocol.py</code></pre>
+unexpected. The next command stages every file it names,
+<code>.ignore</code> among them. If you did not add the
+<code>.ignore</code> line, take <code>.ignore</code> out of the command.
+If <code>.ignore</code> existed before setup, check with the owner that
+all of it belongs in Git.</p>
+<pre class="text"><code>git add .gitignore .ignore AGENTS.md CLAUDE.md Makefile scripts/health_check.py scripts/session_protocol.py</code></pre>
 <p><strong>Stop before committing.</strong> Inspect the complete staged
 diff, including each path and any link targets. Confirm the hooks and
 staged changes have the owner’s approval. If anything differs, keep the
@@ -471,13 +494,23 @@ records are still untracked and ignored immediately after the revert.
 Check exclusions and staged files again before committing or pushing. If
 the setup has its own commit, review its changes before applying
 <code>git revert &lt;that commit&gt;</code> on the test branch. Stop on
-a conflict or any unexpected change. Verify the result against your
+a conflict or any unexpected change. A revert deletes every file the
+setup commit was the first to track; restore from your backup any you
+had before. The revert takes out the
+<code>!/SESSION_NOTES/</code> line too, so <code>rg</code> will skip the
+notes you keep. If the setup commit was the first to track
+<code>.ignore</code>, the revert deletes the whole file. Restore any
+lines you had there before from your backup, or <code>rg</code> may
+search what they hid. Add the <code>!/SESSION_NOTES/</code> line back
+only if the owner wants the notes searched. Verify the result against your
 backup and any later work.</p>
 <p>Without a setup commit, remove only files you have confirmed were
 absent before installation, created by this run and no longer needed.
 Never delete a file based on “Copying”, “Creating” or “Merging”. For a
 file you had before, remove only the added lines, including any added
-push targets, and restore any lines you replaced. Preserve unrelated
+push targets, and restore any lines you replaced. In
+<code>.ignore</code>, take out only the line you added. Delete the file
+only if setup created it and it holds nothing else. Preserve unrelated
 changes. Leave session state, configuration, folders and notes alone
 unless you can verify each item separately. If in doubt, keep it.</p>
 <p><strong>If you only need a handoff</strong>, use <a
@@ -517,6 +550,19 @@ only the release lookup. For a separate example of finding a decision
 with <a
 href="https://github.com/aget-framework/template-worker-aget/blob/v3.41.1/scripts/study_topic.py"><code>scripts/study_topic.py</code></a>,
 see <a href="https://www.aget.dev/capabilities/memory/">Memory</a> on v3.40.2.</p>
+<p>The <code>/sessions/</code> rule also hides the notes from
+<code>rg</code> and Claude Code’s Grep tool when they search the whole
+project. The next line lets them read the notes while Git still ignores
+them. <strong>Do not run it if the <code>sessions/</code> folder at the
+top of your project holds anything other than session notes</strong>,
+such as a web app’s session files. Search could then show their
+contents, which may include sign-in data. The line does not change what
+<code>grep -r</code> in Claude Code’s shell or <code>git grep</code>
+find, as <a href="#how-it-works">How it works</a> explains. A committed
+<code>.ignore</code> applies in every copy of the project. Commit it
+only if <code>sessions/</code> holds nothing but session notes in all of
+them.</p>
+<pre class="text"><code>printf &#39;%s\n&#39; &#39;&#39; &#39;!/sessions/&#39; &gt;&gt; .ignore</code></pre>
 <p>Check which instructions and approvals your tool uses. With the
 owner, replace the installer’s wake-up instructions in each applicable
 file with the following directions. Resolve any conflicting close
@@ -538,7 +584,10 @@ Preserve earlier notes. Carry forward every unfinished step under &quot;## Pendi
 Read the saved file back. Check the wake-up source and compare all open steps with the notes and current plan.</code></pre>
 <p>To undo this option, use your backup to restore only the instructions
 you changed. Keep the notes. Keep untracked notes excluded and verify
-the rule still works. Remove the reader or settings file only if you
+the rule still works. Leave the <code>!/sessions/</code> line while the
+owner wants those notes searched. To remove it, take out only that
+line, and delete <code>.ignore</code> only if you created it and it
+holds nothing else. Remove the reader or settings file only if you
 created it here and it has no other use or later changes.</p>
 <h2 id="what-this-shows-and-what-it-does-not-show">What this shows and
 what it does not show</h2>
@@ -605,7 +654,7 @@ you observed with the sample. Omit names, local paths, logs and private
 material.</p>
 <h2 id="additional-acknowledgements">Additional acknowledgements</h2>
 <p>This guide was developed and independently reviewed by Agets (AGET
-agents). A separate Aget checked this revision against the cited sources and the recorded results. The revised example also ran in Bash and zsh on one Mac with Python 3.14.8 and fresh downloads of the public release. AGET Framework
+agents). A separate Aget checked the December 30 revision against the cited sources and the recorded results. On January 1, 2027, an AI agent ran the example with its new <code>.ignore</code> line in Bash and zsh on one Mac, with Python 3.14.8 and 3.9.6 and fresh downloads of the public release. It also checked the search behaviour described above in a scratch project. AGET Framework
 is responsible for this guide and its corrections.</p>
 <p>The example uses publicly released Apache-2.0 source. An AI agent ran
 a draft of the example in bash and zsh, with a local copy of the public
@@ -617,4 +666,7 @@ in Bash and zsh, each with Python 3.14.8 and 3.9.6 on one Mac. The
 operator used the system temporary-directory tool through a helper that
 put the sample in an isolated folder. These runs cover the disposable
 script only.</p>
+<span id="what-changed"></span><details id="selected-changes"><summary>Selected changes</summary><ul>
+<li><strong>2027-Jan-02</strong> · Added a <code>.ignore</code> line to both setups, so that <code>rg</code> and Claude Code’s Grep tool can search session notes that Git ignores. Noted that <code>grep -r</code> in Claude Code’s shell and <code>git grep</code> still skip them. Made the staging and undo steps cover the new line. Warned that a revert deletes every file the setup commit was the first to track.</li>
+</ul></details>
 <div class="article-footer">AGET Framework · Capability guide · <a href="../">All capability guides</a></div></article></main></div></body></html>
